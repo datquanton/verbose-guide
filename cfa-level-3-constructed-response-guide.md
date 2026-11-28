@@ -205,8 +205,11 @@ to answer them.
   - Identify the Standard violated.
   - Justify using the specific action in the case.
   - Recommend the corrective step.
-- **GIPS:** composites, required disclosures, verification.
-- Check the 2027 Ethics content changes before you study this topic.
+- Also covers the **Asset Manager Code**, which is firm-level and all-or-nothing.
+- **GIPS** is not part of core Ethics. Check whether it appears in your pathway's LOS.
+- 2027 change (per prep providers): one module per Standard, based on the Standards of Practice
+  Handbook, 12th edition, with the Asset Manager Code kept.
+- Drill cases: see [`cfa-level-3-ethics-drill.md`](cfa-level-3-ethics-drill.md).
 
 ### Pathway (30–35%) — where many CR points sit
 - **Private Wealth.** The most essay-friendly pathway; it carries the old IPS-style questions.
