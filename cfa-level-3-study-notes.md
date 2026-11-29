@@ -107,34 +107,44 @@ builds memory. Every technique below forces recall.
 # Part 3 — Asset Allocation & Capital Market Expectations
 
 ### 3.1 Grinold-Kroner (expected equity return)
-**E(R) ≈ D/P + (i + g) − ΔS + ΔP/E**
-- **Derive it:** Gordon growth gives *r = D/P + g*. Make the growth nominal (*i + g*). Subtract
-  net share issuance (ΔS; buybacks make ΔS negative and so add return). Add any expected change
-  in valuation (ΔP/E).
-- **Three components to name in a CR:** *expected income* = D/P − ΔS, *nominal earnings growth*
-  = i + g, *repricing* = ΔP/E.
-- **Hook:** "Income, Growth, Repricing."
+
+$$E(R) \approx \frac{D}{P} + (i + g) - \Delta S + \Delta\!\left(\frac{P}{E}\right)$$
+
+- **Derive it:** Gordon growth gives $r = \tfrac{D}{P} + g$. Make the growth nominal ($i + g$).
+  Subtract net share issuance ($\Delta S$; buybacks make it negative, which *adds* return). Add any
+  expected change in valuation ($\Delta P/E$).
+- **Three components to name in a CR:**
+  - *Expected income* $= \tfrac{D}{P} - \Delta S$
+  - *Nominal earnings growth* $= i + g$
+  - *Repricing* $= \Delta(P/E)$
+- **Hook:** "Income, Growth, Repricing." **Worked number:** $2\% + (2\% + 3\%) - (-1\%) + 0\% = 8\%$.
 - **Exam cue:** "estimate the expected return on the equity market" plus a dividend yield, an
   inflation forecast and a buyback rate.
 
 ### 3.2 Singer-Terhaar (risk premium with partial integration)
-- **Integrated:** RP_i = ρ_i,M × σ_i × (RP_M / σ_M)
-- **Segmented:** RP_i = σ_i × (RP_M / σ_M), which is the same with ρ = 1
-- **Blend:** RP_i = φ·RP_integrated + (1 − φ)·RP_segmented, plus an illiquidity premium
-- **E(R_i) = R_f + RP_i**
-- **Derive it:** an asset earns the market Sharpe ratio for the risk that is *priced*. If the
-  market is fully integrated, only systematic risk (ρσ) is priced. If it is fully segmented, all
-  of its risk (σ) is priced. So **segmentation ⇒ a higher premium.**
-- **Exam cue:** "degree of integration", an emerging market, a global market Sharpe ratio.
+
+$$\begin{gathered}\text{Integrated: } RP_i = \rho_{i,M}\,\sigma_i\left(\frac{RP_M}{\sigma_M}\right) \\[4pt] \text{Segmented: } RP_i = \sigma_i\left(\frac{RP_M}{\sigma_M}\right)\end{gathered}$$
+
+$$\begin{gathered}RP_i = \varphi\,RP_i^{\text{integrated}} + (1-\varphi)\,RP_i^{\text{segmented}} + \text{illiquidity premium} \\[4pt] E(R_i) = R_f + RP_i\end{gathered}$$
+
+- **Derive it:** an asset earns the market Sharpe ratio $\tfrac{RP_M}{\sigma_M}$ on the risk that is
+  *priced*.
+  - Fully integrated market: only systematic risk ($\rho\sigma$) is priced.
+  - Fully segmented market: all of its risk ($\sigma$) is priced, as if $\rho = 1$.
+- So **segmentation ⇒ a higher premium.**
+- **Exam cue:** "degree of integration $\varphi$", an emerging market, a global market Sharpe ratio.
 
 ### 3.3 Taylor rule (neutral policy rate)
-**i\* = r_neutral + π_e + 0.5(Y_e − Y_trend) + 0.5(π_e − π_target)**
+
+$$i^{*} = r_{\text{neutral}} + \pi_e + 0.5\,(\hat{Y}_e - \hat{Y}_{\text{trend}}) + 0.5\,(\pi_e - \pi_{\text{target}})$$
+
 - **Hook:** neutral nominal rate, plus half the output gap, plus half the inflation gap.
   "**Half and half.**"
-- **Exam cue:** "is monetary policy too loose or too tight?" If the actual rate < i\*, policy is
-  stimulative.
+- **Exam cue:** "is monetary policy too loose or too tight?" If the actual rate $< i^{*}$, policy
+  is stimulative.
 
 ### 3.4 Policy mix → yield curve (decision rule, not a formula)
+
 | Fiscal | Monetary | Yield curve |
 |---|---|---|
 | Loose | Tight | High rates, **flat** curve |
@@ -145,36 +155,50 @@ builds memory. Every technique below forces recall.
 **Hook:** monetary policy moves the *short* end; fiscal policy and inflation move the *long* end.
 
 ### 3.5 Exchange rates (P/B quote = price currency per unit of base)
-- Forward: **F = S × (1 + i_price)/(1 + i_base)**
-- Forward premium ≈ i_price − i_base. **The higher-rate currency trades at a forward discount.**
-- PPP (long run): the high-inflation currency depreciates. UIP: the high-yield currency is
-  *expected* to depreciate. Carry trades profit when UIP fails.
+
+$$F_{P/B} = S_{P/B}\times\frac{1 + i_{P}}{1 + i_{B}} \qquad\Rightarrow\qquad \frac{F}{S} - 1 \approx i_P - i_B$$
+
+- **The higher-rate currency trades at a forward discount.**
+- **PPP (long run):** the high-inflation currency depreciates.
+- **UIP:** the high-yield currency is *expected* to depreciate. Carry trades profit when UIP fails.
 - **Exam cue:** "current-account deficit / capital flows / real interest differential → direction
   of the currency."
 
 ### 3.6 Utility & safety-first
-- **U = E(R) − 0.005·λ·σ²**, with returns in % (use 0.5·λ·σ² with decimals)
-- **Roy's SFR = [E(R) − R_L] / σ**. **Choose the highest SFR.**
-- **Hook:** utility is "return minus a risk penalty". The 0.005 is ½ × 1/100 because of the % units.
-- **Exam cue:** "which allocation maximises utility given risk aversion of 4", or "minimise the
-  probability of returns falling below X%".
+
+$$U = E(R) - 0.005\,\lambda\,\sigma^2 \;\;(\text{returns in \%}) \qquad\qquad SFR = \frac{E(R) - R_L}{\sigma}$$
+
+- **Hook:** utility is "return minus a risk penalty".
+  - The $0.005$ is $\tfrac12 \times \tfrac{1}{100}$, because of the % units.
+  - Use $0.5\lambda\sigma^2$ if returns are in decimals.
+- **Choose the highest Roy's safety-first ratio (SFR).**
+- **Exam cue:** "which allocation maximises utility given $\lambda = 4$", or "minimise the
+  probability of returns falling below $R_L$".
 
 ### 3.7 Surplus / liability-relative
-- **Surplus return = (ΔAssets − ΔLiabilities) / Assets₀**
-- **Hedging ratio** = BPV_assets / BPV_liabilities. A ratio below 1 means rates falling hurts the surplus.
+
+$$\begin{gathered}R_{\text{surplus}} = \frac{\Delta A - \Delta L}{A_0} \\[4pt]  \\[4pt] \text{Hedging ratio} = \frac{BPV_{\text{assets}}}{BPV_{\text{liabilities}}}\end{gathered}$$
+
+- A hedging ratio below 1 means falling rates hurt the surplus.
 - **Exam cue:** pension plan, "funded status", "surplus volatility".
 
 ### 3.8 Risk parity
-**w_i × Cov(R_i, R_P) = (1/n) × σ²_P**, so each asset contributes equal risk.
-- **Hook:** "Equal risk shares, not equal dollars." Low-volatility assets (bonds) get large
-  weights, often with leverage.
+
+$$w_i \times \operatorname{Cov}(R_i, R_P) = \frac{1}{n}\,\sigma_P^2$$
+
+- Each asset contributes equal risk. **Hook:** "Equal risk shares, not equal dollars."
+- Low-volatility assets (bonds) get large weights, often with leverage.
 
 ### 3.9 Smoothed (appraisal) returns
-**R_t = (1 − λ)·r_t + λ·R_{t−1}** ⇒ reported volatility and correlations are **understated**.
+
+$$R_t = (1-\lambda)\,r_t + \lambda\,R_{t-1} \qquad\Rightarrow\qquad r_t = \frac{R_t - \lambda R_{t-1}}{1-\lambda}$$
+
+- Reported volatility and correlations are **understated**.
 - **Exam cue:** real estate, private equity, "appraisal-based returns look low-risk". De-smooth
   them before optimising.
 
 ### 3.10 Rebalancing corridors (decision rules)
+
 | Factor ↑ | Corridor |
 |---|---|
 | Transaction costs | **Wider** |
@@ -184,93 +208,109 @@ builds memory. Every technique below forces recall.
 | Volatility of the rest of the portfolio | **Narrower** |
 | Illiquidity | **Wider** |
 
-**Mnemonic: "TRiCk widens, Vol narrows"**, where T = transaction costs, R = risk tolerance and
-C = correlation. Calendar rebalancing is simple. Percent-of-portfolio corridors control drift better.
+- **Mnemonic: "TRiCk widens, Vol narrows"**: T = transaction costs, R = risk tolerance,
+  C = correlation.
+- Calendar rebalancing is simple. Percent-of-portfolio corridors control drift better.
 
 ### 3.11 MVO problems → fixes
-- **Problems:** inputs drive everything (estimation error); concentrated corners; ignores
-  liabilities, factor exposures and liquidity.
-- **Fixes:** reverse optimisation and **Black-Litterman** (start from market weights, then tilt
-  with views); **resampling**; constraints; risk budgeting.
+- **Problems:**
+  - Inputs drive everything (estimation error).
+  - Allocations end up concentrated in a few asset classes.
+  - Ignores liabilities, factor exposures and liquidity.
+- **Fixes:**
+  - Reverse optimisation and **Black-Litterman** (start from market weights, then tilt with views).
+  - **Resampling.**
+  - Constraints and risk budgeting.
 
 ### 3.12 Taxes in asset allocation
-- After-tax return = r(1 − t). After-tax σ = σ(1 − t). Taxes cut *both* return and risk.
-- Value in a tax-deferred account (TDA) after tax = pretax × (1 − t_withdrawal).
-- **Asset location:** put tax-*inefficient* assets (bonds, high-turnover strategies) in
-  tax-advantaged accounts, and tax-*efficient* assets (buy-and-hold equity) in taxable accounts,
-  in general. Tax-loss harvesting adds value when the tax rate today exceeds the rate later.
+
+$$\begin{gathered}R_{\text{after-tax}} = r\,(1-t) \\[4pt] \sigma_{\text{after-tax}} = \sigma\,(1-t) \\[4pt] V^{\text{after-tax}}_{\text{TDA}} = V^{\text{pre-tax}}\,(1-t_{\text{withdrawal}})\end{gathered}$$
+
+- Taxes cut *both* return and risk.
+- **Asset location:** in general, put tax-*inefficient* assets (bonds, high-turnover strategies)
+  in tax-advantaged accounts, and tax-*efficient* assets (buy-and-hold equity) in taxable accounts.
 
 ---
 
 # Part 4 — Fixed Income (Portfolio Construction)
 
 ### 4.1 Expected return decomposition (a classic CR calculation)
-**E(R) ≈ Yield income + Rolldown return + E(ΔP from Δy) − Credit losses ± Currency**
-- Yield income = annual coupon / current price
-- Rolldown return = (price after rolling down the curve − current price) / current price
-- **Rolling yield = yield income + rolldown return**
-- E(ΔP from Δy) ≈ **−ModDur × Δy + ½ × Convexity × (Δy)²**
+
+$$E(R) \approx \underbrace{\text{Yield income} + \text{Rolldown return}}_{\text{Rolling yield}} + E(\Delta P \mid \Delta y) - \text{Credit losses} \pm \text{Currency}$$
+
+$$\begin{gathered}\text{Yield income} = \frac{\text{Annual coupon}}{\text{Price}} \\[4pt] \text{Rolldown} = \frac{P_{\text{rolled}} - P_0}{P_0} \\[4pt] E(\Delta P \mid \Delta y) \approx -\,\text{ModDur}\cdot\Delta y + \tfrac12\,\text{Convexity}\cdot(\Delta y)^2\end{gathered}$$
+
 - **Hook:** "Earn it, Roll it, Move it, Lose it, Convert it."
-- **Exam cue:** "decompose the expected 1-year return" or "which bond has the higher expected
-  return given a stable curve?"
+- **Exam cue:** "decompose the expected 1-year return", "which bond has the higher expected return
+  given a stable curve?"
 
 ### 4.2 Duration management with futures and swaps
-- **BPV = ModDur × MV × 0.0001**
-- **N_futures = (BPV_target − BPV_portfolio) / BPV_futures**, where BPV_futures ≈ BPV_CTD / CF
-- **Swap notional** = (BPV_target − BPV_portfolio) / BPV per 1 of swap notional
-  (receive-fixed adds duration).
-- **Derive it:** you are closing a *dollar-duration gap*, and each contract fills BPV_futures of
-  it. Positive N means buy.
+
+$$\begin{gathered}BPV = \text{ModDur}\times MV \times 0.0001 \\[4pt]  \\[4pt] N_{\text{futures}} = \frac{BPV_{\text{target}} - BPV_{\text{portfolio}}}{BPV_{\text{futures}}} \\[4pt] BPV_{\text{futures}} \approx \frac{BPV_{CTD}}{CF}\end{gathered}$$
+
+$$\text{Swap notional} = \frac{BPV_{\text{target}} - BPV_{\text{portfolio}}}{BPV \text{ per 1 of swap notional}} \quad(\text{receive-fixed adds duration})$$
+
+- **Derive it:** you are closing a *dollar-duration gap*. Each contract fills $BPV_{\text{futures}}$ of it.
+- $N > 0$ means buy contracts.
 - **Exam cue:** "increase or decrease duration without trading the bonds", "number of contracts".
 
 ### 4.3 Immunization (conditions — memorise exactly)
-1. **PV(assets) ≥ PV(liabilities)**
-2. **Asset duration = liability duration.** For a single liability use Macaulay duration; for
-   multiple liabilities match money (BPV) duration.
-3. **Asset convexity > liability convexity, but kept as low as possible**, so the assets'
-   cash flows are not spread far apart (minimising structural risk).
-- **Multiple liabilities:** match money duration, and make the asset cash flows more dispersed
-  than the liabilities'.
-- **Contingent immunization:** cushion = PV(assets) − PV(required, at current rates). Manage
-  actively while the cushion > 0, and switch to immunization if it reaches 0.
+1. $PV(\text{assets}) \ge PV(\text{liabilities})$
+2. **Asset duration $=$ liability duration.** For a single liability, match Macaulay duration.
+   For multiple liabilities, match money (BPV) duration.
+3. **Asset convexity $>$ liability convexity, but as low as possible.** Keeping it low minimises
+   structural risk (assets' cash flows not spread far apart).
+
+$$\text{Contingent immunization cushion} = PV(\text{assets}) - PV(\text{required, at current rates})$$
+
+- Manage actively while the cushion $> 0$. Switch to immunization if it reaches 0.
 - **Cash-flow matching** has no reinvestment risk but costs more. **Duration matching** is cheaper
   but needs rebalancing.
 - **Hook: "PV ≥, D =, C > but min."**
 
 ### 4.4 Yield-curve strategies (decision rules)
+
 | View | Position |
 |---|---|
 | Stable curve, upward sloping | Buy and hold / **ride the curve** (rolldown) |
 | Parallel rates ↓ | Extend duration |
-| **Flattening** | **Barbell** (gains at the long end) — or long the long end, short the short end, duration-neutral |
+| **Flattening** | **Barbell** (gains at the long end) |
 | **Steepening** | **Bullet** (or short the long end, long the short end) |
 | Volatility ↑ | **Long convexity** (barbell; long options) |
 | Volatility ↓ | Short convexity (bullet; sell options / callable bonds) |
 
-**Hook:** a barbell has the same duration but *more convexity*. It wins when the curve flattens
-or rates move a lot.
+**Hook:** a barbell has the same duration as a bullet but *more convexity*. It wins when the curve
+flattens or rates move a lot.
 
 ### 4.5 Credit strategies
-- **Excess spread return ≈ (Spread × t) − (EffSpreadDur × ΔSpread) − (t × POD × LGD)**
+
+$$\text{Excess spread return} \approx (\text{Spread}\times t) - (\text{EffSpreadDur}\times\Delta\text{Spread}) - (t \times POD \times LGD)$$
+
 - **Hook:** "Earn the spread, lose on widening, lose on defaults."
-- Δ%P from spread ≈ −spread duration × Δspread.
 - **Exam cue:** "expected excess return over Treasuries", "spread widening of 50 bp".
 
 ### 4.6 Leverage
-**r_P = r_I + (V_B / V_E)(r_I − r_B)**
-- **Derive it:** your own capital earns r_I, plus the borrowed capital's *spread* over the cost of borrowing.
+
+$$r_P = r_I + \frac{V_B}{V_E}\,(r_I - r_B)$$
+
+**Derive it:** your own capital earns $r_I$, plus the borrowed capital's *spread* over the cost of
+borrowing ($r_B$).
 
 ### 4.7 Inflation
-**Break-even inflation ≈ nominal yield − real (inflation-linked) yield.** If you expect inflation
-above the break-even, buy inflation-linked bonds.
+
+$$\text{Break-even inflation} \approx y_{\text{nominal}} - y_{\text{real (inflation-linked)}}$$
+
+If you expect inflation above the break-even, buy inflation-linked bonds.
 
 ---
 
 # Part 5 — Equity & Trading (Portfolio Construction)
 
 ### 5.1 Active share vs active risk
-- **Active share = ½ × Σ|w_P,i − w_B,i|**. This measures *holdings* difference.
-- **Active risk (tracking error) = σ(R_P − R_B)**. This measures *return* difference.
+
+$$\begin{gathered}\text{Active share} = \tfrac12\sum_i \left\lvert w_{P,i} - w_{B,i}\right\rvert \\[4pt]  \\[4pt] \text{Active risk (TE)} = \sigma\,(R_P - R_B)\end{gathered}$$
+
+Active share measures the *holdings* difference. Active risk measures the *return* difference.
 
 | | Low TE | High TE |
 |---|---|---|
@@ -278,28 +318,29 @@ above the break-even, buy inflation-linked bonds.
 | **High active share** | **Diversified stock picker** | **Concentrated stock picker** |
 
 ### 5.2 Fundamental law of active management
-- **IR ≈ TC × IC × √BR**
-- **E(R_A) = IR × σ_A**
-- **Optimal active risk: σ_A\* = (IR / SR_B) × σ_B**
-- **SR²_P = SR²_B + IR²**
-- **Hook:** "skill × breadth × freedom." TC is the transfer coefficient (freedom from constraints).
+
+$$\begin{gathered}IR \approx TC \times IC \times \sqrt{BR} \\[4pt] E(R_A) = IR \times \sigma_A \\[4pt] \sigma_A^{*} = \frac{IR}{SR_B}\,\sigma_B \\[4pt] SR_P^2 = SR_B^2 + IR^2\end{gathered}$$
+
+- **Hook:** "skill (IC) × breadth (BR) × freedom (TC)". TC is the transfer coefficient (freedom
+  from constraints).
 - **Exam cue:** "how much active risk to take", "effect of removing a long-only constraint" (TC rises).
 
 ### 5.3 Implementation shortfall (a CR calculation)
-IS = paper-portfolio return − actual return. The components:
 
-| Component | Formula |
+$$IS = \text{Paper return} - \text{Actual return} = \text{Delay} + \text{Execution} + \text{Opportunity} + \text{Fees}$$
+
+| Component | Formula (for a **buy**; reverse the sign for a sell) |
 |---|---|
 | **Delay cost** | executed shares × (arrival price − decision price) |
 | **Execution (trading) cost** | Σ executed shares × (execution price − arrival price) |
 | **Opportunity cost** | unexecuted shares × (cancel/close price − decision price) |
 | **Fixed fees** | commissions and fees |
 
-All components are signed for a **buy**; reverse the signs for a sell. Divide by the paper
-portfolio value (shares × decision price) to get bp.
+- Divide by the paper-portfolio value (shares × decision price) to get bp.
 - **Hook:** "**D-E-O-F**": decide, execute, opportunity missed, fees.
 
 ### 5.4 Choosing a trading approach (decision rules)
+
 | Situation | Approach |
 |---|---|
 | Small order, liquid stock, low urgency | **Scheduled algorithm (VWAP/TWAP)** |
@@ -311,37 +352,46 @@ portfolio value (shares × decision price) to get bp.
 
 # Part 6 — Derivatives & Currency
 
-### 6.1 Option strategies (S₀ = stock price, X = strike, c/p = premium)
+### 6.1 Option strategies ($S_0$ = stock price, $X$ = strike, $c$/$p$ = premium)
+
 | Strategy | Max gain | Max loss | Breakeven | View |
 |---|---|---|---|---|
-| **Covered call** (long S, short call) | X − S₀ + c | S₀ − c | S₀ − c | Neutral to mildly bullish; generate income |
-| **Protective put** (long S, long put) | Unlimited | S₀ − X + p | S₀ + p | Bullish, wants insurance |
-| **Collar** (long S, long put X_L, short call X_H) | X_H − S₀ − p + c | S₀ − X_L + p − c | S₀ + p − c | Protect gains cheaply |
-| **Bull call spread** (long X_L call, short X_H call) | X_H − X_L − net premium | Net premium | X_L + net premium | Moderately bullish |
-| **Bear put spread** (long X_H put, short X_L put) | X_H − X_L − net premium | Net premium | X_H − net premium | Moderately bearish |
-| **Long straddle** (long call + put at X) | Unlimited | c + p | X ± (c + p) | Big move, direction unknown (long volatility) |
-| **Calendar spread** (short near-dated, long far-dated) | Limited | Net premium | — | Stable price in the short term; expect volatility to rise later |
+| **Covered call** (long S, short call) | $X - S_0 + c$ | $S_0 - c$ | $S_0 - c$ | Neutral to mildly bullish; income |
+| **Protective put** (long S, long put) | Unlimited | $S_0 - X + p$ | $S_0 + p$ | Bullish, wants insurance |
+| **Collar** (long S, long put $X_L$, short call $X_H$) | $X_H - S_0 - p + c$ | $S_0 - X_L + p - c$ | $S_0 + p - c$ | Protect gains cheaply |
+| **Bull call spread** (long $X_L$ call, short $X_H$ call) | $X_H - X_L - \text{net prem.}$ | Net premium | $X_L + \text{net prem.}$ | Moderately bullish |
+| **Bear put spread** (long $X_H$ put, short $X_L$ put) | $X_H - X_L - \text{net prem.}$ | Net premium | $X_H - \text{net prem.}$ | Moderately bearish |
+| **Long straddle** (long call + put at $X$) | Unlimited | $c + p$ | $X \pm (c + p)$ | Big move, direction unknown |
+| **Calendar spread** (short near-dated, long far-dated) | Limited | Net premium | — | Stable price short-term; expect volatility to rise later |
 
-**Breakeven hook:** "**Buyers need the price to travel the premium**" (calls above the strike,
-puts below). For a stock-plus-option position, start from S₀ and add the premium you paid or
-subtract the premium you received.
+- **Breakeven hook:** "**Buyers need the price to travel the premium**" (calls above the strike,
+  puts below).
+- For a stock-plus-option position, start from $S_0$: add the premium you paid, or subtract the
+  premium you received.
 
 ### 6.2 Changing equity exposure with futures
-- **N_f = [(β_target − β_portfolio) / β_futures] × (Portfolio value / (Futures price × multiplier))**
+
+$$N_f = \left(\frac{\beta_{\text{target}} - \beta_{\text{portfolio}}}{\beta_{f}}\right)\times\frac{\text{Portfolio value}}{\text{Futures price}\times\text{Multiplier}}$$
+
 - **Synthetic cash** = long stock + short futures. **Synthetic equity** = cash + long futures.
-- **Hook:** the same "gap ÷ size of one contract" logic as for bond duration (4.2).
+- **Hook:** "gap ÷ size of one contract", the same logic as bond duration (4.2).
 
 ### 6.3 Delta hedging
-**Number of options to hedge = −(delta of position) / (delta of option)**. Rebalance as gamma
-changes delta. Gamma is highest when the option is at-the-money and near expiry.
+
+$$\text{Number of options} = -\,\frac{\Delta_{\text{position}}}{\Delta_{\text{option}}}$$
+
+- Rebalance as gamma changes delta.
+- Gamma is highest when the option is at-the-money and near expiry.
 
 ### 6.4 Currency returns and risk
-- **R_DC = (1 + R_FC)(1 + R_FX) − 1**
-- **σ²(R_DC) ≈ σ²(R_FC) + σ²(R_FX) + 2ρσ(R_FC)σ(R_FX)**
-- Minimum-variance hedge ratio: **h = ρ × σ(R_DC) / σ(R_FX)** (the regression slope of R_DC on R_FX).
+
+$$\begin{gathered}R_{DC} = (1 + R_{FC})(1 + R_{FX}) - 1 \\[4pt] \sigma^2(R_{DC}) \approx \sigma^2(R_{FC}) + \sigma^2(R_{FX}) + 2\rho\,\sigma(R_{FC})\,\sigma(R_{FX})\end{gathered}$$
+
+$$h_{\text{min-var}} = \rho\,\frac{\sigma(R_{DC})}{\sigma(R_{FX})} \quad(\text{the regression slope of } R_{DC} \text{ on } R_{FX})$$
+
 - **Roll yield:** the hedger **sells the foreign currency forward**. That earns positive roll
   yield if the foreign currency trades at a **forward premium** (it has the lower interest rate).
-  **Hook: "Hedging a high-yielder costs you carry."**
+- **Hook: "Hedging a high-yielder costs you carry."**
 
 ### 6.5 Strategic currency positioning (decision rule)
 **Passive hedging → Discretionary → Active currency management → Currency overlay**
@@ -356,98 +406,97 @@ changes delta. Gamma is highest when the option is at-the-money and near expiry.
 - the client doubts active currency management
 - currency volatility is high
 
-**Hedge less** when the foreign asset returns and the currency move against each other (a
-natural hedge, common for equities), or when hedging costs and roll yield are punitive
-(hedging a high-yield currency).
-
-Use **cross or proxy hedges** when the direct forward is illiquid. Remember they add basis risk.
+**Hedge less** when the foreign asset returns and the currency move against each other (a natural
+hedge, common for equities), or when hedging costs or roll yield are punitive (hedging a high-yield
+currency). Use **cross or proxy hedges** when the direct forward is illiquid. They add basis risk.
 
 ---
 
 # Part 7 — Performance Measurement
 
-| Ratio | Formula | Use it when… | Hook |
-|---|---|---|---|
-| **Sharpe** | (R_P − R_f) / σ_P | The portfolio is the client's *whole* wealth | Total risk |
-| **Treynor** | (R_P − R_f) / β_P | The portfolio is one diversified piece of a larger whole | Only market risk is paid |
-| **M²** | R_f + (R_P − R_f) × σ_M / σ_P | You want Sharpe expressed as a % return comparable with the market | Sharpe rescaled to market volatility |
-| **Jensen's α** | R_P − [R_f + β(R_M − R_f)] | You want value added versus CAPM | Return above the SML |
-| **Information ratio** | (R_P − R_B) / TE | Comparing active managers against a benchmark | Active return per unit of active risk |
-| **Appraisal ratio** | α / σ(ε) | Rewarding residual (stock-specific) skill | Jensen's α per unit of residual risk |
-| **Sortino** | (R_P − MAR) / downside deviation | Returns are asymmetric or the client cares about losses | Only bad volatility counts |
-| **Capture ratio** | Upside capture / downside capture | Checking convexity of manager returns | > 1 is good |
+$$\begin{gathered}\text{Sharpe} = \frac{R_P - R_f}{\sigma_P} \\[4pt] \text{Treynor} = \frac{R_P - R_f}{\beta_P} \\[4pt] M^2 = R_f + (R_P - R_f)\,\frac{\sigma_M}{\sigma_P}\end{gathered}$$
 
-**Attribution (Brinson-Fachler), by sector i:**
-- **Allocation** = (w_P,i − w_B,i) × (R_B,i − R_B)
-- **Selection** = w_B,i × (R_P,i − R_B,i)
-- **Interaction** = (w_P,i − w_B,i) × (R_P,i − R_B,i)
-- (BHB allocation uses R_B,i instead of R_B,i − R_B. The total is the same; individual sector numbers differ.)
-- **Hook:** allocation = "*did you overweight the sectors that beat the benchmark?*"
-  Selection = "*did you pick better stocks within each sector?*"
+$$\begin{gathered}\alpha_J = R_P - \left[R_f + \beta_P (R_M - R_f)\right] \\[4pt] IR = \frac{R_P - R_B}{TE} \\[4pt] \text{Appraisal} = \frac{\alpha}{\sigma(\varepsilon)} \\[4pt] \text{Sortino} = \frac{R_P - MAR}{\sigma_{\text{downside}}}\end{gathered}$$
+
+| Ratio | Use it when… | Hook |
+|---|---|---|
+| **Sharpe** | The portfolio is the client's *whole* wealth | Total risk |
+| **Treynor** | The portfolio is one diversified piece of a larger whole | Only market risk is paid |
+| **M²** | You want Sharpe expressed as a % return comparable with the market | Sharpe rescaled to market volatility |
+| **Jensen's α** | You want value added versus CAPM | Return above the SML |
+| **Information ratio** | Comparing active managers against a benchmark | Active return per unit of active risk |
+| **Appraisal ratio** | Rewarding residual (stock-specific) skill | α per unit of residual risk |
+| **Sortino** | Returns are asymmetric or the client cares about losses | Only bad volatility counts |
+| **Capture ratio** (upside ÷ downside) | Checking the convexity of manager returns | > 1 is good |
+
+**Attribution (Brinson-Fachler), by sector $i$:**
+
+$$\begin{gathered}\text{Allocation}_i = (w_{P,i} - w_{B,i})(R_{B,i} - R_B) \\[4pt] \text{Selection}_i = w_{B,i}\,(R_{P,i} - R_{B,i}) \\[4pt] \text{Interaction}_i = (w_{P,i} - w_{B,i})(R_{P,i} - R_{B,i})\end{gathered}$$
+
+- BHB allocation uses $R_{B,i}$ instead of $R_{B,i} - R_B$. The total is the same; the sector
+  numbers differ.
+- **Hook:**
+  - Allocation = "*did you overweight the sectors that beat the benchmark?*"
+  - Selection = "*did you pick better stocks within each sector?*"
 
 ---
 
 # Part 8 — Pathways (condensed)
 
-> Fill in whichever pathway you registered for. Private Wealth is the most formula-heavy, so it
-> gets the most detail here.
+> Your pathway is **Portfolio Management**, so start with 8.6. Sections 8.1–8.5 are kept for
+> reference, because Private Wealth ideas (IPS, behavioural biases, taxes) also appear in the core
+> and in case-study questions.
 
 ### 8.1 Private Wealth — return and risk objectives (CR classic)
-- **Required return:** (annual spending need + other needs) / investable assets, then adjust
-  for inflation and tax.
-  - Multiplicative (more accurate): **(1 + real)(1 + inflation) − 1**. Additive: real + inflation.
-  - Pre-tax = after-tax / (1 − t)
+
+$$\begin{gathered}\text{Required return} = \frac{\text{Spending need + other needs}}{\text{Investable assets}} \\[4pt] (1+r_{\text{nom}}) = (1+r_{\text{real}})(1+\pi) \\[4pt] r_{\text{pre-tax}} = \frac{r_{\text{after-tax}}}{1-t}\end{gathered}$$
+
 - **Risk:** state *ability* (horizon, wealth relative to needs, liquidity, stability of income)
-  and *willingness* (attitudes, behaviour) separately. **Overall = the lower of the two**, unless
-  low willingness comes from a misunderstanding that education can fix.
-- **Constraints: "TTLLU"** = Time horizon, Taxes, Liquidity, Legal/regulatory, Unique circumstances.
+  and *willingness* (attitudes, behaviour) separately.
+- **Overall = the lower of the two**, unless low willingness comes from a misunderstanding that
+  education can fix.
+- **Constraints: "TTLLU"**: Time horizon, Taxes, Liquidity, Legal/regulatory, Unique circumstances.
 
 ### 8.2 Private Wealth — tax formulas (check they are in your LOS)
-| Regime | Future value |
-|---|---|
-| Annual accrual tax | **PV × [1 + r(1 − t)]ⁿ** |
-| Deferred capital gains (basis = PV) | **PV × [(1 + r)ⁿ(1 − t) + t]** |
-| Deferred, basis B (as a fraction of PV) | **PV × [(1 + r)ⁿ(1 − t) + t − (1 − B)t]** |
-| Wealth tax | **PV × [(1 + r)(1 − t_w)]ⁿ** |
-| Tax-deferred account (TDA) | **PV × (1 + r)ⁿ × (1 − T_n)** |
-| Tax-exempt account (TEA) | **PV × (1 + r)ⁿ** |
-| **Accrual-equivalent return** | **R_AE = (FV_after-tax / PV)^(1/n) − 1**; accrual-equivalent tax rate = 1 − R_AE / r |
 
-- **Hook:** deferral is valuable because the tax is paid **once** at the end, not compounded
-  away every year. "**Pay late, pay once.**"
-- **Blended regime:** r\* = r(1 − p_i t_i − p_d t_d − p_cg t_cg). T\* = t_cg(1 − p_i − p_d − p_cg)/(1 − p_i t_i − p_d t_d − p_cg t_cg).
-  FV = PV[(1 + r\*)ⁿ(1 − T\*) + T\* − (1 − B)t_cg].
+$$\begin{gathered}\text{Accrual:}\; FV = PV\,[1 + r(1-t)]^n \\[4pt] \text{Deferred gain (basis} = PV\text{):}\; FV = PV\,[(1+r)^n(1-t) + t]\end{gathered}$$
+
+$$\begin{gathered}\text{Deferred, basis } B\text{:}\; FV = PV\,[(1+r)^n(1-t) + t - (1-B)\,t] \\[4pt] \text{Wealth tax:}\; FV = PV\,[(1+r)(1-t_w)]^n\end{gathered}$$
+
+$$\begin{gathered}\text{TDA:}\; FV = PV\,(1+r)^n(1-T_n) \\[4pt] \text{TEA:}\; FV = PV\,(1+r)^n \\[4pt] R_{AE} = \left(\frac{FV_{\text{after-tax}}}{PV}\right)^{1/n} - 1, \quad T_{AE} = 1 - \frac{R_{AE}}{r}\end{gathered}$$
+
+- **Hook:** deferral is valuable because the tax is paid **once** at the end, not compounded away
+  every year. "**Pay late, pay once.**"
 
 ### 8.3 Private Wealth — wealth transfer (relative value of a gift vs a bequest; check your LOS)
-- **Tax-free gift:** RV = [1 + r_g(1 − t_ig)]ⁿ / {[1 + r_e(1 − t_ie)]ⁿ(1 − T_e)}
-- **Taxable gift, recipient pays:** multiply the numerator by (1 − T_g)
-- **Charitable gift:** RV = {(1 + r_g)ⁿ + T_oi(1 − T_e)[1 + r_e(1 − t_ie)]ⁿ} / {[1 + r_e(1 − t_ie)]ⁿ(1 − T_e)}
-- **Hook:** RV > 1 ⇒ give now. Giving early wins when the recipient's after-tax return is high,
-  the estate tax is high, or the gift tax is low.
+
+$$\begin{gathered}RV_{\text{tax-free gift}} = \frac{[1 + r_g(1 - t_{ig})]^n}{[1 + r_e(1 - t_{ie})]^n\,(1 - T_e)} \\[4pt] RV_{\text{taxable gift}} = \frac{[1 + r_g(1 - t_{ig})]^n\,(1 - T_g)}{[1 + r_e(1 - t_{ie})]^n\,(1 - T_e)}\end{gathered}$$
+
+**Hook:** $RV > 1$ ⇒ give now. Giving early wins when the recipient's after-tax return is high,
+the estate tax is high, or the gift tax is low.
 
 ### 8.4 Private Wealth — other high-yield decision rules
 - **Concentrated positions:**
   - Tax-free diversification: exchange fund.
   - Lock in value and get cash: **prepaid variable forward** or a **collar plus a loan**.
   - Diversify around the position: **completion portfolio**.
-  - Gradual approach: staged sales with tax-loss harvesting.
-- **Human capital:** "bond-like" income (tenured job) ⇒ hold more equity; "equity-like" income
-  (bonus-heavy, own-industry exposure) ⇒ hold more bonds. **Don't double up on your employer's stock.**
-- **Insurance and annuities:** life insurance protects heirs against *early death*
-  (mortality risk). Annuities protect against *outliving assets* (longevity risk).
+- **Human capital:**
+  - "Bond-like" income ⇒ hold more equity.
+  - "Equity-like" income ⇒ hold more bonds.
+  - **Don't double up on your employer's stock.**
+- **Insurance and annuities:** life insurance protects against *early death* (mortality risk).
+  Annuities protect against *outliving assets* (longevity risk).
 - **Behavioural biases:** **moderate (correct) cognitive biases; adapt to (accommodate) emotional
   biases.** Exception: **high wealth relative to needs ⇒ adapt more; low wealth ⇒ moderate more.**
 
 ### 8.5 Private Markets — key metrics
-- **DPI** = cumulative distributions / paid-in capital (the realised part)
-- **RVPI** = NAV / paid-in capital (the unrealised part)
-- **TVPI = DPI + RVPI**
-- **Carried interest** (typical): carry % × profits above the hurdle or committed capital,
-  depending on whether the waterfall is **whole-fund (European)** or **deal-by-deal (American)**.
-  Deal-by-deal is more GP-friendly, so clawback provisions matter.
-- **J-curve:** returns are negative early because of fees and the cost of new investments, and
-  turn positive as exits happen.
-- Read **IRR together with TVPI.** A high IRR on a small, quick exit can still mean a low multiple.
+
+$$\begin{gathered}DPI = \frac{\text{Cumulative distributions}}{\text{Paid-in}} \\[4pt] RVPI = \frac{NAV}{\text{Paid-in}} \\[4pt] TVPI = DPI + RVPI\end{gathered}$$
+
+- **Carried interest:** whole-fund (European) waterfalls are LP-friendly. Deal-by-deal (American)
+  waterfalls are GP-friendly, so the clawback provision matters.
+- **J-curve:** returns are negative early (fees, new investments) and turn positive with exits.
+- Read **IRR together with TVPI**.
 
 ### 8.6 Portfolio Management pathway — YOUR pathway (decision rules)
 > Module names change between years. Check this list against your PM-pathway LOS and drill
