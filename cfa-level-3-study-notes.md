@@ -1,15 +1,15 @@
 # CFA Level III — 6-Week Study Notes & Formula Memory System
 
-> **Scope:** trimmed to the **2027 PM-pathway curriculum**, checked against your 2027 formula
-> sheet (see 8.0). Nothing outside that scope is included.
+> **Scope:** the **2027 Level III core plus the Portfolio Management pathway**, checked against
+> CFA Institute's official 2027 outline and your formula sheet (see 8.0). Nothing outside that
+> scope is included.
 >
 > **How to use this pack.** Part 1 is the day-by-day plan. Part 2 explains *how* to make formulas
 > stick. Parts 3–8 are condensed notes and formulas by topic. For each formula you get a
 > **way to derive it or a memory hook**, plus the **exam cue that tells you to use it**. Part 9
 > is a page of mnemonics. The blank recall sheet in the PDF is for the daily 10-minute test.
 >
-> Formulas follow standard CFA notation. Scope was checked against CFA Institute's official 2027
-> Level III outline (see 8.0).
+> Formulas follow standard CFA notation.
 
 ---
 
@@ -681,7 +681,7 @@ $$\text{MIRR: } V_1 = \sum_i CF_i\,(1+r)^{w_i} + V_0\,(1+r)$$
 - **Hook:** TWR removes the effect of client cash flows, so it measures the *manager*. Modified
   Dietz approximates it without needing a valuation at every cash flow.
 
-### 8.5 Gap-fill — core formulas on your sheet that Parts 3–7 didn't cover
+### 8.5 More core formulas, by topic
 
 **CME (Asset Allocation):**
 
