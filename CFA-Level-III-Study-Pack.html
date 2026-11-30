@@ -101,6 +101,14 @@ table.recall tr.r td:first-child { border-left: 5px solid var(--tc); font-weight
 .toc li.l1 a { font-weight: bold; color: var(--tc); margin-top: 6px; font-size: 9.2pt; }
 .toc li.l2 a { padding-left: 10px; font-size: 8.5pt; font-weight: bold; color: #374151; }
 .toc li.l3 a { padding-left: 20px; font-size: 8.2pt; }
+
+/* A-Z index */
+.idx { column-count: 3; column-gap: 20px; font-size: 8.3pt; line-height: 1.3; }
+.idx-l { font-weight: bold; font-size: 10pt; color: #334155; border-bottom: 1px solid #cbd5e1; margin: 9px 0 2px; break-after: avoid; }
+.idx-e { display: flex; justify-content: space-between; gap: 8px; break-inside: avoid; padding: 1px 0; }
+.idx-e .r { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; white-space: nowrap; color: #6b7280; }
+.idx-e a { text-decoration: none; font-variant-numeric: tabular-nums; }
+.idx-e .pg { color: #6b7280; }
 </style><style>
 :root { color-scheme: light; }
 html { scroll-padding-top: 16px; }
@@ -108,7 +116,7 @@ body { margin: 0; background: #ffffff; font-size: 15px; }
 main { margin-left: 320px; padding: 28px 40px 80px; max-width: 860px; }
 h1 { font-size: 25px; margin-top: 44px; } h2 { font-size: 18.5px; } h3 { font-size: 16px; }
 main > .sec:first-child > h1 { margin-top: 0; }
-table { font-size: 13.5px; } .legend, .mini { font-size: 12.5px; } .badge { font-size: 10.5px; }
+table { font-size: 13.5px; } .idx { font-size: 13px; column-count: 2; } .idx-l { font-size: 15px; } .legend, .mini { font-size: 12.5px; } .badge { font-size: 10.5px; }
 .sec > h1, .sec > h2, .sec > h3 { scroll-margin-top: 16px; }
 #side { position: fixed; inset: 0 auto 0 0; width: 320px; box-sizing: border-box; border-right: 1px solid #e5e7eb; background: #f8fafc; display: flex; flex-direction: column; }
 #side header { padding: 14px 14px 10px; border-bottom: 1px solid #e5e7eb; }
@@ -135,6 +143,7 @@ table { font-size: 13.5px; } .legend, .mini { font-size: 12.5px; } .badge { font
   body.open #menu { left: auto; right: 10px; }
   #menu { display: block; position: fixed; top: 10px; left: 10px; z-index: 6; font: inherit; font-size: 14px; font-weight: bold; padding: 8px 12px; border: 1px solid #94a3b8; border-radius: 6px; background: #fff; color: #1f2937; }
   .katex-display { overflow-x: auto; } table { display: block; overflow-x: auto; }
+  .idx { column-count: 1; }
 }
 @media print { #side, #menu { display: none; } main { margin: 0; max-width: none; } }
 </style></head>
