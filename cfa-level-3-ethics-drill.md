@@ -15,7 +15,7 @@
 
 ---
 
-## Part A — The 15 distinctions that decide most Level III ethics questions
+## Part A — The 17 distinctions that decide most Level III ethics questions
 
 | # | Trap | The rule |
 |---|---|---|
@@ -34,6 +34,8 @@
 | 13 | Disagreeing with a group research view | You may keep your name on the report if the process had a reasonable basis. Document your dissent; you don't have to dissociate. |
 | 14 | Leaving to compete | Preparing to leave is fine. **Soliciting clients before leaving, or taking records or client lists, is not.** Knowing clients' names is not confidential. |
 | 15 | Exam talk | You may discuss broad curriculum areas. Revealing **specific questions or which topics were or weren't tested** is a violation (VII(A)). |
+| 16 | Cautionary letter vs sanction | A **cautionary letter is not a disciplinary sanction**. Member sanctions are public censure → suspension → revocation ("CSR"). Candidates face suspension or prohibition from the Program. |
+| 17 | Proposed sanction | The member or candidate may **accept or reject** it. If they reject it, a **hearing panel** (DRC members and volunteers) decides *whether* there was a violation and *what* the sanction is. |
 
 ---
 
@@ -526,6 +528,129 @@ Under the AMC's **Performance and Valuation** provisions, use **fair market pric
 prices aren't available, determine fair value in good faith, and use **independent third-party
 pricing sources** where possible. Here the independent service should be used, and the PM shouldn't
 be the only one setting prices.
+</details>
+
+
+### Professional Conduct Program (PCP) & the disciplinary process
+
+![The disciplinary process from trigger to sanction](diagrams/pcp-flow.svg)
+
+**Say it:**
+- **Triggers:** "**Some Complaints Prompt Proper Action**" (Self-disclosure, Complaints, Public sources, Proctors, Analysis).
+- **Outcomes:** "**No · Note · Next**" (no sanction, cautionary note, proceed to discipline).
+- **Sanctions:** "**CSR**" (Censure, Suspension, Revocation).
+
+**38. The flagged forum post.**
+No one files a complaint about the candidate's post in case 34. CFA Institute finds it anyway.
+Can an inquiry start without a complaint?
+
+<details><summary>Answer</summary>
+
+**Yes.** An inquiry can start from any of five sources:
+- self-disclosure on the annual Professional Conduct Statement
+- written complaints
+- public sources such as the media
+- reports from exam proctors
+- **CFA Institute's own analysis and monitoring** of exam scores, materials, websites and social media
+
+The post also violates **VII(A)**.
+</details>
+
+**39. The pending lawsuit.**
+A charterholder is named in a client's civil lawsuit claiming unsuitable investments. She thinks
+the suit has no merit and that the case won't be decided for a year. Must she mention it on her
+annual Professional Conduct Statement?
+
+<details><summary>Answer</summary>
+
+**Yes.** The Statement asks members to disclose involvement in civil litigation or a criminal
+investigation, and whether they are the subject of a written client complaint.
+- Disclosure is **not an admission of a violation**. It lets Professional Conduct staff review
+  the matter.
+- Leaving it out would misrepresent her record to CFA Institute.
+</details>
+
+**40. What can the investigators do?**
+Professional Conduct staff write to a member asking him to explain a trade allocation. He asks
+whether they can also talk to his clients and request firm records.
+
+<details><summary>Answer</summary>
+
+**Yes.** Once an inquiry starts, staff may:
+1. request a written explanation from the member
+2. interview the member
+3. interview the complainant or third parties
+4. collect relevant documents and records
+
+He should cooperate.
+</details>
+
+**41. The cautionary letter.**
+After investigating, the designated officer concludes a member's conduct fell short of best
+practice but doesn't warrant discipline, and sends a cautionary letter. The member worries this
+will appear on CFA Institute's public list of sanctions. Will it?
+
+<details><summary>Answer</summary>
+
+**No.** The designated officer has three options:
+1. no disciplinary sanction
+2. **a cautionary letter**
+3. continuing proceedings to discipline the member
+
+A cautionary letter is **not a disciplinary sanction**. Sanctions such as public censure,
+suspension and revocation are the ones that get published.
+</details>
+
+**42. Rejecting the proposal.**
+The designated officer finds a violation and proposes a two-year suspension. The member thinks
+it's too harsh and rejects it. What happens next, and is the panel bound by the proposal?
+
+<details><summary>Answer</summary>
+
+- The matter goes to a **hearing panel** of Disciplinary Review Committee (DRC) members and
+  volunteers.
+- The panel reviews materials and presentations from both the designated officer and the member.
+- It then decides **whether a violation occurred and, if so, what sanction to impose**.
+- It makes its own decision, so it is not simply confirming the proposal.
+</details>
+
+**43. The most severe outcome.**
+A charterholder is found to have misappropriated client funds. A Level II candidate is caught
+continuing to write after time was called. What is the most severe sanction for each?
+
+<details><summary>Answer</summary>
+
+- **Charterholder:** revocation of the CFA charter. The ladder runs: public censure → suspension
+  of membership and the right to use the CFA designation → **revocation**.
+- **Candidate:** suspension or **prohibition from further participation in the CFA Program**.
+  For exam misconduct, results can also be voided.
+</details>
+
+**44. The curious complainant.**
+A former client filed the complaint that started an investigation. She calls CFA Institute every
+week asking for updates and copies of the member's replies. What principles govern the process,
+and will she get the documents?
+
+<details><summary>Answer</summary>
+
+The process rests on **two principles: fair process** for the member or candidate, and
+**confidentiality of proceedings**.
+- She won't receive the member's submissions or interim details.
+- If a sanction is imposed, it is published.
+- The **DRC** of the CFA Institute Board of Governors has overall responsibility for the program.
+</details>
+
+**45. "Don't send them client files."**
+A member receives a document request from Professional Conduct staff. Her compliance department
+tells her that sending client account records would breach client confidentiality. Is she stuck?
+
+<details><summary>Answer</summary>
+
+**No.** Sharing information with the Professional Conduct Program **does not violate III(E)**
+Preservation of Confidentiality, and the program keeps the information confidential.
+- She should cooperate.
+- She should work with compliance on *how* to provide the records (for example, redacting where
+  the law requires it), not on *whether* to.
 </details>
 
 ---

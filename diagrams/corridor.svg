@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" font-family="DejaVu Sans, Arial, sans-serif">
+<rect width="640" height="250" fill="#ffffff"/>
+<rect x="40" y="40" width="560" height="70" fill="#e6f4f1" stroke="#0f766e"/>
+<line x1="40" y1="75" x2="600" y2="75" stroke="#0f766e" stroke-dasharray="5 4"/>
+<text x="606" y="44" font-size="11" fill="#0f766e">upper limit</text><text x="606" y="79" font-size="11" fill="#0f766e">target</text><text x="606" y="114" font-size="11" fill="#0f766e">lower limit</text>
+<polyline points="40,75 110,62 170,80 240,58 300,48 350,30 352,75 430,90 500,104 545,118 547,75 600,70" fill="none" stroke="#334155" stroke-width="2"/>
+<circle cx="350" cy="30" r="5" fill="#b91c1c"/><text x="362" y="36" font-size="11" fill="#b91c1c">breach → rebalance</text>
+<circle cx="545" cy="118" r="5" fill="#b91c1c"/>
+<text x="40" y="16" font-size="12" font-weight="bold" fill="#0f3d38">Allocation drifts inside the band; rebalance when it crosses a limit</text>
+<rect x="40" y="130" width="300" height="86" rx="6" fill="#e8f5ec" stroke="#15803d"/>
+<text x="52" y="150" font-size="12" font-weight="bold" fill="#15803d">WIDER band when ↑</text>
+<text x="52" y="168" font-size="11" fill="#14532d">• Transaction costs</text><text x="52" y="183" font-size="11" fill="#14532d">• Risk tolerance</text>
+<text x="52" y="198" font-size="11" fill="#14532d">• Correlation with rest of portfolio</text><text x="200" y="168" font-size="11" fill="#14532d">• Illiquidity</text>
+<text x="200" y="183" font-size="11" fill="#14532d">• Taxes: band ÷ (1 − t)</text>
+<rect x="360" y="130" width="240" height="86" rx="6" fill="#fdecec" stroke="#b91c1c"/>
+<text x="372" y="150" font-size="12" font-weight="bold" fill="#b91c1c">NARROWER band when ↑</text>
+<text x="372" y="168" font-size="11" fill="#7f1d1d">• Volatility of the asset class</text><text x="372" y="183" font-size="11" fill="#7f1d1d">• Volatility of the rest of</text><text x="384" y="198" font-size="11" fill="#7f1d1d">the portfolio</text>
+<text x="320" y="240" font-size="12" text-anchor="middle" font-weight="bold" fill="#334155">"TRiCk widens, Vol narrows"</text>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" font-family="DejaVu Sans, Arial, sans-serif">
+<rect width="640" height="200" fill="#ffffff"/>
+<defs><marker id="ar" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker></defs>
+<line x1="40" y1="60" x2="600" y2="60" stroke="#c2410c" stroke-width="3" marker-end="url(#ar)"/>
+<g font-size="11" text-anchor="middle">
+<circle cx="80" cy="60" r="9" fill="#c2410c"/><text x="80" y="34" font-weight="bold" fill="#9a3412">Passive hedging</text><text x="80" y="88" fill="#7c2d12">rule-based,</text><text x="80" y="101" fill="#7c2d12">≈ full hedge</text>
+<circle cx="240" cy="60" r="9" fill="#ea580c"/><text x="240" y="34" font-weight="bold" fill="#9a3412">Discretionary</text><text x="240" y="88" fill="#7c2d12">small band</text><text x="240" y="101" fill="#7c2d12">around neutral</text>
+<circle cx="400" cy="60" r="9" fill="#fb923c"/><text x="400" y="34" font-weight="bold" fill="#9a3412">Active currency</text><text x="400" y="88" fill="#7c2d12">take FX risk</text><text x="400" y="101" fill="#7c2d12">for alpha</text>
+<circle cx="545" cy="60" r="9" fill="#fdba74"/><text x="545" y="34" font-weight="bold" fill="#9a3412">Currency overlay</text><text x="545" y="88" fill="#7c2d12">separate FX</text><text x="545" y="101" fill="#7c2d12">manager</text>
+</g>
+<text x="320" y="122" font-size="11" text-anchor="middle" fill="#9a3412">→ more active, more FX risk tolerated</text>
+<rect x="40" y="134" width="560" height="56" rx="6" fill="#fdf0e9" stroke="#fdba74"/>
+<text x="52" y="152" font-size="11" font-weight="bold" fill="#9a3412">Stay LEFT (hedge more) when:</text>
+<text x="52" y="168" font-size="11" fill="#7c2d12">short horizon · high risk aversion · needs domestic-currency cash · bond-heavy · cheap hedging</text>
+<text x="52" y="183" font-size="11" fill="#7c2d12">· client doubts active FX · high FX volatility.   Hedging a HIGH-yield currency costs carry.</text>
+</svg>

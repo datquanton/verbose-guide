@@ -69,7 +69,7 @@ almost no formulas, and it's case-based, so practice transfers directly to exam 
 |---|---|---|---|
 | **1 — Re-activate AA** | Mon: cold diagnostic, a 6-set mixed block (all topics) to locate the gaps. Tue–Wed: CME. Thu: MVO, Black-Litterman, liability-relative and goals-based AA. Fri: real-world constraints (taxes, rebalancing corridors, biases). | Sat: AA question bank. Sun: AA CR sets plus a **10-minute PM-pathway and derivatives retrieval** (keeps them warm). | AA formulas (Part 3) recalled from a blank page |
 | **2 — Re-activate PC** | Mon: LDI and immunization. Tue: yield-curve strategies and rolldown decomposition. Wed: credit. Thu: equity (active share/TE, fundamental law). Fri: trading costs and implementation shortfall. | Sat: FI question bank (CR calculations). Sun: equity and trading question bank; Ethics Standards I–III done. | Parts 3–5 from a blank page |
-| **3 — PeM + Derivatives + Ethics** | Mon: performance measurement (ratios, attribution, manager selection). Tue: option strategies. Wed: futures/swaps for exposure changes. Thu: currency management. Fri: Ethics Standards IV–VII and the AMC. | Sat: all 37 ethics cases timed, plus Ethics item sets. **Sun: half mock** (one 132-minute session). | Full core sheet; Ethics first pass done |
+| **3 — PeM + Derivatives + Ethics** | Mon: performance measurement (ratios, attribution, manager selection). Tue: option strategies. Wed: futures/swaps for exposure changes. Thu: currency management. Fri: Ethics Standards IV–VII and the AMC. | Sat: all 45 ethics cases timed, plus Ethics item sets. **Sun: half mock** (one 132-minute session). | Full core sheet; Ethics first pass done |
 | **4 — PM pathway refresh + Mock 1** | Mon–Thu: pathway, questions first, one module per day (see 8.6). Fri: light review of the error log. | **Sat: full mock 1, timed** (2 × 132 minutes). Sun: grade it line by line; rank causes of lost points. | Error log ranked |
 | **5 — Remediate + Mock 2** | Mon–Thu: fix the top 3 causes of lost points from mock 1 (usually 2 topics and 1 technique). Fri: ethics distinctions plus the formula sheet. | **Sat: full mock 2** (CFA Institute official mock if you have it). Sun: grade and fix. | Gaps closed |
 | **6 — Final mock + taper** | Mon: **mock 3** (or the remaining official mock). Tue: grade. Wed–Thu: targeted fixes and the mnemonics page. Fri: light work only. | Day −1: at most 2 hours (formula sheet, Ethics Part A, CR template), then rest. **Exam.** | Calm and rested |
@@ -113,6 +113,8 @@ builds memory. Every technique below forces recall.
 
 $$E(R) \approx \frac{D}{P} + (i + g) - \Delta S + \Delta\!\left(\frac{P}{E}\right)$$
 
+![Grinold-Kroner as building blocks](diagrams/gk.svg)
+
 - **Derive it:** Gordon growth gives $r = \tfrac{D}{P} + g$. Make the growth nominal ($i + g$).
   Subtract net share issuance ($\Delta S$; buybacks make it negative, which *adds* return). Add any
   expected change in valuation ($\Delta P/E$).
@@ -130,6 +132,7 @@ $$\begin{gathered}\text{Integrated: } RP_i = \rho_{i,M}\,\sigma_i\left(\frac{RP_
 
 $$\begin{gathered}RP_i = \varphi\,RP_i^{\text{integrated}} + (1-\varphi)\,RP_i^{\text{segmented}} + \text{illiquidity premium} \\[4pt] E(R_i) = R_f + RP_i\end{gathered}$$
 
+- **Say it:** $\varphi$ = how *plugged-in* the market is to the world (1 = fully global, 0 = an island). A plugged-in market is paid only for the risk it shares with the world ($\rho\sigma$).
 - **Derive it:** an asset earns the market Sharpe ratio $\tfrac{RP_M}{\sigma_M}$ on the risk that is
   *priced*.
   - Fully integrated market: only systematic risk ($\rho\sigma$) is priced.
@@ -194,6 +197,7 @@ $$w_i \times \operatorname{Cov}(R_i, R_P) = \frac{1}{n}\,\sigma_P^2$$
 
 $$\begin{gathered}R_t = (1-\lambda)\,r_t + \lambda\,R_{t-1} \\[4pt] \Rightarrow \\[4pt] r_t = \frac{R_t - \lambda R_{t-1}}{1-\lambda}\end{gathered}$$
 
+- **Say it:** $\lambda$ = how much last period's number *sticks*. Higher $\lambda$ means smoother reported returns and more hidden risk.
 - Reported volatility and correlations are **understated**.
 - **Exam cue:** real estate, private equity, "appraisal-based returns look low-risk". De-smooth
   them before optimising.
@@ -208,6 +212,8 @@ $$\begin{gathered}R_t = (1-\lambda)\,r_t + \lambda\,R_{t-1} \\[4pt] \Rightarrow 
 | Asset class volatility | **Narrower** |
 | Volatility of the rest of the portfolio | **Narrower** |
 | Illiquidity | **Wider** |
+
+![Rebalancing corridor: what widens or narrows the band](diagrams/corridor.svg)
 
 - **Mnemonic: "TRiCk widens, Vol narrows"**: T = transaction costs, R = risk tolerance,
   C = correlation.
@@ -241,6 +247,8 @@ $$E(R) \approx \underbrace{\text{Yield income} + \text{Rolldown return}}_{\text{
 
 $$\begin{gathered}\text{Yield income} = \frac{\text{Annual coupon}}{\text{Price}} \\[4pt] \text{Rolldown} = \frac{P_{\text{rolled}} - P_0}{P_0} \\[4pt] E(\Delta P \mid \Delta y) \approx -\,\text{ModDur}\cdot\Delta y + \tfrac12\,\text{Convexity}\cdot(\Delta y)^2\end{gathered}$$
 
+![Fixed-income expected return as a waterfall](diagrams/fi-return.svg)
+
 - **Hook:** "Earn it, Roll it, Move it, Lose it, Convert it."
 - **Exam cue:** "decompose the expected 1-year return", "which bond has the higher expected return
   given a stable curve?"
@@ -251,6 +259,7 @@ $$\begin{gathered}BPV = \text{ModDur}\times MV \times 0.0001 \\[4pt]  \\[4pt] N_
 
 $$\text{Swap notional} = \frac{BPV_{\text{target}} - BPV_{\text{portfolio}}}{BPV \text{ per 1 of swap notional}} \quad(\text{receive-fixed adds duration})$$
 
+- **Say it:** BPV = *dollars per basis point*. Contracts needed = the dollar gap ÷ one contract's dollars per bp.
 - **Derive it:** you are closing a *dollar-duration gap*. Each contract fills $BPV_{\text{futures}}$ of it.
 - $N > 0$ means buy contracts.
 - **Exam cue:** "increase or decrease duration without trading the bonds", "number of contracts".
@@ -279,6 +288,8 @@ $$\text{Contingent immunization cushion} = PV(\text{assets}) - PV(\text{required
 | **Steepening** | **Bullet** (or short the long end, long the short end) |
 | Volatility ↑ | **Long convexity** (barbell; long options) |
 | Volatility ↓ | Short convexity (bullet; sell options / callable bonds) |
+
+![Bullet vs barbell](diagrams/bullet-barbell.svg)
 
 **Hook:** a barbell has the same duration as a bullet but *more convexity*. It wins when the curve
 flattens or rates move a lot.
@@ -338,6 +349,9 @@ $$\begin{gathered}IS = \text{Paper return} - \text{Actual return} = \text{Delay}
 | **Opportunity cost** | unexecuted shares × (cancel/close price − decision price) |
 | **Fixed fees** | commissions and fees |
 
+![Implementation shortfall on a price timeline](diagrams/is-timeline.svg)
+
+- **Say it:** $P_d$ = **Decide**, $P_0$ = **Arrive**, $p_j$ = **Deals**, $P_n$ = **Now**. Delay runs Decide→Arrive, trading runs Arrive→Deals, and opportunity is the shares you never got, priced Decide→Now.
 - Divide by the paper-portfolio value (shares × decision price) to get bp.
 - **Hook:** "**D-E-O-F**": decide, execute, opportunity missed, fees.
 
@@ -366,6 +380,8 @@ $$\begin{gathered}IS = \text{Paper return} - \text{Actual return} = \text{Delay}
 | **Long straddle** (long call + put at $X$) | Unlimited | $c + p$ | $X \pm (c + p)$ | Big move, direction unknown |
 | **Calendar spread** (short near-dated, long far-dated) | Limited | Net premium | — | Stable price short-term; expect volatility to rise later |
 
+![Option strategy payoff shapes](diagrams/options.svg)
+
 - **Breakeven hook:** "**Buyers need the price to travel the premium**" (calls above the strike,
   puts below).
 - For a stock-plus-option position, start from $S_0$: add the premium you paid, or subtract the
@@ -375,6 +391,7 @@ $$\begin{gathered}IS = \text{Paper return} - \text{Actual return} = \text{Delay}
 
 $$N_f = \left(\frac{\beta_{\text{target}} - \beta_{\text{portfolio}}}{\beta_{f}}\right)\times\frac{\text{Portfolio value}}{\text{Futures price}\times\text{Multiplier}}$$
 
+- **Say it:** *beta gap ÷ futures beta*, times *how many contracts your money buys*.
 - **Synthetic cash** = long stock + short futures. **Synthetic equity** = cash + long futures.
 - **Hook:** "gap ÷ size of one contract", the same logic as bond duration (4.2).
 
@@ -391,6 +408,7 @@ $$\begin{gathered}R_{DC} = (1 + R_{FC})(1 + R_{FX}) - 1 \\[4pt] \sigma^2(R_{DC})
 
 $$h_{\text{min-var}} = \rho\,\frac{\sigma(R_{DC})}{\sigma(R_{FX})} \quad(\text{the regression slope of } R_{DC} \text{ on } R_{FX})$$
 
+- **Say it:** returns *compound*: (1 + asset)(1 + currency) − 1. Risk = both variances plus their co-movement.
 - **Roll yield:** the hedger **sells the foreign currency forward**. That earns positive roll
   yield if the foreign currency trades at a **forward premium** (it has the lower interest rate).
 - **Hook: "Hedging a high-yielder costs you carry."**
@@ -398,6 +416,8 @@ $$h_{\text{min-var}} = \rho\,\frac{\sigma(R_{DC})}{\sigma(R_{FX})} \quad(\text{t
 ### 6.5 Strategic currency positioning (decision rule)
 **Passive hedging → Discretionary → Active currency management → Currency overlay**
 (from least to most active).
+
+![Currency hedging spectrum](diagrams/hedge-spectrum.svg)
 
 **Hedge more when:**
 - the horizon is short
@@ -630,6 +650,7 @@ $$\text{MIRR: } V_1 = \sum_i CF_i\,(1+r)^{w_i} + V_0\,(1+r)$$
   - Method 3: the aggregate method (treat the composite as one portfolio).
 - **Internal dispersion:** equal-weighted SD $\sqrt{\tfrac1n\sum(r_i - \bar r)^2}$, or asset-weighted
   SD $\sqrt{\sum w_i (r_i - \bar r_{aw})^2}$.
+- **Say it:** Modified Dietz = *gain ÷ average money at work*. Each cash flow counts for the share of the period it was invested ($w_i$).
 - **Hook:** TWR removes the effect of client cash flows, so it measures the *manager*. Modified
   Dietz approximates it without needing a valuation at every cash flow.
 
@@ -665,6 +686,7 @@ $$\begin{gathered}\operatorname{var}(r_{\text{true}}) = \frac{1+\lambda}{1-\lamb
 
 $$\begin{gathered}U^{LR}_m = E(R_{s,m}) - 0.005\,\lambda\,\sigma^2_{s,m} \\[4pt] MCTR_i = \beta_{i,P}\times\sigma_P \\[4pt] ACTR_i = w_i\times MCTR_i \\[4pt] RR_{\text{after-tax}} = \frac{RR_{\text{pre-tax}}}{1-t}\end{gathered}$$
 
+- **Say it:** MCTR = *how much risk the next dollar adds* (beta to the portfolio × portfolio volatility). ACTR = weight × MCTR, and the ACTRs add up to total portfolio risk.
 - **Hooks:**
   - **Surplus utility** is the same utility formula applied to *surplus* return and *surplus*
     volatility.
@@ -726,6 +748,8 @@ $$\begin{gathered}\sigma_\varepsilon = \sqrt{\sigma_P^2 - \beta^2\sigma_M^2} \\[
 
 
 $$\begin{gathered}S_0 + p_0 = c_0 + \frac{X}{(1+r)^T} \\[4pt] \frac{F_0}{(1+r)^T} + p_0 = c_0 + \frac{X}{(1+r)^T} \\[4pt] c_0 - p_0 = \frac{F_0 - X}{(1+r)^T}\end{gathered}$$
+
+- **Say it:** *protective put = fiduciary call*: stock + put = call + bond (the PV of the strike).
 
 **Position Greeks:**
 
@@ -800,6 +824,7 @@ $$\begin{gathered}\text{MacDur} = \sum w_t\,t \\[4pt] \text{Dispersion} = \sum w
 
 $$\begin{gathered}N_f = \frac{BPV_{\text{Liability}} - BPV_{\text{Asset}}}{BPV_{\text{Futures}}},\;\; BPV_{\text{Futures}} \approx \frac{BPV_{CTD}}{CF_{CTD}} \\[4pt] NP_{\text{swap}} = \frac{BPV_{\text{Liability}} - BPV_{\text{Asset}}}{BPV_{\text{swap}}/100}\end{gathered}$$
 
+- **Say it:** *fill the hole*. Liability BPV − asset BPV is the hole, and each contract (or swap) fills its own BPV.
 - Annualise by dividing by the periodicity. Dispersion and convexity are divided by the
   periodicity squared.
 - **Hedge balance:** asset BPV × Δyield + hedge BPV × Δyield = liability BPV × Δyield. Risks come

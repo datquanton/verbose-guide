@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" font-family="DejaVu Sans, Arial, sans-serif">
+<rect width="640" height="220" fill="#ffffff"/>
+<g>
+<text x="160" y="22" font-size="13" font-weight="bold" text-anchor="middle" fill="#1d4ed8">BULLET</text>
+<line x1="40" y1="150" x2="280" y2="150" stroke="#94a3b8"/>
+<rect x="150" y="45" width="34" height="105" fill="#1d4ed8"/>
+<g font-size="11" text-anchor="middle" fill="#334155"><text x="65" y="166">2y</text><text x="115" y="166">5y</text><text x="167" y="166">10y</text><text x="250" y="166">30y</text></g>
+<text x="160" y="186" font-size="11" text-anchor="middle" fill="#0f172a">cash flows concentrated · LESS convexity</text>
+<text x="160" y="203" font-size="11" text-anchor="middle" font-weight="bold" fill="#1d4ed8">wins: curve STEEPENS, rates calm</text>
+</g>
+<line x1="320" y1="15" x2="320" y2="205" stroke="#cbd5e1"/>
+<g>
+<text x="480" y="22" font-size="13" font-weight="bold" text-anchor="middle" fill="#1d4ed8">BARBELL</text>
+<line x1="360" y1="150" x2="600" y2="150" stroke="#94a3b8"/>
+<rect x="368" y="80" width="34" height="70" fill="#1d4ed8"/><rect x="553" y="88" width="34" height="62" fill="#1d4ed8"/>
+<g font-size="11" text-anchor="middle" fill="#334155"><text x="385" y="166">2y</text><text x="435" y="166">5y</text><text x="487" y="166">10y</text><text x="570" y="166">30y</text></g>
+<text x="480" y="186" font-size="11" text-anchor="middle" fill="#0f172a">same duration, spread out · MORE convexity</text>
+<text x="480" y="203" font-size="11" text-anchor="middle" font-weight="bold" fill="#1d4ed8">wins: curve FLATTENS, or big rate moves</text>
+</g>
+</svg>
