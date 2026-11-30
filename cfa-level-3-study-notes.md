@@ -143,14 +143,16 @@ $$\begin{gathered}RP_i = \varphi\,RP_i^{\text{integrated}} + (1-\varphi)\,RP_i^{
 - So **segmentation ⇒ a higher premium.**
 - **Exam cue:** "degree of integration $\varphi$", an emerging market, a global market Sharpe ratio.
 
-### 3.3 Taylor rule (neutral policy rate)
+### 3.3 Taylor rule (target policy rate)
 
 $$i^{*} = r_{\text{neutral}} + \pi_e + 0.5\,(\hat{Y}_e - \hat{Y}_{\text{trend}}) + 0.5\,(\pi_e - \pi_{\text{target}})$$
 
 - **Hook:** neutral nominal rate, plus half the output gap, plus half the inflation gap.
   "**Half and half.**"
-- **Exam cue:** "is monetary policy too loose or too tight?" If the actual rate $< i^{*}$, policy
-  is stimulative.
+- **Exam cue:** "is policy too loose or too tight?"
+  - Versus the rule: actual rate $< i^{*}$ means looser than prescribed, so expect hikes.
+  - Stimulative or restrictive: compare the actual rate with the **neutral nominal rate**
+    $r_{\text{neutral}} + \pi_e$.
 
 ### 3.4 Policy mix → yield curve (decision rule, not a formula)
 

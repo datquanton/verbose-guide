@@ -89,8 +89,9 @@ $$RP_i = \varphi\left[\rho_{i,M}\sigma_i\tfrac{RP_M}{\sigma_M}\right] + (1-\varp
   Otherwise use the global one.
 - **Trap:** add the illiquidity premium **once**. Your formula sheet adds it to both pieces,
   which gives the same total because the weights sum to 1.
-- **Sanity check:** the segmented premium ≥ the integrated premium, because ρ ≤ 1. More
-  segmentation means a higher premium.
+- **Sanity check:** if both pieces use the **same (global) Sharpe ratio**, the segmented premium
+  ≥ the integrated premium because ρ ≤ 1, so more segmentation means a higher premium. With a
+  lower segmented-market Sharpe ratio, this can reverse.
 - **Example (beta trick):** β = 0.9 to the global market and a global premium of 4.5% give
   integrated RP = 0.9 × 4.5 = 4.05%.
 
@@ -98,19 +99,22 @@ $$RP_i = \varphi\left[\rho_{i,M}\sigma_i\tfrac{RP_M}{\sigma_M}\right] + (1-\varp
 
 $$i^{*} = r_{\text{neutral}} + \pi_e + 0.5(\hat Y_e - \hat Y_{\text{trend}}) + 0.5(\pi_e - \pi_{\text{target}})$$
 
-- **Really measures:** the policy rate that would be neutral given the output gap and the
-  inflation gap. The result is **nominal**.
-- **Question asks →** "is policy stimulative or restrictive?":
-  - Actual rate **below** $i^*$ = stimulative (expect hikes).
-  - Actual rate **above** $i^*$ = restrictive.
+- **Really measures:** the **target (prescribed) nominal policy rate**, given the output gap and
+  the inflation gap.
+- **Question asks →** two different benchmarks, so read which one is wanted:
+  - **Versus the Taylor rule:** an actual rate *below* $i^*$ is looser than the rule prescribes,
+    so expect hikes. Above $i^*$, expect cuts.
+  - **Stimulative or restrictive:** judged against the **neutral nominal rate**,
+    $r_{	ext{neutral}} + \pi_e$. Below it is stimulative; above it is restrictive.
 - **Trap:** the gaps use **expected** inflation and **expected** GDP growth versus target and trend,
   not current values.
-- **Trap:** the real policy rate = $i^* - \pi_e$.
+- **Trap:** the real *target* rate = $i^* - \pi_e$. The actual real policy rate = the actual nominal rate − $\pi_e$.
 - **Example:**
   - Inputs: neutral rate 1.0%, expected inflation 3% (target 2%), expected growth 2.5%
     (trend 2%).
   - $i^* = 1 + 3 + 0.25 + 0.5 = 4.75\%$.
-  - A 4% policy rate is therefore stimulative.
+  - A 4% policy rate is **below the rule** (4.75%), so hikes are likely. It equals the neutral
+    nominal rate (1% + 3%), so it is neither stimulative nor restrictive on that measure.
 
 ### 1.4 Policy mix → yield curve (no formula, but often tested)
 - **Trap:** tight fiscal + loose monetary gives a **moderately steep** curve, not steep.
@@ -155,7 +159,8 @@ $$\begin{gathered}MCTR_i = \beta_{i,P}\,\sigma_P \\[4pt] ACTR_i = w_i \times MCT
 - **Question asks →**
   - "contribution to risk" = ACTR, or ACTR ÷ σ_P as a %.
   - "Is the allocation optimal?" Compare $\tfrac{E(R_i) - R_f}{MCTR_i}$ across assets. Add weight
-    to the asset with the **highest** ratio until all the ratios are equal.
+    to the asset with the **highest** ratio until all the ratios are equal, and equal to the
+    portfolio's Sharpe ratio. That is the optimality condition.
 - **Trap:** the beta is to the **portfolio**, not to the market.
 - **Example:** σ_P 10%, β to the portfolio 1.2, weight 30% → MCTR 12%, ACTR 3.6% (36% of risk).
 
@@ -354,7 +359,7 @@ $$IS = \underbrace{(\textstyle\sum s_j)(P_0 - P_d)}_{\text{delay}} + \underbrace
 
 ### 3.4 Trade-cost measures
 
-$$\begin{gathered}\text{Arrival cost (bp)} = \text{Side}\times\frac{\bar P - P_0}{P_0}\times 10^4 \\[4pt] \text{Effective spread} = 2\,\lvert P_{\text{trade}} - \text{Mid}\rvert\end{gathered}$$
+$$\begin{gathered}\text{Arrival cost (bp)} = \text{Side}\times\frac{\bar P - P_0}{P_0}\times 10^4 \\[4pt] \text{Effective spread} = 2\times\text{Side}\times(P_{\text{trade}} - \text{Mid})\end{gathered}$$
 
 - **Trap:** Side = +1 for a buy and −1 for a sell. A positive result is always a cost.
 - **Trap:** an effective spread *smaller* than the quoted spread means **price improvement**.
@@ -372,8 +377,8 @@ $$R_g = kR_a - (k-1)R_d - \tfrac12 (k\sigma)^2$$
   - Inputs: k 1.5, $R_a$ 8%, $R_d$ 4%, σ 15%.
   - Levered: $0.12 - 0.02 - 0.5(0.225)^2$ = **7.47%**.
   - Unlevered: 6.875%.
-- **Read for:** leverage raises compounded return only while the drag $\tfrac12(k\sigma)^2$ stays
-  small.
+- **Read for:** leverage raises compounded return only while the extra spread $(k-1)(R_a - R_d)$
+  exceeds the extra volatility drag $\tfrac12(k^2-1)\sigma^2$.
 
 ---
 
@@ -465,8 +470,8 @@ $$P(\text{change}) = \frac{\text{Implied FF rate} - \text{Current FF rate}}{\tex
   - With α of 2%, the ratio is 0.23.
 - **Trap:** Sortino's downside deviation divides by **N, all periods**, not just the bad ones.
   - Example: returns 4, −2, 6, −4 with MAR 0 → $\sqrt{20/4}$ = **2.24**.
-- **Trap:** **capture ratios** are calculated on *conditional* periods, using only up months or
-  only down months.
+- **Trap:** **capture ratios** are calculated on *conditional* periods: only months when the
+  **benchmark** is up ($R_B \ge 0$), or only months when the **benchmark** is down ($R_B < 0$).
   - Example: up months 3% vs 4% → 75% upside capture. Down months −2% vs −4% → 50% downside
     capture.
   - Capture ratio = 1.5, which signals positive asymmetry (convexity).
@@ -484,8 +489,9 @@ $$\begin{gathered}A_i^{BF} = (w_i - W_i)(B_i - B) \\[4pt] A_i^{BHB} = (w_i - W_i
   - Inputs: $w$ 30% vs $W$ 20%, sector returns 8% vs 6%, total benchmark 5%.
   - BF allocation = **0.10%** (BHB allocation = 0.60%).
   - Selection = 0.40%. Interaction = 0.20%.
-- **Read for:** "did the overweight help?" BF answers it relative to the benchmark *total*. A
-  sector that rose but lagged the benchmark still gives a negative allocation effect.
+- **Read for:** "did the overweight help?" BF answers it relative to the benchmark *total*. An
+  **overweight** in a sector that rose but lagged the benchmark total still gives a negative BF
+  allocation effect. An underweight in that sector gives a positive one.
 - **P = M + S + A:** the style (misfit) return $S = B - M$ belongs to whoever chose the benchmark.
   The true active return $A = P - B$ belongs to the manager.
 
@@ -503,8 +509,8 @@ $$r_{\text{ModDietz}} = \frac{V_1 - V_0 - CF}{V_0 + \sum CF_i w_i}, \quad w_i = 
   timing.
 - **MWR** is allowed only when the firm controls external cash flows **and** the portfolio is
   closed-end, fixed-life, fixed-commitment or significantly illiquid.
-- **Composites** are asset-weighted using beginning values (or beginning value plus weighted cash
-  flows).
+- **Composites** are asset-weighted using beginning values, or beginning value plus weighted cash
+  flows, or the aggregate method (treat the composite as one portfolio).
 - **Trap:** a terminated portfolio stays in the composite through its **last full period**.
 
 ### 5.4 Performance-based fees
@@ -547,7 +553,8 @@ $$HC = \sum_{t=1}^{N}\frac{p(s_t)\,w_{t-1}(1+g_t)}{(1 + r_f + y)^t}$$
 - **Funded ratio:** A ÷ L. **Funded status:** A − L.
 - **Spending rules:**
   - The hybrid blends constant growth (stable budget) with market value (preserves the fund).
-  - **Trap:** the market-value rule uses **average AUM**, not the latest value.
+  - **Trap:** the market-value rule is usually applied to a **smoothed (trailing-average) market
+    value**. Use whichever value the vignette specifies.
 - **Bank duration of equity:**
   $D_E = \tfrac{A}{E}D_A - (\tfrac{A}{E}-1)D_L\tfrac{\Delta i}{\Delta y}$.
   - Example: A/E 10, $D_A$ 3, $D_L$ 2 → $D_E$ = **12**. Leverage magnifies the duration gap.
