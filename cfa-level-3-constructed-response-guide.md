@@ -1,8 +1,11 @@
 # CFA Level III — Constructed Response (Essay) Playbook
 
-> "RC" here is read as **CR = Constructed Response** (the essay sets). Facts below were
-> checked against web sources on 2026-11-28. Topic weights and modules change; confirm them
-> against the official CFA Institute Level III LOS PDF for your exam window before relying on them.
+> "RC" here is read as **CR = Constructed Response** (the essay sets).
+>
+> **Scope:** topics are checked against CFA Institute's official *2027 Level III Core and
+> Portfolio Management Pathway Topic Outlines* (the learning outcome statements, or LOS).
+>
+> **Format facts:** some exam-format details come from prep providers, and these are marked.
 
 ---
 
@@ -10,13 +13,13 @@
 
 | Item | Current format (2025+ curriculum) |
 |---|---|
-| Sets | **22 sets: 11 item sets (multiple-choice) + 11 constructed-response sets** |
-| Points | **12 points per set → 264 points in total** |
-| Time | **Two sessions of 132 minutes (4h 24m total)** |
-| Layout | CR and item sets are **mixed within each session** (about 5–6 of each), and topics are placed at random. The old "morning = all essays" layout is gone. |
+| Sets | Item sets (multiple-choice) and constructed-response sets. Prep providers report **11 of each**. |
+| Points | **12 points per set**, so 22 sets → **264 points** (per prep providers) |
+| Time | **Two sessions of 132 minutes** (4h 24m in total) |
+| Layout | CR and item sets are **mixed within each session**, and topics are placed at random. The old "morning = all essays" layout is gone. |
 | Core (65–70%) | Asset Allocation 15–20% · Portfolio Construction 15–20% · Derivatives & Risk Management 10–15% · Ethical & Professional Standards 10–15% · Performance Measurement 5–10% |
-| Pathway (30–35%) | One of **Portfolio Management**, **Private Wealth** or **Private Markets**. It is tested in both item-set and CR format. |
-| 2027 | Third-party sources say the weight ranges are unchanged and the main Level III change is to Ethics content. Check this. |
+| Pathway (30–35%) | **Yours is Portfolio Management.** The others are Private Wealth and Private Markets. Pathway content is tested in both item-set and CR format. |
+| 2027 change | The official 2027 outline restructures Ethics into **one module per Standard (I–VII)**, plus *Application of the Code and Standards: Level III* and the **Asset Manager Code**. Check the topic weights on CFA Institute's exam page. |
 
 **The one number to remember: 264 points in 264 minutes = 1 minute per point.**
 A 3-point part gets about 3 minutes, and a 12-point set about 12 minutes. Treat this budget as
@@ -27,7 +30,8 @@ fixed. Ten minutes spent squeezing out one more point loses easier points at the
 ## 2. How CR is graded (and why it changes how you write)
 
 Graders work from a **guideline answer with points attached to specific elements**: the correct
-conclusion, the correct reason or reasons, and the correct calculation steps. Everything below follows from that:
+conclusion, the correct reason or reasons, and the correct calculation steps. Everything below
+follows from that:
 
 1. **Points go to rubric elements, not to prose quality.** Bullets and short sentences score as
    well as polished paragraphs and take less time. Write only what earns a point.
@@ -54,17 +58,18 @@ most common ways candidates lose points.
 
 | Command word | What to write | Example skeleton |
 |---|---|---|
-| **Identify / Select / State / Determine** | Just the answer. One line, no essay. | "Strategy B." |
-| **Determine … and justify** / **Recommend … and justify** | Answer + reason(s) tied to case facts. | "Barbell. Justification: (1) expects flattening → long end outperforms; (2) higher convexity benefits from the expected vol increase." |
-| **Calculate / Compute** | Formula → inputs → result, with units. | "E(R) = D/P + g_real + i + ΔP/E = 2.0% + 3.0% + 2.0% − 0.5% = 6.5%" |
+| **Identify / Select / State** | Just the answer. One line, no essay. | "Strategy B." |
+| **Determine** | A decision reached by analysing the alternatives. Give the answer plus brief working. | "Strategy B: its BPV gap is smallest (…)." |
+| **Recommend / Determine … and justify** | Answer + reason(s) tied to case facts. | "Barbell. Justification: (1) expects flattening → long end outperforms; (2) higher convexity benefits from the expected rise in volatility." |
+| **Calculate / Compute / Demonstrate** | Formula → inputs → result, with units. | "E(R) = D/P + (i + g) − ΔS + ΔP/E = 2.0% + (2.0% + 3.0%) − 0.0% − 0.5% = 6.5%" |
 | **Explain** | Cause → effect. Answer "why". | "Higher inflation → central bank raises policy rate → short end rises more → curve flattens." |
 | **Describe** | The features, briefly. No need to argue. | 2–3 bullets. |
-| **Discuss / Evaluate** | Pros and cons, then a conclusion. | "Advantage: … Disadvantage: … Overall: …" |
-| **Compare / Contrast** | Both sides on the *same* dimension. | "A has higher tracking error than B because…" |
+| **Discuss / Evaluate / Analyze** | Pros and cons (or the key factors), then a conclusion. | "Advantage: … Disadvantage: … Overall: …" |
+| **Compare** | Similarities *and* differences, on the same dimension. | "Both reduce duration; A uses futures (cheap, basis risk), B uses swaps (custom, counterparty risk)." |
+| **Contrast** | Differences only. | "A has higher tracking error than B because…" |
 | **Formulate / Prepare** (e.g., an IPS objective) | A complete statement covering the required components. | Return: …; Risk: ability … / willingness … / overall … |
 
-CFA Institute publishes the official definitions in *"CFA and CIPM LOS Command Words"*. Command words
-also nest: *compare* includes *describe* and *explain*.
+CFA Institute publishes the official definitions in *"CFA and CIPM LOS Command Words"*.
 
 ---
 
@@ -111,119 +116,170 @@ Result: <number with % / $ / contracts, rounded sensibly>
 ## 5. What tends to be tested in CR — and how to find it yourself
 
 **Working from first principles:** essays test **judgement plus justification plus multi-step
-calculation**. Those skills sit in LOS whose verbs are **recommend, justify, evaluate, formulate,
-select, calculate** (and less often *discuss*). LOS that only say *describe* or *explain* tend to
-end up as item sets.
+calculation**. Those skills sit in LOS whose verbs are:
+- **recommend, justify, evaluate, formulate, select, determine, analyze** (judgement)
+- **calculate, demonstrate** (calculation)
 
-> **Action:** open the official LOS PDF for your exam window and highlight every LOS using
-> *recommend / justify / evaluate / formulate / calculate*. That highlighted list is your
-> CR target list. It beats any third-party "hot topics" list, which no one can verify.
+LOS that only say *describe* or *explain* may be more likely to appear as item sets.
 
-The areas below come up again and again in CFA Institute's released past CR exams and practice
-material. They are grouped by core topic, with the classic question types and the concepts needed
-to answer them.
+> **Action:** in the official 2027 outline, highlight every LOS that uses one of the verbs
+> above. That highlighted list is your CR target list.
 
-### Asset Allocation (15–20%) — very CR-friendly
+The areas below are recurring themes in past CR papers and current practice material. All of
+them are in the 2027 LOS. They are grouped the way the exam counts them.
+
+### Asset Allocation — core (15–20%)
 - **Capital market expectations**
-  - Grinold-Kroner expected equity return: dividend yield + inflation + real earnings growth
-    − Δshares + ΔP/E.
-  - Singer-Terhaar risk premium, mixing full integration and full segmentation, with an
-    illiquidity premium.
-  - The effect of the monetary/fiscal policy mix on the yield curve. The Taylor rule.
-  - Business-cycle phase → which asset classes are favoured.
+  - Grinold-Kroner: D/P + (i + g) − ΔS + ΔP/E.
+  - Singer-Terhaar, blending integration and segmentation, plus an illiquidity premium.
+  - The policy mix → yield curve. The Taylor rule.
+  - The business cycle → which asset classes are favoured.
   - Exchange-rate drivers.
-- **Choosing among candidate allocations**
-  - First eliminate allocations that break a constraint (return floor, shortfall, liquidity,
-    risk limit).
-  - Then choose by Sharpe ratio or the "best fit" criterion the question states.
-- **Approaches**
-  - Asset-only MVO and its weaknesses (concentration, sensitivity to inputs). Fixes: reverse
-    optimization, Black-Litterman, resampling.
-  - Liability-relative / surplus optimization.
-  - Goals-based allocation for individuals (sub-portfolios per goal, probability and horizon).
-  - Risk parity.
-- **Rebalancing corridors.** A frequent "justify" question.
-  - Wider corridors: higher transaction costs, higher risk tolerance, higher correlation with
-    the rest of the portfolio.
-  - Narrower corridors: higher volatility.
+  - Emerging-market risks.
+  - Recommend changes to a global portfolio's weights from a macro view.
+- **Building and choosing an allocation**
+  - Formulate an **economic balance sheet**.
+  - Allocate using the **global market portfolio**.
+  - Mean-variance optimisation and its weaknesses. Fixes: reverse optimisation, Black-Litterman,
+    resampling.
+  - Monte Carlo and scenario analysis.
+  - Absolute and relative **risk budgets**.
+  - Liability-relative and goals-based allocation.
+  - Heuristic approaches (such as risk parity).
+  - Eliminate any allocation that breaks a constraint, then pick by the stated criterion.
+- **Rebalancing corridors** (a frequent "justify" question)
+  - Wider: higher costs, higher risk tolerance, higher correlation with the rest of the portfolio,
+    less liquid assets.
+  - After tax: range = pre-tax range ÷ (1 − t).
+  - Narrower: higher volatility.
 - **Real-world constraints**
-  - Taxes: after-tax return calculations; asset location (taxable vs tax-deferred accounts).
-  - Tactical asset allocation.
-  - Behavioural biases in allocation.
+  - Size, liquidity, horizon and regulation.
+  - Taxes and asset location.
+  - **Revise an allocation** when objectives or constraints change.
+  - Short-term (tactical) shifts.
+  - Behavioural biases.
 
-### Portfolio Construction (15–20%)
-- **Fixed income strategies** (heavily tested)
-  - Liability-driven investing and immunization. Conditions: PV(assets) ≥ PV(liabilities),
-    matched money or Macaulay duration, asset convexity above liability convexity but kept low.
-  - Cash-flow matching vs duration matching.
-  - Contingent immunization and its cushion.
-  - Yield-curve views → bullet vs barbell (steepening/flattening, convexity). Rolldown and carry.
-  - Decomposing expected return: yield income + rolldown + Δyield + credit + currency.
-  - Using futures or swaps to change duration: N = (BPV_target − BPV_portfolio) / BPV_futures.
-- **Credit strategies.** Spread duration, credit-curve views, top-down vs bottom-up.
-- **Equity**
-  - Active vs passive.
-  - Index construction and weighting choices.
-  - Factor tilts.
-  - Active share vs active risk (for example, a closet indexer has low active share and low
-    tracking error).
-  - Position sizing and constraints.
-- **Trading and execution.** *Trading Costs and Electronic Markets* is core. *Trade Strategy and
-  Execution* is in your PM pathway.
-  - Implementation shortfall decomposition: delay, trading/execution, opportunity cost, fees.
-  - Choosing an algorithm (VWAP, implementation shortfall, liquidity-seeking) given urgency,
-    order size and liquidity.
+### Portfolio Construction — core (15–20%)
+- **Fixed-income overview**
+  - The fixed-income return model: yield income + rolldown + Δyield + Δspread + currency.
+  - Leverage and its risks.
+  - Taxable vs tax-exempt investors.
+  - Describe LDI and cash-flow matching.
+  - Laddered portfolios.
+- **Equity overview:** the roles of equity, segmenting the universe, income and costs,
+  shareholder engagement, choosing a benchmark.
+- **Alternatives:**
+  - Their roles.
+  - Alternatives vs bonds as risk mitigators.
+  - Suitability.
+  - **Liquidity planning.**
+  - Monitoring an alternatives program.
+- **Private wealth (core):**
+  - Human and financial capital over the life stages.
+  - Returns, risk, objectives and constraints for individuals.
+  - Taxes and inflation.
+  - **Formulate an IPS for a private client.**
+- **Institutional investors:**
+  - DB pension risk factors (funded status, sponsor strength, plan design, workforce).
+  - **Evaluate an institution's IPS and its portfolio** (DB plan, SWF, endowment, foundation).
+  - Balance-sheet management for banks and insurers.
+- **Trading costs:** **calculate effective spreads and VWAP cost**. Describe implementation
+  shortfall and electronic trading.
+- **Institutional (SWF) case study:** evaluate risk exposures. **Evaluate an enterprise risk
+  management system and recommend improvements.**
 
-### Derivatives & Risk Management (10–15%) — calculation-heavy
+### Derivatives & Risk Management — core (10–15%) — calculation-heavy
 - **Option strategies**
-  - Covered call, protective put, collar, bull and bear spreads, straddle, calendar spread.
-  - Common question: *select the strategy for this view*, then calculate breakeven, maximum
-    gain and maximum loss.
-- **Changing exposure with futures, forwards and swaps.** Equity beta or duration overlays.
-  Number of contracts.
+  - Covered call, protective put, bull and bear spreads, straddle, collar, calendar spread.
+  - *Select the strategy for this view*, then calculate breakeven, maximum gain and maximum loss.
+  - Delta of a covered call or protective put vs a long asset plus a short forward.
+  - Buying a call vs selling a put on a short position.
+  - Volatility skew.
+- **Swaps, forwards and futures:**
+  - Change duration or beta, and work out the number of contracts:
+    N = (BPV_target − BPV_portfolio) / BPV_futures, where BPV_futures ≈ BPV_CTD / CF.
+  - Currency and equity overlays.
+  - Variance swaps.
+  - Inferring market expectations (fed funds futures).
+  - Using derivatives in asset allocation and rebalancing.
 - **Currency management** (a frequent essay topic)
-  - Hedge ratio choice. Strategic positions: passive → discretionary → active → overlay.
-  - Forward premium/discount and roll yield.
-  - When to under- or over-hedge.
-  - Cross hedges and proxy hedges. Minimum-variance hedge ratio.
-  - Emerging-market hedging issues.
-- **Volatility.** Reading the volatility skew. Delta hedging intuition.
+  - Strategic choice: passive → discretionary → active → overlay.
+  - **Formulate a currency program.**
+  - Roll yield.
+  - Active strategies: carry, fundamentals, technical, volatility.
+  - Lowering hedging costs with options, risk reversals and seagulls.
+  - Cross, macro and minimum-variance hedges.
+  - Emerging-market currencies.
 
-### Performance Measurement (5–10%)
-- **Attribution.** Interpret allocation vs selection effects (Brinson) and the fixed-income
-  attribution components.
-- **Choosing a manager or ranking performance**
-  - Sharpe vs Treynor vs information ratio vs Sortino vs appraisal ratio.
-  - Which ratio fits which situation (for example, Treynor for a well-diversified fund that is
-    part of a larger portfolio).
-- Capture ratios, drawdown, appraisal ratio. Manager-selection due diligence.
+### Performance Measurement — core (5–10%)
+- **Attribution:**
+  - Interpret return attribution (Brinson) and fixed-income attribution.
+  - Risk attribution.
+  - Asset-owner vs manager results.
+  - Benchmark quality.
+- **Appraisal:** **calculate Sortino, appraisal ratio, capture ratios, maximum drawdown and
+  drawdown duration**. Evaluate a manager's skill.
+- **Manager selection:**
+  - Type I and Type II errors.
+  - Style analysis.
+  - Pooled vehicles vs separate accounts.
+  - **Analyse a performance-based fee schedule.**
+- **GIPS (core):**
+  - The firm and discretion.
+  - Composites.
+  - Return calculation (TWR, Modified Dietz) and composite returns.
+  - Presentation rules.
+  - Verification.
 
-### Ethical & Professional Standards (10–15%)
+### Ethical & Professional Standards — core (10–15%)
 - Historically **mostly item sets**, but any topic can appear in either format.
 - If Ethics appears as an essay, the pattern is:
   - Identify the Standard violated.
   - Justify using the specific action in the case.
   - Recommend the corrective step.
-- Also covers the **Asset Manager Code**, which is firm-level and all-or-nothing.
-- **GIPS** is not part of core Ethics. Check whether it appears in your pathway's LOS.
-- 2027 change (per prep providers): one module per Standard, based on the Standards of Practice
-  Handbook, 12th edition, with the Asset Manager Code kept.
+- **2027 modules:**
+  - Code and Standards, including the Professional Conduct Program and disciplinary process.
+  - Guidance for each of Standards I–VII.
+  - Application of the Code and Standards at Level III.
+  - The **Asset Manager Code** (firm-level, all-or-nothing).
 - Drill cases: see [`cfa-level-3-ethics-drill.md`](cfa-level-3-ethics-drill.md).
 
-### Pathway (30–35%) — where many CR points sit
-- **Your pathway is Portfolio Management.** Its modules on your 2027 formula sheet are:
-  - Index-based equity strategies
-  - Active equity: strategies, and portfolio construction
-  - Liability-driven and index-based fixed income
-  - Yield curve strategies
-  - Credit strategies
-  - Trade strategy and execution
-  - An institutional case study
-
-  Expect "recommend the strategy or structure and justify it", plus calculations (futures/swap
-  overlays, DTS, implementation shortfall, trade-cost bps). Private Wealth and Private Markets are
-  separate pathways and are not tested for you. But the *Overview of Private Wealth Management*
-  (IPS, human capital, accrual and deferred taxes) is a **core** module, so it is tested.
+### Portfolio Management pathway (30–35%) — where many CR points sit
+- **Index-based equity:** full replication vs stratified sampling vs optimisation. Causes and
+  control of tracking error.
+- **Active equity:**
+  - Strategies: bottom-up, top-down, factor, activist.
+  - Active share vs active risk.
+  - Risk budgeting and position sizing.
+  - Long-only, long extension, long/short and market-neutral structures.
+- **LDI and index-based fixed income:**
+  - Single- vs multiple-liability strategies and immunization.
+  - Futures and swap overlays.
+  - Bond index challenges.
+  - Choosing a benchmark.
+- **Yield-curve strategies:**
+  - **Formulate positioning** for a rate, slope, shape or volatility view (bullet vs barbell,
+    rolldown, carry).
+  - Key rate durations.
+  - Strategies across currencies.
+- **Credit strategies:**
+  - Spread measures (why OAS is the best one).
+  - Bottom-up vs top-down.
+  - Liquidity and tail risk.
+  - CDS strategies.
+  - Positioning for a spread view.
+  - Structured products.
+- **Trade strategy and execution:**
+  - **Recommend and justify a trading strategy.**
+  - Algorithm choice.
+  - Implementation shortfall and trade-cost bp.
+  - Evaluating an execution.
+- **Institutional (Endowment) case study:**
+  - Liquidity tools and the illiquidity premium.
+  - Derivatives vs cash markets.
+  - Overlays for tactical allocation and rebalancing.
+  - ESG.
+  - Ethics in manager selection.
 
 ---
 
@@ -247,13 +303,8 @@ to answer them.
 ---
 
 ## Sources
+- [CFA Institute — 2027 Level III Core and Portfolio Management Pathway Topic Outlines (PDF)](https://www.cfainstitute.org/sites/default/files/2027leveliii-portfolio-management-pathwaytopicoutline_online.pdf)
 - [CFA Institute — Level III exam page](https://www.cfainstitute.org/programs/cfa-program/candidate-resources/level-iii-exam)
-- [CFA Institute — Level III exam and study tips](https://www.cfainstitute.org/discover/level-iii-exam-and-study-tips)
 - [CFA Institute — LOS command words (PDF)](https://www.CFAinstitute.org/-/media/documents/support/programs/cfa-and-cipm-los-command-words.pdf)
-- [CFA Institute — 2025 Curriculum Change Guidebook (PDF)](https://www.cfainstitute.org/-/media/documents/support/programs/cfa/cfa-program-curriculum-change-guidebook-2025.pdf)
-- [CFA Institute — 2025 L3 core topics combined (PDF)](https://www.CFAinstitute.org/-/media/documents/study-session/2025-l3-core-topics-combined.pdf)
 - [Kaplan Schweser — Level 3 FAQs (topic weights)](https://www.schweser.com/cfa/blog/become-a-cfa-charterholder/most-frequently-asked-questions-about-the-level-3-cfa-exam)
-- [Soleadea — Level 3 (weights, 2027)](https://soleadea.org/cfa-level-3)
-- [300hours — 2027 curriculum changes](https://300hours.com/cfa-curriculum-changes-2027/)
 - [UWorld — Approach to L3 essay questions](https://finance.uworld.com/blog/cfa/best-approach-to-tackle-cfa-level-3-essay-questions/)
-- [UWorld — Level 3 topics](https://finance.uworld.com/cfa/level-3-topics/)

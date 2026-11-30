@@ -8,8 +8,8 @@
 > **way to derive it or a memory hook**, plus the **exam cue that tells you to use it**. Part 9
 > is a page of mnemonics. The blank recall sheet in the PDF is for the daily 10-minute test.
 >
-> Formulas follow standard CFA notation. Before you commit anything to memory, check that each
-> formula appears in the LOS for **your** exam window and pathway. Topics move between years.
+> Formulas follow standard CFA notation. Scope was checked against CFA Institute's official 2027
+> Level III outline (see 8.0).
 
 ---
 
@@ -122,13 +122,16 @@ $$E(R) \approx \frac{D}{P} + (i + g) - \Delta S + \Delta\!\left(\frac{P}{E}\righ
   - *Expected income* $= \tfrac{D}{P} - \Delta S$
   - *Nominal earnings growth* $= i + g$
   - *Repricing* $= \Delta(P/E)$
+- **Long run:** earnings growth ≈ nominal GDP growth, $\Delta S \approx 0$, $\Delta(P/E) \approx 0$.
 - **Hook:** "Income, Growth, Repricing." **Worked number:** $2\% + (2\% + 3\%) - (-1\%) + 0\% = 8\%$.
 - **Exam cue:** "estimate the expected return on the equity market" plus a dividend yield, an
   inflation forecast and a buyback rate.
 
 ### 3.2 Singer-Terhaar (risk premium with partial integration)
 
-$$\begin{gathered}\text{Integrated: } RP_i = \rho_{i,M}\,\sigma_i\left(\frac{RP_M}{\sigma_M}\right) \\[4pt] \text{Segmented: } RP_i = \sigma_i\left(\frac{RP_M}{\sigma_M}\right)\end{gathered}$$
+$$\begin{gathered}\text{Integrated: } RP_i = \rho_{i,M}\,\sigma_i\left(\frac{RP_M}{\sigma_M}\right) \\[4pt] \text{Segmented: } RP_i = \sigma_i \times \text{Sharpe}_{\text{segmented mkt}}\end{gathered}$$
+
+(If the segmented market's Sharpe ratio isn't given, use the global one.)
 
 $$\begin{gathered}RP_i = \varphi\,RP_i^{\text{integrated}} + (1-\varphi)\,RP_i^{\text{segmented}} + \text{illiquidity premium} \\[4pt] E(R_i) = R_f + RP_i\end{gathered}$$
 
@@ -154,9 +157,9 @@ $$i^{*} = r_{\text{neutral}} + \pi_e + 0.5\,(\hat{Y}_e - \hat{Y}_{\text{trend}})
 | Fiscal | Monetary | Yield curve |
 |---|---|---|
 | Loose | Tight | High rates, **flat** curve |
-| Tight | Loose | Low rates, **steep** curve |
-| Loose | Loose | **Steep**, with inflation risk |
-| Tight | Tight | **Inverted** or low |
+| Tight | Loose | **Moderately steep** curve |
+| Loose | Loose | **Steep** curve |
+| Tight | Tight | **Inverted** curve |
 
 **Hook:** monetary policy moves the *short* end; fiscal policy and inflation move the *long* end.
 
@@ -237,15 +240,31 @@ $$\begin{gathered}R_{\text{after-tax}} = r\,(1-t) \\[4pt] \sigma_{\text{after-ta
 - **Asset location:** in general, put tax-*inefficient* assets (bonds, high-turnover strategies)
   in tax-advantaged accounts, and tax-*efficient* assets (buy-and-hold equity) in taxable accounts.
 
+### 3.13 Behavioural biases in asset allocation (core LOS: identify and overcome)
+
+| Bias | How it shows up | Remedy |
+|---|---|---|
+| **Loss aversion** | Too little risk, or holding losers | Goals-based framing and buckets. Rebalancing policy. |
+| **Illusion of control** | Concentrated, active bets; trading too much | Start from the global market portfolio. Diversify. |
+| **Mental accounting** | Treating money pools separately | Goals-based approach (use the bias deliberately). Look at the total portfolio. |
+| **Representativeness / recency** | Chasing recent winners; trend extrapolation | Long-run data and CMEs. Disciplined rebalancing. |
+| **Framing** | Decisions change with how risk is presented | Show risk several ways (ranges, losses, probabilities). |
+| **Availability / familiarity** | Home bias; favouring well-known names | Global market portfolio as the baseline. |
+
+- **Say it:** "**Losers Ignore Math, Recent Frames Annoy**" (Loss aversion, Illusion of control,
+  Mental accounting, Recency/representativeness, Framing, Availability).
+- **General fix:** good investment governance, meaning a written policy, a committee and a
+  long-term focus.
+
 ---
 
 # Part 4 — Fixed Income (core FI overview + PM pathway: LDI, yield curve, credit)
 
 ### 4.1 Expected return decomposition (a classic CR calculation)
 
-$$E(R) \approx \underbrace{\text{Yield income} + \text{Rolldown return}}_{\text{Rolling yield}} + E(\Delta P \mid \Delta y) - \text{Credit losses} \pm \text{Currency}$$
+$$\begin{gathered}E(R) \approx \underbrace{\text{Yield income} + \text{Rolldown return}}_{\text{Rolling yield}} \\[4pt] +\; E(\Delta P \mid \Delta y) + E(\Delta P \mid \Delta s) - \text{Credit losses} \pm \text{Currency}\end{gathered}$$
 
-$$\begin{gathered}\text{Yield income} = \frac{\text{Annual coupon}}{\text{Price}} \\[4pt] \text{Rolldown} = \frac{P_{\text{rolled}} - P_0}{P_0} \\[4pt] E(\Delta P \mid \Delta y) \approx -\,\text{ModDur}\cdot\Delta y + \tfrac12\,\text{Convexity}\cdot(\Delta y)^2\end{gathered}$$
+$$\begin{gathered}\text{Yield income} = \frac{\text{Annual coupon}}{\text{Price}} \\[4pt] \text{Rolldown} = \frac{P_{\text{rolled}} - P_0}{P_0} \\[4pt] E(\Delta P \mid \Delta y) \approx -\,\text{ModDur}\cdot\Delta y + \tfrac12\,\text{Convexity}\cdot(\Delta y)^2 \\[4pt] E(\Delta P \mid \Delta s) \approx -\,\text{SpreadDur}\cdot\Delta s + \tfrac12\,\text{SpreadCon}\cdot(\Delta s)^2\end{gathered}$$
 
 ![Fixed-income expected return as a waterfall](diagrams/fi-return.svg)
 
@@ -326,7 +345,7 @@ Active share measures the *holdings* difference. Active risk measures the *retur
 
 | | Low TE | High TE |
 |---|---|---|
-| **Low active share** | **Closet indexer** | **Factor bets** (few names, big factor tilts) |
+| **Low active share** | **Closet indexer** | **Factor bets** (holdings close to the benchmark, large sector or factor tilts) |
 | **High active share** | **Diversified stock picker** | **Concentrated stock picker** |
 
 ### 5.2 Fundamental law of active management
@@ -345,13 +364,14 @@ $$\begin{gathered}IS = \text{Paper return} - \text{Actual return} = \text{Delay}
 | Component | Formula (for a **buy**; reverse the sign for a sell) |
 |---|---|
 | **Delay cost** | executed shares × (arrival price − decision price) |
-| **Execution (trading) cost** | Σ executed shares × (execution price − arrival price) |
+| **Trading cost** | Σ executed shares × (execution price − arrival price) |
 | **Opportunity cost** | unexecuted shares × (cancel/close price − decision price) |
 | **Fixed fees** | commissions and fees |
 
 ![Implementation shortfall on a price timeline](diagrams/is-timeline.svg)
 
 - **Say it:** $P_d$ = **Decide**, $P_0$ = **Arrive**, $p_j$ = **Deals**, $P_n$ = **Now**. Delay runs Decide→Arrive, trading runs Arrive→Deals, and opportunity is the shares you never got, priced Decide→Now.
+- **Execution cost = delay + trading** = Σ executed shares × (execution price − decision price).
 - Divide by the paper-portfolio value (shares × decision price) to get bp.
 - **Hook:** "**D-E-O-F**": decide, execute, opportunity missed, fees.
 
@@ -362,7 +382,7 @@ $$\begin{gathered}IS = \text{Paper return} - \text{Actual return} = \text{Delay}
 | Small order, liquid stock, low urgency | **Scheduled algorithm (VWAP/TWAP)** |
 | Urgent, alpha decays fast, liquid | **Arrival price / implementation-shortfall algorithm** |
 | Large order relative to volume, illiquid | **Liquidity-seeking algorithm, dark pools, high-touch broker** |
-| Very large or complex, need for anonymity | **Broker risk trade / principal trade** |
+| Very large order, high urgency, needs certainty of execution | **Broker risk trade / principal trade** (higher explicit cost) |
 
 ---
 
@@ -382,6 +402,7 @@ $$\begin{gathered}IS = \text{Paper return} - \text{Actual return} = \text{Delay}
 
 ![Option strategy payoff shapes](diagrams/options.svg)
 
+- **Value vs profit at expiry:** value = the payoff (e.g., covered call: $S_T - \max(S_T - X, 0)$). Profit = value − initial cost (e.g., covered call: value $- S_0 + c_0$).
 - **Breakeven hook:** "**Buyers need the price to travel the premium**" (calls above the strike,
   puts below).
 - For a stock-plus-option position, start from $S_0$: add the premium you paid, or subtract the
@@ -395,14 +416,7 @@ $$N_f = \left(\frac{\beta_{\text{target}} - \beta_{\text{portfolio}}}{\beta_{f}}
 - **Synthetic cash** = long stock + short futures. **Synthetic equity** = cash + long futures.
 - **Hook:** "gap ÷ size of one contract", the same logic as bond duration (4.2).
 
-### 6.3 Delta hedging
-
-$$\text{Number of options} = -\,\frac{\Delta_{\text{position}}}{\Delta_{\text{option}}}$$
-
-- Rebalance as gamma changes delta.
-- Gamma is highest when the option is at-the-money and near expiry.
-
-### 6.4 Currency returns and risk
+### 6.3 Currency returns and risk
 
 $$\begin{gathered}R_{DC} = (1 + R_{FC})(1 + R_{FX}) - 1 \\[4pt] \sigma^2(R_{DC}) \approx \sigma^2(R_{FC}) + \sigma^2(R_{FX}) + 2\rho\,\sigma(R_{FC})\,\sigma(R_{FX})\end{gathered}$$
 
@@ -413,7 +427,7 @@ $$h_{\text{min-var}} = \rho\,\frac{\sigma(R_{DC})}{\sigma(R_{FX})} \quad(\text{t
   yield if the foreign currency trades at a **forward premium** (it has the lower interest rate).
 - **Hook: "Hedging a high-yielder costs you carry."**
 
-### 6.5 Strategic currency positioning (decision rule)
+### 6.4 Strategic currency positioning (decision rule)
 **Passive hedging → Discretionary → Active currency management → Currency overlay**
 (from least to most active).
 
@@ -431,6 +445,12 @@ $$h_{\text{min-var}} = \rho\,\frac{\sigma(R_{DC})}{\sigma(R_{FX})} \quad(\text{t
 **Hedge less** when the foreign asset returns and the currency move against each other (a natural
 hedge, common for equities), or when hedging costs or roll yield are punitive (hedging a high-yield
 currency). Use **cross or proxy hedges** when the direct forward is illiquid. They add basis risk.
+
+**Emerging-market currencies (LOS):**
+- Thin liquidity and high trading costs.
+- Non-deliverable forwards (NDFs) where controls apply.
+- Fat tails and sudden devaluations, which spread to other markets (contagion).
+- Carry trades work until a crisis, then unwind violently.
 
 **Active currency strategies and hedging tools (LOS):**
 - **Carry trade:** borrow the low-yield currency and invest in the high-yield one. It profits
@@ -487,40 +507,33 @@ $$\begin{gathered}\text{Allocation}_i = (w_{P,i} - w_{B,i})(R_{B,i} - R_B) \\[4p
 
 ### 8.0 The map — what's core, what's your pathway, what to drop
 
-| Volume | Modules (from your sheet) | Notes in this pack |
+| Volume | Modules (official 2027 outline) | Notes in this pack |
 |---|---|---|
 | **Core 1 — Asset Allocation** | CME Part 1 & 2 · Overview of AA · Principles of AA · AA with Real-World Constraints | Part 3 + 8.5 |
-| **Core 2 — Portfolio Construction** | Equity PM overview · FI PM overview · **Alternatives** · **Private Wealth overview** · **Institutional investors** · Trading costs & electronic markets · SWF case study | Parts 4–5 + **8.1–8.3** + 8.5 |
+| **Core 2 — Portfolio Construction** | Equity PM overview · FI PM overview · **Alternatives** · **Private Wealth overview** · **Institutional investors** · Trading costs & electronic markets · Institutional (SWF) case study | Parts 4–5 + **8.1–8.3** + 8.5 |
 | **Core 3 — Performance Measurement** | Performance evaluation · **Manager selection** · **GIPS** | Part 7 + 8.4 + 8.5 |
 | **Core 4 — Derivatives & Risk** | Option strategies · Swaps/forwards/futures strategies · Currency management | Part 6 + 8.5 |
-| **PM pathway** | Index-based equity · Active equity: strategies · Active equity: portfolio construction · **LDI & index-based FI** · **Yield curve strategies** · **Credit strategies** · **Trade strategy & execution** · Institutional case study | 4.2–4.5, 5.1–5.4 + **8.6** |
+| **PM pathway** | Index-based equity · Active equity: strategies · Active equity: portfolio construction · **LDI & index-based FI** · **Yield curve strategies** · **Credit strategies** · **Trade strategy & execution** · Institutional (Endowment) case study | 4.2–4.5, 5.1–5.4 + **8.6** |
 
-**Corrections to what I told you earlier:**
-- **Private Wealth basics are core, so don't skip them.** That covers the IPS, risk tolerance,
-  human capital, and the accrual and deferred capital-gains tax formulas (8.1).
-- **There's no hedge-fund strategies module.** I've removed that table. For alternatives, know
-  their *roles*, liquidity planning and de-smoothing (8.3).
+**Key scope facts:**
+- The *Overview of Private Wealth Management* is **core**: the IPS, human capital, and accrual and
+  deferred taxes (8.1).
+- There is **no hedge-fund strategies module**. For alternatives, know their roles, liquidity
+  planning and de-smoothing (8.3).
 
-**Removed items, checked against the official 2027 LOS:**
+**Not required for 2027 (checked against the official LOS):**
 
 | Item | In the 2027 LOS? | Verdict |
 |---|---|---|
 | Roy's safety-first ratio | No. *Principles of AA* covers MVO, the global market portfolio, Monte Carlo, risk budgets, liability-relative and goals-based approaches, and heuristics. No safety-first LOS. | **Not required.** Know "shortfall risk" only as a concept in goals-based allocation. |
 | M² | No. The only calculation LOS in *Performance Evaluation* is: "calculate and interpret the **Sortino ratio, appraisal ratio, upside/downside capture, maximum drawdown and drawdown duration**." | **Not required.** Sharpe, Treynor and IR stay, because they're on your sheet and in the reading. |
 | Optimal active risk, $SR_P^2 = SR_B^2 + IR^2$ | No. These come from the Level II reading *Analysis of Active Portfolio Management*. The L3 LOS cover Active Share vs active risk, risk budgeting and position sizing. | **Not required.** Keep the basic fundamental law (it's on your sheet). |
-| Wealth tax, TDA/TEA, accrual-equivalent formulas | Partly. The core *PWM overview* LOS says "evaluate how various **types of taxes** … and inflation influence investment decisions". | **Formulas not required.** Know the *types* of taxes qualitatively (8.1). |
+| Wealth tax, tax-exempt-account and accrual-equivalent formulas | Partly. The core *PWM overview* LOS says "evaluate how various **types of taxes** … and inflation influence investment decisions". | **Formulas not required.** Know the *types* of taxes qualitatively (8.1). The after-tax value of a tax-deferred account (3.12) stays, because it is part of *AA with Real-World Constraints*. |
 | Gift vs bequest relative value | No (that's the Private Wealth pathway). | **Not required.** |
 | Private-equity DPI/TVPI | No calculation LOS. *Alternatives* asks you to "discuss considerations in **monitoring** alternative investment programs". | **Formulas not required.** Know that private funds are monitored with IRR and multiples (8.3). |
 | Hedge-fund strategy table | No module in the core or your pathway. | **Not required.** |
-
-**Added because the official LOS require them:**
-- drawdown duration (8.5)
-- options on a *short* underlying position (8.5)
-- types of taxes (8.1)
-- monitoring of alternatives programs (8.3)
-- currency trading strategies (6.5)
-- the laddered bond portfolio (8.5)
-- the SAMURAI benchmark test (Part 9)
+| Dynamic delta hedging | No LOS. The options LOS cover position deltas of a covered call and a protective put only. | **Not required.** |
+| "Moderate cognitive / adapt to emotional" bias framework | No. That's the Private Wealth pathway's behavioural reading. | **Not required.** Use the core AA bias list (3.13). |
 
 ---
 
@@ -540,8 +553,8 @@ $$HC = \sum_{t=1}^{N} \frac{p(s_t)\, w_{t-1}\,(1+g_t)}{(1 + r_f + y)^t}$$
 
 - **Hook:** it's a bond valuation where the coupons are your wages. $p(s_t)$ is the
   survival probability. $y$ is a risk premium for how volatile your job's income is.
-- Higher $y$ (volatile, "equity-like" job) ⇒ lower HC ⇒ hold **less** equity in the financial
-  portfolio.
+- A higher $y$ signals *equity-like* human capital (volatile, tied to markets). So hold **less**
+  equity in the financial portfolio.
 
 **Accrual taxes (taxed every year):**
 
@@ -573,7 +586,6 @@ $$\begin{gathered}FV = \left[1 + R_{INC}(1-t_x) + R_{CAP}\right]^T \\[4pt] -\; \
 - **Decision rules:**
   - Human capital: bond-like job ⇒ more equity; equity-like job ⇒ more bonds.
   - Don't hold your employer's stock on top of employer-linked income.
-  - Biases: moderate cognitive biases, adapt to emotional ones (rich ⇒ adapt more).
 
 ### 8.2 Institutional investors (CORE)
 
@@ -638,6 +650,21 @@ $$\begin{gathered}NAV_t = NAV_{t-1}(1+G) + C_t - D_t \\[4pt] C_t = RC_t\,(CC - P
 - Compliance is **firm-wide**. Every actual, fee-paying, discretionary portfolio must be in a
   composite.
 - **No partial compliance.**
+- **Presentation:** at least 5 years of history (or since inception), adding a year until 10.
+  Show gross-of-fees and/or net-of-fees returns.
+- **Valuation:** at least monthly, and at the date of large cash flows.
+  - Recommended hierarchy: quoted prices for identical assets → quoted prices for similar
+    assets → other market-based inputs → subjective (unobservable) inputs.
+- **Money-weighted returns** are allowed only when the firm controls external cash flows *and*
+  the portfolio is closed-end, fixed-life, fixed-commitment, or significantly illiquid.
+- **Composite timing:**
+  - Add new portfolios on a consistent, documented policy.
+  - Keep terminated portfolios through the last full period under management.
+  - Never move portfolios between composites to improve results; only a documented change in
+    strategy justifies a move.
+- **Portability:** a past firm's record may be linked only if substantially all decision-makers
+  moved, the decision-making process is substantially intact, and records support the
+  performance.
 - Verification is optional and covers the whole firm.
 
 $$\begin{gathered}r_{TWR} = (1+r_1)(1+r_2)\cdots(1+r_n) - 1 \\[4pt] r_{\text{ModDietz}} = \frac{V_1 - V_0 - CF}{V_0 + \sum_i CF_i\,w_i}, \quad w_i = \frac{CD - D_i}{CD}\end{gathered}$$
@@ -668,13 +695,14 @@ $$\begin{gathered}\operatorname{var}(r_{\text{true}}) = \frac{1+\lambda}{1-\lamb
 
 - **Covariance matrix inputs:**
   - Sample statistics need $N$ variances plus $\tfrac{N(N-1)}{2}$ covariances.
-  - A $K$-factor model needs $N\times K$ sensitivities plus $\tfrac{K(K+1)}{2}$ factor (co)variances.
+  - A $K$-factor model needs $N\times K$ sensitivities, $\tfrac{K(K+1)}{2}$ factor (co)variances, and $N$ residual variances.
 - **Currency reciprocal:** if $f$ moves $x\%$ against $d$, then $d$ moves $\tfrac{1}{1+x} - 1$
   against $f$.
 - **Equity risk premium:** equity-vs-bills premium = term premium (bonds − bills) + equity-vs-bond premium.
 - **Building blocks:**
   - Bill = real rate + inflation premium.
   - Long government bond: add a term premium and a liquidity premium.
+  - Inflation-linked government bond: real rate + term premium + liquidity premium (no inflation premium).
   - Corporate bond: add a credit premium.
   - Callable bond: add a call premium.
 - **Dornbusch overshooting:** in the long run, the expected currency move equals the sum of the
@@ -703,6 +731,14 @@ $$\begin{gathered}HHI = \sum w_i^2 \\[4pt] N_{\text{effective}} = \frac{1}{HHI} 
 - Midquote = (bid + ask)/2.
 - **Effective-spread cost** = trade size × (trade − mid) for a buy, or × (mid − trade) for a sell.
 - **VWAP cost** = trade size × (trade VWAP − benchmark VWAP) for a buy (reverse for a sell).
+- **Electronic markets (qualitative LOS):**
+  - **Fragmentation:** the same stock trades on many venues.
+  - **Types of electronic trader:** news traders, dealers and market makers, arbitrageurs,
+    buy-side traders, quant/HFT traders.
+  - **Low latency:** gives an edge in seeing and reacting first.
+  - **Risks:** flash crashes and runaway algorithms. Regulators use circuit breakers, kill
+    switches and surveillance.
+  - **Abusive practices:** layering and spoofing, front-running and bluffing.
 
 **FI overview:**
 
@@ -767,9 +803,9 @@ $$\begin{gathered}S_0 + p_0 = c_0 + \frac{X}{(1+r)^T} \\[4pt] \frac{F_0}{(1+r)^T
 
 $$\begin{gathered}N_S = \frac{MDUR_T - MDUR_P}{MDUR_S}\times MV_P \\[4pt] BPVHR = \frac{BPV_T - BPV_P}{BPV_{CTD}}\times CF \\[4pt] BPV_{\text{money mkt}} = \text{Face}\times\frac{\text{days}}{360}\times 0.0001\end{gathered}$$
 
-$$\begin{gathered}\text{Invoice} = \frac{\text{Futures settlement price}}{100}\times CF\times\text{Contract size} \\[4pt] \sigma_{\text{annual}} = \sigma_{\text{monthly}}\sqrt{\tfrac{252}{21}} \\[4pt] \beta_{\text{effective}} = \frac{\%\Delta\text{Portfolio}}{\%\Delta\text{Index}}\end{gathered}$$
+$$\begin{gathered}\text{Principal invoice} = \frac{\text{Futures settlement price}}{100}\times CF\times\text{Contract size} \\[4pt] \sigma_{\text{annual}} = \sigma_{\text{monthly}}\sqrt{\tfrac{252}{21}} \\[4pt] \beta_{\text{effective}} = \frac{\%\Delta\text{Portfolio}}{\%\Delta\text{Index}}\end{gathered}$$
 
-$$\text{Variance swap payoff} = \text{Vega notional}\times\frac{\sigma^2_{\text{realised}} - X^2}{2X} = \text{Variance notional}\times(\sigma^2_{\text{realised}} - X^2)$$
+$$\begin{gathered}\text{Variance swap payoff} = \text{Vega notional}\times\frac{\sigma^2_{\text{realised}} - X^2}{2X} \\[4pt] = \text{Variance notional}\times(\sigma^2_{\text{realised}} - X^2)\end{gathered}$$
 
 $$\sigma^2_t = \tfrac{t}{T}\,\sigma^2_{\text{realised}(0,t)} + \tfrac{T-t}{T}\,\sigma^2_{\text{implied}(t,T)} \;\; (\text{then discount to value a swap mid-life})$$
 
@@ -814,6 +850,15 @@ $$\begin{gathered}CV_i = x_i\,C_{ip}\;\;(\text{absolute}) \\[4pt] CAV_i = (x_i -
 - **IC:** the Pearson IC is the correlation between factor scores and next-period returns.
   The Spearman IC is the same thing using ranks.
 - **Turnover** = min(purchases, sales) ÷ average net assets.
+- **Index weighting:** market-cap (cheap, but concentrates in large and expensive stocks), equal
+  weight (small-cap tilt, high turnover), fundamental (value tilt). Factor ("smart beta")
+  indexes target return, risk or diversification.
+- **Portfolio structures:**
+  - **Long-only.**
+  - **Long extension (130/30):** shorting lets the manager express negative views and raises TC.
+  - **Long/short:** gives up market exposure to earn spread returns.
+  - **Equitized market-neutral:** a long/short book plus index futures for beta.
+  - More shorting means more costs, risk and borrowing constraints.
 - **Exposure:** gross = long + |short|; net = long − |short|.
 - **Hook for $R_g$:** leverage multiplies return *and* volatility. The variance drag
   $\tfrac12(k\sigma)^2$ grows with $k^2$, so too much leverage *lowers* compounded return.
@@ -838,8 +883,9 @@ $$\begin{gathered}\text{Slope} = y_{\text{long}} - y_{\text{short}} \\[4pt] \tex
 $$\begin{gathered}\text{Repo carry} = \text{Coupon} \pm \text{Rolldown} - \text{Financing} \\[4pt] \text{Receive-fixed swap} = (\text{Swap rate} - MRR) + \%\Delta MTM \\[4pt] KRD_k = -\frac{1}{PV}\frac{\Delta PV}{\Delta r_k}\end{gathered}$$
 
 - A long futures position returns %Δfutures price minus the margin cost.
-- A **butterfly > 0** means the middle of the curve is high relative to the wings (positive
-  curvature). Buy the wings and sell the body if you expect it to fall.
+- A **butterfly > 0** means the middle of the curve is high relative to the wings.
+  - Expect it to **rise** (the body cheapens): buy the wings, sell the body (barbell over bullet).
+  - Expect it to **fall** (the body richens): buy the body, sell the wings.
 - (Your sheet leaves the minus sign out of the KRD formula; the minus is standard.)
 
 **Credit strategies:**
@@ -853,7 +899,14 @@ $$\begin{gathered}DTS = \text{Spread duration}\times\text{Spread} \\[4pt] \Delta
   - **G-spread** is measured against an interpolated government yield.
   - **I-spread** is measured against the swap rate.
   - **Asset swap spread** = bond coupon − swap rate.
+  - **Z-spread:** a constant spread over the spot curve.
+  - **OAS** = Z-spread with the value of embedded options removed. It is the preferred measure
+    because it is comparable across bonds with and without options.
   - Portfolio OAS is the market-value-weighted average OAS.
+- **Tail risk:** VaR, and CVaR (the expected loss *beyond* VaR). Manage it with diversification,
+  position limits and CDS/CDX protection.
+- **Structured alternatives:** CLOs, ABS and CDX indexes give credit exposure with different
+  liquidity and risk.
 - **FRNs:** price by discounting coupons of (MRR + quoted margin) at (MRR + discount margin).
   - Effective rate duration $= \tfrac{PV_- - PV_+}{2\,\Delta MRR\,PV_0}$ (small, because the coupon resets).
   - Effective spread duration $= \tfrac{PV_- - PV_+}{2\,\Delta DM\,PV_0}$ (close to maturity).
@@ -863,7 +916,6 @@ $$\begin{gathered}DTS = \text{Spread duration}\times\text{Spread} \\[4pt] \Delta
     when the spread exceeds the coupon.
   - **CDS price** per 1 of notional ≈ 1 − upfront.
   - **When spreads widen, the protection buyer gains** ≈ Δspread × EffSpreadDur × notional.
-  - Check the curriculum's version of these.
 - **Hook for DTS:** spreads move *proportionally*. Wide-spread bonds move more in bp terms, so
   DTS captures risk better than spread duration alone.
 
@@ -905,9 +957,8 @@ $$\begin{gathered}\text{Arrival cost (bp)} = \text{Side}\times\frac{\bar P - P_0
 | **Sharpe = all of it; Treynor = part of it** | Which risk-adjusted ratio to use |
 | **TTLLU** | IPS constraints |
 | **Lower of ability and willingness** | Overall risk tolerance |
-| **Moderate the mind, adapt to the heart** | Cognitive biases → moderate; emotional → adapt (rich → adapt more) |
 | **Pay late, pay once** | Why tax deferral wins |
-| **LOSSER** | Emotional biases: Loss aversion, Overconfidence, Self-control, Status quo, Endowment, Regret aversion |
+| **Losers Ignore Math, Recent Frames Annoy** | Biases in AA: Loss aversion, Illusion of control, Mental accounting, Recency, Framing, Availability |
 | **Clients > Employer > Me** | Priority of transactions (ethics) |
 | **Written consent vs disclosure** | IV(B) needs written consent; I(B) and VI(A) need disclosure |
 | **SAMURAI** | A valid benchmark is Specified in advance, Appropriate, Measurable, Unambiguous, Reflective of current investment opinions, Accountable, Investable |

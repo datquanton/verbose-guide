@@ -4,10 +4,14 @@
 > where the obvious answer is often wrong. Each answer gives the ruling, the Standard, why, and
 > what should have been done instead. Answers are folded away so you can test yourself first.
 >
-> **2027 curriculum check.** Prep providers report that Level III Ethics is being expanded to one
-> module per Standard, based on the *Standards of Practice Handbook, 12th edition*, with the
-> **Asset Manager Code** kept as the final module. Use the 12th-edition Handbook text as the
-> final authority wherever its wording differs from this sheet.
+> **2027 scope.** The official 2027 Level III outline has:
+> - the Code and Standards, including the Professional Conduct Program and disciplinary process
+> - one guidance module for each of Standards I–VII
+> - *Application of the Code and Standards: Level III*
+> - the **Asset Manager Code**
+>
+> Prep providers report that the guidance follows the *Standards of Practice Handbook, 12th
+> edition*. Where its wording differs from this sheet, the Handbook wins.
 >
 > **How to drill.** Answer each case in exam style: *Violation? Which Standard? Justify in one
 > line. What is the corrective action?* Score 1 point for the right ruling and 1 point for the
@@ -24,7 +28,7 @@
 | 3 | Law vs Code | Follow the **stricter** of applicable law and the Code. When the law is looser, the Code governs. |
 | 4 | Discovering wrongdoing | You must **dissociate** (I(A)). The Code does **not** require reporting to regulators, though law might. Reporting to compliance or a supervisor is the expected step. |
 | 5 | Mosaic theory | Public information plus *non-material* nonpublic information is fine to act on, even if the conclusion is material. **Material and nonpublic = no trading, however you obtained it.** |
-| 6 | Soft dollars | Client brokerage belongs to the **client**. Use it only for research that helps *that client's* investment decisions. Allocate mixed-use items. |
+| 6 | Soft dollars | Client brokerage belongs to the **client**. Use it only for research that directly helps the manager's investment decisions for clients, never for running the firm. Allocate mixed-use items. |
 | 7 | Directed brokerage | Allowed, because it is the client's asset. Disclose that best execution may suffer, and consider getting written acknowledgment. |
 | 8 | Who is the client in a pension plan | **Participants and beneficiaries**, not the sponsor's management. |
 | 9 | Fair dealing ≠ equal dealing | Premium service tiers are fine if disclosed and open to anyone who pays. Disseminating recommendations or allocating trades unfairly is not. |
@@ -35,7 +39,7 @@
 | 14 | Leaving to compete | Preparing to leave is fine. **Soliciting clients before leaving, or taking records or client lists, is not.** Knowing clients' names is not confidential. |
 | 15 | Exam talk | You may discuss broad curriculum areas. Revealing **specific questions or which topics were or weren't tested** is a violation (VII(A)). |
 | 16 | Cautionary letter vs sanction | A **cautionary letter is not a disciplinary sanction**. Member sanctions are public censure → suspension → revocation ("CSR"). Candidates face suspension or prohibition from the Program. |
-| 17 | Proposed sanction | The member or candidate may **accept or reject** it. If they reject it, a **hearing panel** (DRC members and volunteers) decides *whether* there was a violation and *what* the sanction is. |
+| 17 | Proposed sanction | The member or candidate may **accept or reject** it. If they reject it, a **hearing panel** (DRC members and CFA Institute member volunteers affiliated with the DRC) decides *whether* there was a violation and *what* the sanction is. |
 
 ---
 
@@ -46,7 +50,7 @@
 **1. Two jurisdictions.**
 Mai is a CFA charterholder and a citizen of Country H. Country H's insider-trading law applies to
 its citizens wherever they work. She works in Country L, which has no insider-trading law. She
-hears nonpublic merger news from a client and buys the target's shares for her own account.
+hears material nonpublic merger news from a client and buys the target's shares for her own account.
 Has she violated the Standards, and which body of rules governs her?
 
 <details><summary>Answer</summary>
@@ -57,7 +61,7 @@ and local law. Country L having no law doesn't make the trade acceptable: the Co
 </details>
 
 **2. The colleague's scheme.**
-Tomas finds that a colleague is backdating trade tickets to move gains into a favoured account.
+Tomas, a CFA charterholder, finds that a colleague is backdating trade tickets to move gains into a favoured account.
 Tomas reports it to compliance, but nothing changes. Is Tomas required to report to the regulator
 under the Code? What must he do?
 
@@ -155,8 +159,8 @@ of how she reached it.
 
 **9. The misdirected email.**
 A PM receives an email meant for the firm's investment-banking team. It mentions an unannounced
-acquisition. He doesn't trade, but he tells his team to "avoid shorting the target for now."
-Violation?
+acquisition. He doesn't trade himself, but he tells his team to cover their existing short
+positions in the target. Violation?
 
 <details><summary>Answer</summary>
 
@@ -168,14 +172,15 @@ take no action based on it.
 
 **10. Expert network.**
 A consultant arranges a call with a mid-level employee of a key supplier. The employee says unit
-orders from the analyst's covered company fell 40% last month, which hasn't been disclosed.
-Violation?
+orders from the analyst's covered company fell 40% last month, which hasn't been disclosed. The
+analyst, a CFA charterholder, then cuts her rating to Sell before the data is released. Violation?
 
 <details><summary>Answer</summary>
 
-**Violation of II(A).** The order data is material, and it is nonpublic because it was disclosed in
-breach of the employee's duty to his employer. The analyst should end that line of questioning,
-make no use of the information, and notify compliance. The firm's expert-network procedures should
+**Violation of II(A).** The order data is material, and it is nonpublic because it hasn't been
+released to the market. Under the Code, how it was obtained (or whether the source breached a duty)
+doesn't matter. She should have ended that line of questioning, made no use of the information
+and notified compliance. The firm's expert-network procedures should
 prevent this kind of call.
 </details>
 
@@ -196,7 +201,7 @@ valuation date, shows an intent to mislead.
 ### Standard III — Duties to Clients
 
 **12. Research for whom?**
-A manager uses client commissions (soft dollars) to pay for (a) a third-party credit research
+A manager who is a CFA charterholder uses client commissions (soft dollars) to pay for (a) a third-party credit research
 service, (b) the firm's new CRM system for marketing, and (c) a data terminal used about 70% for
 research and 30% for administration.
 
@@ -256,16 +261,15 @@ A personal or family account that is *not* a client account must come after clie
 </details>
 
 **17. Premium service.**
-A firm sends research summaries to "Platinum" clients two hours before other clients. Platinum
+A firm sends rating changes to "Platinum" clients two hours before other clients. Platinum
 clients pay a higher fee, the tier is disclosed, and any client can upgrade. Violation?
 
 <details><summary>Answer</summary>
 
-**This is the harder variant.** Different *service levels* (more contact, more detailed analysis)
-are fine if disclosed and open to all. **Disseminating investment recommendations or changes to
-some clients before others** so they can trade first is not fair dealing, even if they pay for it.
-Treat this as a **likely violation of III(B)**. Recommendations should be released to all clients
-at the same time, while added *services* can be tiered.
+**Violation of III(B) Fair Dealing.** Different *service levels* (more contact, more detailed
+analysis) are fine if disclosed and open to all. **Disseminating changes in recommendations to some
+clients before others** so they can trade first is not fair dealing, even if they pay for it.
+Release rating changes to all clients at the same time. Only the added *services* can be tiered.
 </details>
 
 **18. The unsolicited trade.**
@@ -301,8 +305,9 @@ firm name and period. She had sole responsibility for that portfolio.
 (a) **Violation of III(D) Performance Presentation.** Simulated or back-tested results must be
 clearly identified as hypothetical.
 (b) **Generally acceptable**, provided the record is fairly attributed (firm and period disclosed)
-and she was responsible for it. She also needs records to support it, and must meet GIPS
-portability rules if claiming GIPS compliance.
+and she was responsible for it. She also needs records to support it, which she may not take from
+her former employer without its consent (IV(A), V(C)). She must also meet GIPS portability rules
+if claiming GIPS compliance.
 </details>
 
 **21. Confidentiality exceptions.**
@@ -338,18 +343,19 @@ their names isn't confidential.
 </details>
 
 **23. LinkedIn contacts.**
-A departing analyst keeps her LinkedIn connections, including clients she met through work. The
-firm's policy says business social-media accounts and contacts belong to the firm. Violation?
+A departing analyst, a CFA charterholder, keeps her LinkedIn connections, including clients she met
+through work. She used the account to market the firm's services, and firm policy says business
+social-media accounts and contacts belong to the firm. Violation?
 
 <details><summary>Answer</summary>
 
-**Likely violation of IV(A)** if the account was used for firm business and firm policy treats
-those contacts as firm property. Follow the employer's policy. Best practice is to keep personal
+**Violation of IV(A).** The account was used for firm business, and firm policy treats those
+contacts as firm property. Follow the employer's policy. Best practice is to keep personal
 and business social-media accounts separate.
 </details>
 
 **24. The board seat.**
-A PM is offered a paid seat on a private company's board. He tells his supervisor orally, and the
+A PM who is a CFA charterholder is offered a paid seat on a private company's board. He tells his supervisor orally, and the
 supervisor nods. He accepts. Violation?
 
 <details><summary>Answer</summary>
@@ -361,7 +367,7 @@ advance. An oral nod isn't enough. It also needs disclosure of conflicts (VI(A))
 
 **25. The client's bonus offer.**
 A client says: "If my account beats the S&P by 3% this year, you get a week at my villa." The PM
-mentions it to his boss after the year is over. Violation?
+agrees, and tells his boss only after the year is over, once he has earned the trip. Violation?
 
 <details><summary>Answer</summary>
 
@@ -371,15 +377,16 @@ thank-you gift for *past* performance, which only needs disclosure under I(B).
 </details>
 
 **26. The new supervisor.**
-Sara is promoted to head of trading. She finds the firm has no procedures for monitoring personal
+Sara, a CFA charterholder, is promoted to head of trading. She finds the firm has no procedures for monitoring personal
 trading, and senior management is slow to adopt any. Two traders' personal trades look like
 front-running. She warns them verbally and accepts their assurances.
 
 <details><summary>Answer</summary>
 
 **Violation of IV(C) Responsibilities of Supervisors**, on two counts:
-1. She should **decline supervisory responsibility in writing** until adequate compliance
-   procedures are adopted.
+1. She should bring the inadequate procedures to senior management and recommend corrective
+   action. Until adequate procedures are adopted, she should **decline supervisory
+   responsibility in writing**.
 2. Once she spots a likely violation, a warning plus the employee's word isn't enough. She must
    **investigate promptly**, and restrict or increase supervision of those traders while she does.
 </details>
@@ -422,14 +429,15 @@ shows the need for V(A) diligence on the new model.
 </details>
 
 **30. Records.**
-A small firm in a country with no record-keeping rules deletes research files after 2 years.
-Violation?
+Lee, a CFA charterholder, is CIO of a small firm in a country with no record-keeping rules. She
+has the research files supporting current recommendations deleted after 2 years. Violation?
 
 <details><summary>Answer</summary>
 
-**Likely violation of V(C) Record Retention.** Without regulatory guidance, CFA Institute recommends
-keeping records for **at least 7 years**. Two years is unlikely to be enough to support
-recommendations and investment actions.
+**Likely violation of V(C) Record Retention.** The Standard requires keeping records that support
+recommendations and investment actions, and she deleted files that still support current ones.
+Without regulatory or firm guidance, CFA Institute **recommends** keeping records for at least
+7 years.
 </details>
 
 ---
@@ -437,7 +445,7 @@ recommendations and investment actions.
 ### Standard VI — Conflicts of Interest
 
 **31. Buried disclosure.**
-An analyst's spouse sits on the board of a company the analyst rates Buy. The relationship is
+An analyst who is a CFA charterholder has a spouse who sits on the board of a company the analyst rates Buy. The relationship is
 disclosed in 6-point type on page 38 of the report's appendix. Violation?
 
 <details><summary>Answer</summary>
@@ -461,7 +469,7 @@ pre-clearance and blackout rules.
 </details>
 
 **33. The reciprocal referral.**
-A wealth adviser and an estate lawyer agree informally to refer clients to each other. No money
+A wealth adviser who is a CFA charterholder and an estate lawyer agree informally to refer clients to each other. No money
 changes hands. Neither tells clients. Violation?
 
 <details><summary>Answer</summary>
@@ -473,7 +481,7 @@ the client enters into the arrangement, including its nature and estimated value
 
 ---
 
-### Standard VII — CFA Institute Membership and the CFA Program
+### Standard VII — Responsibilities as a CFA Institute Member or CFA Candidate
 
 **34. The forum post.**
 After the exam, a candidate posts: "Heads up—no Private Markets essay this year, but lots of
@@ -496,7 +504,7 @@ Which of these are acceptable?
 
 <details><summary>Answer</summary>
 
-(a) **Violation of VII(B).** You may describe yourself as a candidate only while registered for the
+(a) **Violation of VII(B)** Reference to CFA Institute, the CFA Designation, and the CFA Program. You may describe yourself as a candidate only while registered for the
 next exam.
 (b) **Acceptable**, because it is factual.
 (c) **Violation.** "CFA" is an adjective or a designation after a name, not a noun.
@@ -510,12 +518,13 @@ next exam.
 
 **36. Partial compliance.**
 A firm adopts the Asset Manager Code but announces that it complies with "all provisions except the
-risk-management section." Is that allowed?
+Risk Management, Compliance, and Support section." Is that allowed?
 
 <details><summary>Answer</summary>
 
 **No.** Compliance with the AMC is **all or nothing**: a firm can't claim partial compliance. It
 must comply with every provision and **notify CFA Institute of its claim of compliance**.
+CFA Institute does not verify the claim.
 </details>
 
 **37. Valuation.**
@@ -537,7 +546,7 @@ be the only one setting prices.
 
 **Say it:**
 - **Triggers:** "**Some Complaints Prompt Proper Action**" (Self-disclosure, Complaints, Public sources, Proctors, Analysis).
-- **Outcomes:** "**No · Note · Next**" (no sanction, cautionary note, proceed to discipline).
+- **Outcomes:** "**No · Note · Next**" (no sanction, cautionary letter, proceed to discipline).
 - **Sanctions:** "**CSR**" (Censure, Suspension, Revocation).
 
 **38. The flagged forum post.**
@@ -608,7 +617,7 @@ it's too harsh and rejects it. What happens next, and is the panel bound by the 
 <details><summary>Answer</summary>
 
 - The matter goes to a **hearing panel** of Disciplinary Review Committee (DRC) members and
-  volunteers.
+  CFA Institute member volunteers affiliated with the DRC.
 - The panel reviews materials and presentations from both the designated officer and the member.
 - It then decides **whether a violation occurred and, if so, what sanction to impose**.
 - It makes its own decision, so it is not simply confirming the proposal.
@@ -637,7 +646,8 @@ The process rests on **two principles: fair process** for the member or candidat
 **confidentiality of proceedings**.
 - She won't receive the member's submissions or interim details.
 - If a sanction is imposed, it is published.
-- The **DRC** of the CFA Institute Board of Governors has overall responsibility for the program.
+- The CFA Institute Board of Governors oversees the program through its **Disciplinary Review
+  Committee (DRC)**, which is responsible for enforcing the Code and Standards.
 </details>
 
 **45. "Don't send them client files."**
