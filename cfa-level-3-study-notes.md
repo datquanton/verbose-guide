@@ -836,53 +836,11 @@ $$\begin{gathered}r_{TWR} = (1+r_1)(1+r_2)\cdots(1+r_n) - 1 \\[4pt] r_{\text{Mod
 
 ---
 
-# Part 8 — Private Wealth, Institutions & Alternatives
-
-## Private wealth
-
-### 8.1 Investment policy statement: return, risk and constraints
-
-$$\text{Required return} = \frac{\text{Spending need + other needs}}{\text{Investable assets}} \qquad (1+r_{\text{nom}}) = (1+r_{\text{real}})(1+\pi)$$
-
-- **Risk:** assess *ability* and *willingness* separately. **Overall = the lower of the two**,
-  unless low willingness comes from a misunderstanding that education can fix.
-- **Constraints: "TTLLU"**: Time horizon, Taxes, Liquidity, Legal/regulatory, Unique circumstances.
-
-### 8.2 Human capital
-
-$$HC = \sum_{t=1}^{N} \frac{p(s_t)\, w_{t-1}\,(1+g_t)}{(1 + r_f + y)^t}$$
-
-- **Hook:** it's a bond valuation where the coupons are your wages.
-- $p(s_t)$ is the probability of surviving to year $t$. $y$ is a risk premium for how volatile
-  the job's income is.
-- A higher $y$ signals *equity-like* human capital (volatile, tied to markets). So hold **less**
-  equity in the financial portfolio. A bond-like job allows more equity.
-- Don't hold your employer's stock on top of employer-linked income.
-
-### 8.3 Taxes on investment returns
-
-$$\begin{gathered}\text{Accrual (taxed every year): } FV = [1 + R(1 - t_x)]^T \\[4pt] \text{Tax drag} = \frac{(1+R)^T - [1 + R(1-t_x)]^T}{(1+R)^T - 1}\end{gathered}$$
-
-$$\text{Deferred capital gains: } FV = (1+R)^T(1 - t_{CG}) + t_{CG}\,B \qquad \text{Tax drag} = t_{CG}$$
-
-$$\begin{gathered}\text{Mixed: } FV = \left[1 + R_{INC}(1-t_x) + R_{CAP}\right]^T \\[4pt] -\; \frac{R_{CAP}}{R_{INC}(1-t_x) + R_{CAP}}\left(\left[1 + R_{INC}(1-t_x) + R_{CAP}\right]^T - 1\right)t_{CG}\end{gathered}$$
-
-- $B$ is the cost basis as a fraction of today's value.
-- **Mixed** means income is taxed every year and capital gains are deferred. Grow the investment
-  at the after-tax income return plus the capital-gain return. At the end, pay capital-gains tax
-  on the capital-gain share of the growth.
-- **Hook: "Pay late, pay once."** Accrual tax drag exceeds the tax rate and grows with the
-  horizon and the return. Deferred tax drag is just $t_{CG}$.
-- For real values, divide by $(1+\text{inflation})^T$.
-- Average tax rate = tax liability ÷ taxable income.
-- **Types of taxes:** income (wages, interest, dividends), capital gains (deferred until
-  realised), wealth and property, consumption (VAT, sales tax), wealth transfer (estate, gift).
-- Inflation raises the *real* tax burden on nominal gains. Compare investments **after tax and
-  after inflation**.
+# Part 8 — Institutions & Alternatives
 
 ## Institutions
 
-### 8.4 Pension plans and spending rules
+### 8.1 Pension plans and spending rules
 
 $$\begin{gathered}\text{Funded ratio} = \frac{\text{Fair value of plan assets}}{PV(\text{DB obligations})} \\[4pt] \text{Funded status} = \text{Plan assets} - PV(\text{DB obligations})\end{gathered}$$
 
@@ -892,7 +850,7 @@ $$\begin{gathered}\text{Constant growth: } \text{Spending}_{t+1} = \text{Spendin
 - Market value preserves the fund, but the budget swings with markets.
 - The hybrid rule blends the two.
 
-### 8.5 Banks and insurers
+### 8.2 Banks and insurers
 
 $$D_E = \left(\frac{A}{E}\right) D_A - \left(\frac{A}{E} - 1\right) D_L\left(\frac{\Delta i}{\Delta y}\right)$$
 
@@ -906,7 +864,7 @@ $$\sigma^2_{\Delta E/E} = \left(\frac{A}{E}\right)^2\sigma^2_{\Delta A/A} + \lef
 
 ## Alternatives
 
-### 8.6 Roles, liquidity planning and the NAV model
+### 8.3 Roles, liquidity planning and the NAV model
 
 $$\begin{gathered}NAV_t = NAV_{t-1}(1+G) + C_t - D_t \\[4pt] C_t = RC_t\,(CC - PIC_t) \\[4pt] D_t = RD_t\,[NAV_{t-1}(1+G)]\end{gathered}$$
 
@@ -932,11 +890,15 @@ the module list.
 | Exam block | Modules (official 2027 outline) | In these notes |
 |---|---|---|
 | **Core — Asset Allocation** | Capital market expectations 1 and 2 · Overview of AA · Principles of AA · AA with real-world constraints | Part 3 |
-| **Core — Portfolio Construction** | Equity overview · Fixed-income overview · Alternatives · Private wealth overview · Institutional investors · Trading costs and electronic markets · Institutional (SWF) case | 4.1–4.4, 5.1–5.2, Part 8 |
+| **Core — Portfolio Construction** | Equity overview · Fixed-income overview · Alternatives · Institutional investors · Trading costs and electronic markets · Institutional (SWF) case · *Private wealth overview (not in these notes)* | 4.1–4.4, 5.1–5.2, Part 8 |
 | **Core — Performance Measurement** | Performance evaluation · Manager selection · GIPS | Part 7 |
 | **Core — Derivatives & Risk** | Option strategies · Swaps, forwards and futures · Currency management | Part 6, 4.6 |
 | **PM pathway** | Index-based equity · Active equity: strategies · Active equity: portfolio construction · LDI and index-based fixed income · Yield curve strategies · Credit strategies · Trade strategy and execution · Institutional (Endowment) case | 4.5–4.8, 5.3–5.9 |
 | **Core — Ethics** | Code and Standards · Standards I–VII · Application · Asset Manager Code | Study Pack (ethics drill) |
+
+**Left out on purpose:** the core module *Overview of Private Wealth Management* (human and
+financial capital, taxes on individuals, the private-client IPS). The official 2027 outline still
+lists it as tested, so cover it from the curriculum.
 
 **Not required for 2027** (checked against the official learning outcomes):
 
@@ -945,10 +907,10 @@ the module list.
 | Roy's safety-first ratio | No learning outcome in *Principles of AA* | "Shortfall risk" as a concept in goals-based allocation |
 | M² | The appraisal outcome lists Sortino, appraisal ratio, capture ratios and drawdown only | Sharpe, Treynor and the information ratio (7.3) |
 | Optimal active risk, $SR_P^2 = SR_B^2 + IR^2$ | Level II material | The basic fundamental law (5.6) |
-| Wealth-tax, tax-exempt-account and accrual-equivalent formulas | Private Wealth pathway | Types of taxes (8.3) and the tax-deferred account value (3.14) |
+| Wealth-tax, tax-exempt-account and accrual-equivalent formulas | Private Wealth pathway | The tax-deferred account value (3.14) |
 | Gift vs bequest relative value | Private Wealth pathway | — |
-| Private-equity DPI/TVPI | No calculation outcome | Funds are monitored with IRR and multiples (8.6) |
-| Hedge-fund strategies | No module in the core or your pathway | Roles of alternatives (8.6) |
+| Private-equity DPI/TVPI | No calculation outcome | Funds are monitored with IRR and multiples (8.3) |
+| Hedge-fund strategies | No module in the core or your pathway | Roles of alternatives (8.3) |
 | Dynamic delta hedging | The options outcomes cover position deltas only | Covered-call and protective-put deltas (6.3) |
 | "Moderate cognitive / adapt to emotional" biases | Private Wealth pathway | The six asset-allocation biases (3.15) |
 
@@ -973,8 +935,5 @@ the module list.
 | **Sharpe = all of it; Treynor = part of it** | Which risk-adjusted ratio to use | 7.3 |
 | **SAMURAI** | Qualities of a valid benchmark | 7.5 |
 | **I = Included a dud; II = let the star go** | Type I and Type II manager-selection errors | 7.6 |
-| **TTLLU** | IPS constraints | 8.1 |
-| **Lower of ability and willingness** | Overall risk tolerance | 8.1 |
-| **Pay late, pay once** | Why tax deferral wins | 8.3 |
 | **Clients > Employer > Me** | Priority of transactions (ethics) | Study Pack |
 | **Written consent vs disclosure** | IV(B) needs written consent; I(B) and VI(A) need disclosure | Study Pack |
