@@ -5,8 +5,8 @@
 >
 > **How to use it.** Part 1 is the 6-week plan. Part 2 explains how to make formulas stick.
 > Parts 3–8 are the notes, one topic per Part, with each formula in one place. Part 9 maps the
-> notes to the exam modules. Part 10 lists the mnemonics. The blank recall sheet at the end is
-> for the daily 10-minute test.
+> notes to the exam modules. Part 10 lists the mnemonics. Part 11 works through 16 high-frequency
+> question types step by step. The blank recall sheet at the end is for the daily 10-minute test.
 >
 > **Colour.** A coloured term in a formula matches the same-coloured piece of the chart below it.
 
@@ -937,3 +937,327 @@ lists it as tested, so cover it from the curriculum.
 | **I = Included a dud; II = let the star go** | Type I and Type II manager-selection errors | 7.6 |
 | **Clients > Employer > Me** | Priority of transactions (ethics) | Study Pack |
 | **Written consent vs disclosure** | IV(B) needs written consent; I(B) and VI(A) need disclosure | Study Pack |
+
+<div class="pagebreak"></div>
+
+# Part 11 — High-frequency question types, solved step by step
+
+**Where these come from.** CFA Institute publishes no frequency list, and I found no verified
+count of past questions. I chose these 16 types because:
+
+- the official 2027 outline asks you to *calculate*, *recommend*, *justify*, *formulate* or
+  *demonstrate* them, which is how essay questions are written; and
+- they are the question types I recall recurring in CFA Institute's released past essay exams.
+  I couldn't check that against the papers themselves.
+
+The questions are **original, written in exam style**. They are not actual exam questions, which
+are copyrighted. Each one shows the steps, the answer, and the usual trap.
+
+**The same five moves every time:**
+
+1. Read the command word and the points. They tell you what to produce and how much.
+2. Write the formula or the decision rule.
+3. Pull the inputs from the case. Convert units and signs before calculating.
+4. Calculate, then check the sign and size.
+5. Answer in words. Add one case fact per point when asked to justify.
+
+## Asset allocation
+
+### 11.1 Expected equity return (Grinold-Kroner)
+
+**Question (5 points).** An analyst gathers data on an equity market: dividend yield 2.4%,
+expected inflation 2.1%, expected real earnings growth 2.6%, net share buybacks of 0.8% a year.
+The P/E is expected to fall from 20 to 18 over four years. **Calculate** the expected annual
+return and its income component.
+
+1. Write the model: $E(R) \approx \tfrac{D}{P} - \Delta S + (i + g) + \Delta(P/E)$.
+2. Buybacks shrink the share count, so $\Delta S = -0.8\%$ and $-\Delta S = +0.8\%$.
+3. Annualise the repricing: $(18/20)^{1/4} - 1 = -2.60\%$ a year.
+4. Add: $2.4 + 0.8 + (2.1 + 2.6) - 2.60 = 5.30\%$.
+5. Income component: $2.4 + 0.8 = 3.2\%$.
+
+- **Answer:** expected return ≈ 5.3% a year; income return 3.2%.
+- **Trap:** using the whole −10% P/E change in one year, or subtracting the buybacks.
+
+### 11.2 Risk premium with partial integration (Singer-Terhaar)
+
+**Question (6 points).** An emerging equity market has volatility of 22% and a correlation of
+0.60 with the global market. The global market's Sharpe ratio is 0.28. The market is 75%
+integrated. The illiquidity premium is 0.5% and the risk-free rate is 2.5%. **Calculate** the
+expected return.
+
+1. Integrated premium: $\rho\sigma \times$ Sharpe $= 0.60 \times 22 \times 0.28 = 3.70\%$.
+2. Segmented premium: $\sigma \times$ Sharpe $= 22 \times 0.28 = 6.16\%$. No segmented-market
+   Sharpe ratio is given, so use the global one.
+3. Blend with $\varphi = 0.75$: $0.75 \times 3.70 + 0.25 \times 6.16 = 4.31\%$.
+4. Add the illiquidity premium: $4.31 + 0.5 = 4.81\%$.
+5. Add the risk-free rate: $2.5 + 4.81 = 7.31\%$.
+
+- **Answer:** expected return ≈ 7.3%.
+- **Trap:** stopping at the risk premium, or putting the 0.75 weight on the segmented piece.
+
+### 11.3 Choosing an allocation: constraints first, then utility
+
+**Question (4 points).** A client's risk aversion is 5 and the required return is 6.5%.
+**Recommend** one allocation and **justify** it.
+
+| Allocation | Expected return | Volatility |
+|---|---|---|
+| A | 6.0% | 9% |
+| B | 7.2% | 13% |
+| C | 8.1% | 17% |
+
+1. Apply the constraint first. A returns 6.0%, below the 6.5% required, so eliminate A.
+2. Compute utility for the rest: $U = E(R) - 0.005\lambda\sigma^2$.
+   - B: $7.2 - 0.005 \times 5 \times 169 = 2.98$
+   - C: $8.1 - 0.005 \times 5 \times 289 = 0.88$
+3. Pick the highest utility among the allocations that pass.
+
+- **Answer:** recommend **B**. It meets the 6.5% return requirement, and it has the higher
+  utility of the two that do (2.98 vs 0.88).
+- **Trap:** A has the highest utility of all three (3.98) but fails the return requirement.
+  Screen on constraints before ranking.
+
+### 11.4 Rebalancing corridor: wider or narrower?
+
+**Question (3 points).** A fund adds emerging-market equity. Compared with its developed-equity
+holding, the new asset has higher transaction costs and higher volatility, and it is highly
+correlated with the rest of the equity-heavy portfolio. For each factor, **determine** whether
+the corridor should be wider or narrower.
+
+1. Recall the rule: costs, risk tolerance and correlation widen; volatility narrows.
+2. Take the factors one at a time. Don't net them into a single answer unless asked.
+
+- **Answer:**
+  - Higher transaction costs → **wider**. Rebalancing is expensive, so do it less often.
+  - Higher volatility → **narrower**. The asset drifts further and faster.
+  - Higher correlation with the rest of the portfolio → **wider**. The assets move together, so
+    weights drift less in relative terms.
+- **Trap:** arguing that high correlation needs a tighter band.
+
+## Fixed income
+
+### 11.5 Expected return on a bond position
+
+**Question (6 points).** A bond is priced at 97.50 and pays a 4.00 annual coupon. With an
+unchanged curve, its price in one year would be 98.20. The manager expects yields to rise by
+20 bp and the bond's spread to narrow by 10 bp. Modified duration is 6.0, convexity 50 and
+spread duration 5.5. Expected credit losses are 0.15% and the expected currency gain is 0.5%.
+**Calculate** the expected one-year return.
+
+1. Yield income: $4.00 / 97.50 = 4.10\%$.
+2. Rolldown: $(98.20 - 97.50) / 97.50 = 0.72\%$. Rolling yield = 4.82%.
+3. Rate view: $-6.0 \times 0.20\% + \tfrac12 \times 50 \times (0.002)^2 = -1.20\% + 0.01\% = -1.19\%$.
+4. Spread view: $-5.5 \times (-0.10\%) = +0.55\%$.
+5. Credit losses: −0.15%. Currency: +0.50%.
+6. Add: $4.10 + 0.72 - 1.19 + 0.55 - 0.15 + 0.50 = 4.53\%$.
+
+- **Answer:** expected return ≈ 4.5%.
+- **Trap:** using the coupon rate (4.0%) for yield income, or getting the sign wrong on a
+  narrowing spread. Narrowing is a gain.
+
+### 11.6 Does this portfolio immunize the liability?
+
+**Question (4 points).** A single liability is due in 6 years. Its present value is 50.0 million
+and its convexity is 38. **Select** the portfolio that best immunizes it and **justify** the choice.
+
+| Portfolio | Market value (m) | Macaulay duration | Convexity |
+|---|---|---|---|
+| 1 | 50.4 | 6.0 | 42 |
+| 2 | 50.5 | 6.0 | 68 |
+| 3 | 51.0 | 7.2 | 60 |
+
+1. Check value: all three have market value ≥ 50.0. All pass.
+2. Check duration: it must equal the 6-year horizon. Portfolio 3 (7.2) fails.
+3. Check convexity: above the liability's 38, but as low as possible. Portfolio 1 (42) beats
+   Portfolio 2 (68).
+
+- **Answer:** **Portfolio 1**. Its value covers the liability, its Macaulay duration matches the
+  6-year horizon, and its convexity is the lowest that still exceeds the liability's, which
+  minimises structural risk.
+- **Trap:** choosing the highest convexity. Extra convexity means more dispersed cash flows and
+  more exposure to non-parallel shifts.
+
+### 11.7 Futures to close a duration gap
+
+**Question (4 points).** A pension plan's assets have a BPV of 120,000 and its liabilities a BPV
+of 195,000. The cheapest-to-deliver bond has a BPV of 98.20 per contract and a conversion factor
+of 0.9150. **Calculate** the number of futures contracts needed to fully hedge, and state whether
+to buy or sell.
+
+1. Gap: liability BPV − asset BPV $= 195{,}000 - 120{,}000 = 75{,}000$.
+2. Futures BPV: $98.20 / 0.9150 = 107.32$.
+3. Contracts: $75{,}000 / 107.32 = 698.8$.
+4. Direction: assets have too little rate sensitivity, so add duration.
+
+- **Answer:** **buy 699 contracts**.
+- **Trap:** multiplying by the conversion factor when working out the futures BPV, or giving a
+  number with no direction.
+
+### 11.8 Positioning for a yield-curve view
+
+**Question (4 points).** Two portfolios have the same duration of 7. The bullet holds 7-year
+bonds. The barbell holds 2-year and 20-year bonds. The manager expects the curve to flatten and
+interest-rate volatility to rise. **Recommend** one portfolio and **justify** it with two reasons.
+
+1. Translate the view. Flattening means long yields fall relative to short yields.
+2. Ask which portfolio holds the long end. Only the barbell does.
+3. Ask which portfolio has more convexity. Same duration with more spread-out cash flows means
+   the barbell.
+
+- **Answer:** the **barbell**.
+  - Its 20-year bonds gain most when long yields fall in a flattening.
+  - It has more convexity than the bullet, which is worth more when volatility rises.
+- **Trap:** if the view were a stable, upward-sloping curve, the bullet wins. It usually yields
+  more than a barbell with the same duration.
+
+### 11.9 Expected excess return on a credit bond
+
+**Question (4 points).** A corporate bond has a spread of 180 bp and a spread duration of 4.2.
+Over a six-month holding period the manager expects the spread to narrow by 15 bp. The annual
+probability of default is 1.2% and the loss given default is 40%. **Calculate** the expected
+excess return.
+
+1. Write the formula: $(s \times t) - (\text{SpreadDur} \times \Delta s) - (t \times POD \times LGD)$.
+2. Spread carry for half a year: $1.80\% \times 0.5 = 0.90\%$.
+3. Spread change, not scaled by time: $-4.2 \times (-0.15\%) = +0.63\%$.
+4. Expected loss for half a year: $0.5 \times 1.2\% \times 40\% = 0.24\%$.
+5. Add: $0.90 + 0.63 - 0.24 = 1.29\%$.
+
+- **Answer:** expected excess return ≈ 1.29% over six months.
+- **Trap:** scaling the spread-change term by time, or forgetting to halve the carry and the loss.
+
+## Equity and trading
+
+### 11.10 Implementation shortfall on a sell order
+
+**Question (6 points).** A manager decides to sell 20,000 shares when the price is 40.00. The
+order reaches the market at 39.80. In total 15,000 shares are sold at an average of 39.60, then
+the order is cancelled. The closing price is 39.20. Fees are 300. **Calculate** the
+implementation shortfall in bp and its components.
+
+1. This is a **sell**, so a falling price is the cost. Flip each bracket.
+2. Delay: filled shares × (decision − arrival) $= 15{,}000 \times 0.20 = 3{,}000$.
+3. Trading: filled shares × (arrival − average fill) $= 15{,}000 \times 0.20 = 3{,}000$.
+4. Opportunity: unfilled shares × (decision − close) $= 5{,}000 \times 0.80 = 4{,}000$.
+5. Fees: 300. Total $= 10{,}300$.
+6. Paper portfolio value: $20{,}000 \times 40.00 = 800{,}000$. Shortfall $= 10{,}300 / 800{,}000 = 129$ bp.
+
+- **Answer:** 129 bp: delay 3,000, trading 3,000, opportunity 4,000, fees 300.
+- **Check:** paper return 16,000 − actual return 5,700 = 10,300.
+- **Trap:** dividing by the value actually traded (15,000 shares), or keeping the buy-order signs.
+
+## Derivatives and currency
+
+### 11.11 Collar: maximum gain, maximum loss and breakeven
+
+**Question (5 points).** An investor holds shares at 80. She buys a put with a strike of 75 for
+2.10 and sells a call with a strike of 88 for 2.60. **Calculate** the maximum gain, maximum loss
+and breakeven per share.
+
+1. Net premium: she receives $2.60 - 2.10 = 0.50$.
+2. Maximum gain, capped at the call strike: $88 - 80 + 0.50 = 8.50$.
+3. Maximum loss, floored at the put strike: $80 - 75 - 0.50 = 4.50$.
+4. Breakeven: start from 80 and subtract the net premium received: $79.50$.
+
+- **Answer:** maximum gain 8.50, maximum loss 4.50, breakeven 79.50.
+- **Trap:** mixing up the strikes. The put sets the floor and the call sets the cap.
+
+### 11.12 Futures to change equity beta
+
+**Question (4 points).** A 150 million portfolio has a beta of 1.15. The manager wants a beta of
+0.80. The index future is at 5,200 with a multiplier of 50 and a beta of 1.0. **Calculate** the
+number of contracts and state whether to buy or sell.
+
+1. One contract: $5{,}200 \times 50 = 260{,}000$.
+2. Formula: $N = \dfrac{\beta_T - \beta_S}{\beta_f} \times \dfrac{S}{F} = \dfrac{0.80 - 1.15}{1.0} \times \dfrac{150{,}000{,}000}{260{,}000}$.
+3. Calculate: $-0.35 \times 576.9 = -201.9$.
+
+- **Answer:** **sell 202 contracts**.
+- **Check:** if the market falls 4%, the portfolio loses 6.9 million and the futures gain
+  2.1 million. The net loss is 3.2%, which is a beta of 0.80.
+- **Trap:** forgetting the multiplier.
+
+### 11.13 Hedged or unhedged foreign return
+
+**Question (5 points).** A euro-based investor holds a US asset expected to return 5.0% in
+dollars. The spot rate is 0.9200 euros per dollar. The one-year forward is 0.9108. The investor
+expects the spot rate to be 0.9016 in a year. **Calculate** the expected return in euros,
+unhedged and hedged, and **recommend** whether to hedge.
+
+1. The quote is already domestic per foreign (EUR per USD), so no inversion is needed.
+2. Unhedged currency return: $0.9016 / 0.9200 - 1 = -2.0\%$.
+3. Unhedged return: $(1.05)(0.98) - 1 = 2.90\%$.
+4. Hedged currency return (the roll yield): $0.9108 / 0.9200 - 1 = -1.0\%$.
+5. Hedged return: $(1.05)(0.99) - 1 = 3.95\%$.
+
+- **Answer:** unhedged 2.90%, hedged 3.95%. **Hedge**: the investor expects the dollar to fall
+  2%, which is more than the 1% the hedge costs.
+- **Trap:** adding the returns (5 − 2 = 3) when the question expects them compounded.
+
+## Performance
+
+### 11.14 Brinson-Fachler attribution
+
+**Question (6 points).** **Calculate** the allocation, selection and interaction effects, and
+**explain** where the manager added value.
+
+| Sector | Portfolio weight | Benchmark weight | Portfolio return | Benchmark return |
+|---|---|---|---|---|
+| Equity | 70% | 60% | 9% | 8% |
+| Bonds | 30% | 40% | 2% | 3% |
+
+1. Total benchmark return: $0.6 \times 8 + 0.4 \times 3 = 6.0\%$. Portfolio: $0.7 \times 9 + 0.3 \times 2 = 6.9\%$.
+   Active return = 0.90%.
+2. Allocation $= (w - W)(B_i - B)$:
+   - Equity: $0.10 \times (8 - 6) = 0.20\%$
+   - Bonds: $-0.10 \times (3 - 6) = 0.30\%$
+3. Selection $= W(R_i - B_i)$: equity $0.6 \times 1 = 0.60\%$; bonds $0.4 \times (-1) = -0.40\%$.
+4. Interaction $= (w - W)(R_i - B_i)$: equity $0.10\%$; bonds $0.10\%$.
+5. Totals: allocation 0.50%, selection 0.20%, interaction 0.20%. Sum = 0.90%.
+
+- **Answer:** most of the value came from **allocation** (0.50%): overweighting equity, which beat
+  the benchmark, and underweighting bonds, which lagged it. Selection added 0.20%: good in
+  equity, poor in bonds.
+- **Trap:** using $B_i$ instead of $(B_i - B)$ for allocation. That is the other model (BHB).
+
+### 11.15 Sortino ratio, capture ratios and maximum drawdown
+
+**Question (6 points).** Monthly returns are shown below. The target return is 0%.
+**Calculate** the Sortino ratio, the capture ratio and the maximum drawdown.
+
+| Month | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| Manager | 3% | −2% | 4% | −1% | 2% | −3% |
+| Benchmark | 2% | −3% | 3% | −2% | 1% | −2% |
+
+1. Mean return: $(3 - 2 + 4 - 1 + 2 - 3) / 6 = 0.50\%$.
+2. Downside deviation: square only the returns below target, but divide by all 6 months.
+   $\sqrt{(4 + 1 + 9) / 6} = 1.53\%$.
+3. Sortino: $(0.50 - 0) / 1.53 = 0.33$.
+4. Upside capture, using months when the *benchmark* is up (1, 3, 5): manager average 3.0%,
+   benchmark average 2.0%, so 150%.
+5. Downside capture, months 2, 4, 6: manager average −2.0%, benchmark average −2.33%, so 86%.
+6. Capture ratio: $150 / 86 = 1.75$.
+7. Drawdown: grow 100 through the months: 103.0, 100.9, 105.0, 103.9, 106.0, 102.8. The largest
+   fall from a peak is 106.0 to 102.8.
+
+- **Answer:** Sortino 0.33, capture ratio 1.75, maximum drawdown −3.0%.
+- **Trap:** dividing the downside sum by 3 (only the bad months), or sorting months by the
+  manager's sign.
+
+### 11.16 Performance-based fee schedule
+
+**Question (3 points).** A manager charges a base fee of 0.25% plus 20% of the return above the
+benchmark. The manager does not share in losses, and the total fee is capped at 0.75%.
+**Calculate** the fee when the active return is +1.0%, +4.0% and −2.0%.
+
+1. Structure: the higher of the base fee, or base plus the share of *positive* performance, up
+   to the cap.
+2. At +1.0%: $0.25 + 0.20 \times 1.0 = 0.45\%$.
+3. At +4.0%: $0.25 + 0.20 \times 4.0 = 1.05\%$, which is above the cap, so 0.75%.
+4. At −2.0%: no downside sharing, so the base fee, 0.25%.
+
+- **Answer:** 0.45%, 0.75% and 0.25%.
+- **Trap:** letting the fee fall below the base when performance is negative. That only happens
+  with a symmetric fee.
