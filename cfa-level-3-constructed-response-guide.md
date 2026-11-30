@@ -136,7 +136,6 @@ to answer them.
   - First eliminate allocations that break a constraint (return floor, shortfall, liquidity,
     risk limit).
   - Then choose by Sharpe ratio or the "best fit" criterion the question states.
-  - Roy's safety-first ratio: (E[R] − R_L) / σ.
 - **Approaches**
   - Asset-only MVO and its weaknesses (concentration, sensitivity to inputs). Fixes: reverse
     optimization, Black-Litterman, resampling.
@@ -169,8 +168,8 @@ to answer them.
   - Active share vs active risk (for example, a closet indexer has low active share and low
     tracking error).
   - Position sizing and constraints.
-- **Trading and execution.** These sit in the core or the Portfolio Management pathway depending
-  on the year; check the LOS.
+- **Trading and execution.** *Trading Costs and Electronic Markets* is core. *Trade Strategy and
+  Execution* is in your PM pathway.
   - Implementation shortfall decomposition: delay, trading/execution, opportunity cost, fees.
   - Choosing an algorithm (VWAP, implementation shortfall, liquidity-seeking) given urgency,
     order size and liquidity.
@@ -194,7 +193,7 @@ to answer them.
 - **Attribution.** Interpret allocation vs selection effects (Brinson) and the fixed-income
   attribution components.
 - **Choosing a manager or ranking performance**
-  - Sharpe vs Treynor vs information ratio vs Sortino vs M².
+  - Sharpe vs Treynor vs information ratio vs Sortino vs appraisal ratio.
   - Which ratio fits which situation (for example, Treynor for a well-diversified fund that is
     part of a larger portfolio).
 - Capture ratios, drawdown, appraisal ratio. Manager-selection due diligence.
@@ -212,22 +211,19 @@ to answer them.
 - Drill cases: see [`cfa-level-3-ethics-drill.md`](cfa-level-3-ethics-drill.md).
 
 ### Pathway (30–35%) — where many CR points sit
-- **Private Wealth.** The most essay-friendly pathway; it carries the old IPS-style questions.
-  - Ability vs willingness to take risk → overall tolerance.
-  - Return requirement calculations: pre- and after-tax, real vs nominal, additive vs
-    multiplicative.
-  - Liquidity, horizon and the client's specific constraints.
-  - Human capital and insurance needs. Annuities.
-  - Taxes: accrual equivalent, tax drag, account placement.
-  - Estate planning: relative value of a gift vs a bequest.
-  - Concentrated positions: exchange fund, prepaid variable forward, collar, completion portfolio.
-  - Behavioural biases: cognitive vs emotional → moderate vs adapt.
-- **Portfolio Management.** Institutional investors, index and active equity, trading and
-  execution, and (depending on the year) hedge-fund strategies. Expect "recommend the
-  strategy/structure and justify it".
-- **Private Markets.** Private equity, private debt, real estate and infrastructure: fund
-  structure and terms, J-curve, valuation approaches, and choosing a vehicle for an investor's
-  needs (liquidity, control, fees).
+- **Your pathway is Portfolio Management.** Its modules on your 2027 formula sheet are:
+  - Index-based equity strategies
+  - Active equity: strategies, and portfolio construction
+  - Liability-driven and index-based fixed income
+  - Yield curve strategies
+  - Credit strategies
+  - Trade strategy and execution
+  - An institutional case study
+
+  Expect "recommend the strategy or structure and justify it", plus calculations (futures/swap
+  overlays, DTS, implementation shortfall, trade-cost bps). Private Wealth and Private Markets are
+  separate pathways and are not tested for you. But the *Overview of Private Wealth Management*
+  (IPS, human capital, accrual and deferred taxes) is a **core** module, so it is tested.
 
 ---
 
