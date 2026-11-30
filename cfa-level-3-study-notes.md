@@ -412,6 +412,20 @@ $$h_{\text{min-var}} = \rho\,\frac{\sigma(R_{DC})}{\sigma(R_{FX})} \quad(\text{t
 hedge, common for equities), or when hedging costs or roll yield are punitive (hedging a high-yield
 currency). Use **cross or proxy hedges** when the direct forward is illiquid. They add basis risk.
 
+**Active currency strategies and hedging tools (LOS):**
+- **Carry trade:** borrow the low-yield currency and invest in the high-yield one. It profits
+  when UIP fails, and carries crash risk in risk-off periods.
+- **Fundamentals:** PPP, real interest rate differentials and the current account.
+- **Technical:** trend and momentum.
+- **Volatility trading:** long straddles or strangles if you expect volatility to rise.
+- **Adjusting hedge ratios:** use forwards and FX swaps (roll the forward, then adjust its size).
+- **Cutting hedging costs:**
+  - OTM options
+  - risk reversals and seagulls (sell some upside to pay for the protection)
+  - exotics (knock-in/knock-out)
+  - accepting a lower hedge ratio
+- **Macro-hedge:** hedge broad risk factors across the portfolio, not each currency separately.
+
 ---
 
 # Part 7 — Performance Measurement
@@ -444,9 +458,12 @@ $$\begin{gathered}\text{Allocation}_i = (w_{P,i} - w_{B,i})(R_{B,i} - R_B) \\[4p
 
 # Part 8 — Your curriculum map + every formula on your formula sheet
 
-> **Source:** your *CFA Level III Formula Sheet: Portfolio Management Pathway (2027 edition)*
-> by ProfEd Academy. It is a third-party sheet, so CFA Institute's LOS for your exam window are
-> the final authority. Its module list matches the 2025+ structure: a core plus one pathway.
+> **Sources:**
+> - **Scope:** CFA Institute's official *2027 Level III Core and Portfolio Management Pathway
+>   Topic Outlines*. These are the learning outcome statements (LOS), and they are the authority.
+> - **Formulas:** your third-party 2027 PM-pathway formula sheet (ProfEd Academy).
+>
+> The two agree on the module list. The pathway case study is an **Endowment** case.
 
 ### 8.0 The map — what's core, what's your pathway, what to drop
 
@@ -463,10 +480,27 @@ $$\begin{gathered}\text{Allocation}_i = (w_{P,i} - w_{B,i})(R_{B,i} - R_B) \\[4p
   human capital, and the accrual and deferred capital-gains tax formulas (8.1).
 - **There's no hedge-fund strategies module.** I've removed that table. For alternatives, know
   their *roles*, liquidity planning and de-smoothing (8.3).
-- **Removed to match the 2027 scope** (not on your sheet): Roy's safety-first ratio, M²,
-  optimal active risk and $SR_P^2$, the wealth-tax/TDA/TEA/accrual-equivalent formulas,
-  gift vs bequest, private-equity DPI/TVPI, and the hedge-fund strategy table.
-  Everything left in Parts 3–8 is on your sheet or is a concept from a listed module.
+
+**Removed items, checked against the official 2027 LOS:**
+
+| Item | In the 2027 LOS? | Verdict |
+|---|---|---|
+| Roy's safety-first ratio | No. *Principles of AA* covers MVO, the global market portfolio, Monte Carlo, risk budgets, liability-relative and goals-based approaches, and heuristics. No safety-first LOS. | **Not required.** Know "shortfall risk" only as a concept in goals-based allocation. |
+| M² | No. The only calculation LOS in *Performance Evaluation* is: "calculate and interpret the **Sortino ratio, appraisal ratio, upside/downside capture, maximum drawdown and drawdown duration**." | **Not required.** Sharpe, Treynor and IR stay, because they're on your sheet and in the reading. |
+| Optimal active risk, $SR_P^2 = SR_B^2 + IR^2$ | No. These come from the Level II reading *Analysis of Active Portfolio Management*. The L3 LOS cover Active Share vs active risk, risk budgeting and position sizing. | **Not required.** Keep the basic fundamental law (it's on your sheet). |
+| Wealth tax, TDA/TEA, accrual-equivalent formulas | Partly. The core *PWM overview* LOS says "evaluate how various **types of taxes** … and inflation influence investment decisions". | **Formulas not required.** Know the *types* of taxes qualitatively (8.1). |
+| Gift vs bequest relative value | No (that's the Private Wealth pathway). | **Not required.** |
+| Private-equity DPI/TVPI | No calculation LOS. *Alternatives* asks you to "discuss considerations in **monitoring** alternative investment programs". | **Formulas not required.** Know that private funds are monitored with IRR and multiples (8.3). |
+| Hedge-fund strategy table | No module in the core or your pathway. | **Not required.** |
+
+**Added because the official LOS require them:**
+- drawdown duration (8.5)
+- options on a *short* underlying position (8.5)
+- types of taxes (8.1)
+- monitoring of alternatives programs (8.3)
+- currency trading strategies (6.5)
+- the laddered bond portfolio (8.5)
+- the SAMURAI benchmark test (Part 9)
 
 ---
 
@@ -508,6 +542,14 @@ $$\begin{gathered}FV = \left[1 + R_{INC}(1-t_x) + R_{CAP}\right]^T \\[4pt] -\; \
   - Accrual tax drag *grows* with the horizon and the return.
   - Deferred-gain tax drag is just $t_{CG}$, whatever the horizon.
 - **Average tax rate** = tax liability ÷ taxable income.
+- **Types of taxes (qualitative LOS):**
+  - Income: wages, interest, dividends.
+  - Capital gains: deferred until realised.
+  - Wealth and property taxes.
+  - Consumption taxes (VAT, sales tax).
+  - Wealth-transfer taxes (estate, gift).
+- Inflation raises the *real* tax burden on nominal gains. Compare investments **after tax and
+  after inflation**.
 - **Decision rules:**
   - Human capital: bond-like job ⇒ more equity; equity-like job ⇒ more bonds.
   - Don't hold your employer's stock on top of employer-linked income.
@@ -553,6 +595,9 @@ $$\begin{gathered}NAV_t = NAV_{t-1}(1+G) + C_t - D_t \\[4pt] C_t = RC_t\,(CC - P
 - **Roles of alternatives:** diversification, return enhancement, inflation hedge, income.
 - **Liquidity planning:** avoid becoming a forced seller in a drawdown. Keep enough liquid
   assets to meet capital calls.
+- **Monitoring an alternatives program (LOS):** private funds are judged on IRR and money
+  multiples rather than time-weighted returns. Benchmarks are hard (lagged, smoothed valuations).
+  Track the pacing of capital calls and distributions against plan.
 
 ### 8.4 Manager selection & GIPS (CORE — Performance Measurement)
 
@@ -648,6 +693,10 @@ $$\begin{gathered}\text{Repo interest} = P\times r_{\text{repo}}\times\frac{\tex
 - **Foreign bonds:**
   - $R_{FX} = \tfrac{E(S) - S_0}{S_0}$ if unhedged; $\tfrac{F - S_0}{S_0}$ if hedged (DC/FC quote).
 - **Cash-flow matching:** par of the longest bond = final liability ÷ (1 + that bond's coupon rate).
+- **Laddered portfolio (LOS):** bonds with evenly staggered maturities.
+  - Benefits: a steady stream of maturing bonds for liquidity, reinvestment risk spread over
+    time, and more convexity than a bullet.
+  - Limitations: less tailored than cash-flow matching, and you still need to manage reinvestment.
 - Portfolio duration and convexity are **market-value-weighted averages**.
 
 **Performance evaluation:**
@@ -658,8 +707,23 @@ $$\begin{gathered}\sigma_\varepsilon = \sqrt{\sigma_P^2 - \beta^2\sigma_M^2} \\[
 
 - **Capture ratios:** upside capture = $R_m/R_B$ in periods where $R_B \ge 0$. Downside capture =
   $R_m/R_B$ where $R_B < 0$. Capture ratio = upside ÷ downside.
+- **Drawdown duration (LOS):** the total time from a peak, through the trough, until the
+  portfolio *recovers* to that peak. It covers both the fall and the recovery.
 
 **Derivatives:**
+
+**Options on a short underlying position (LOS):**
+
+| Position | Effect | Max loss / max gain |
+|---|---|---|
+| Short stock + **long call** (protective call) | Caps the loss if the price rises; costs a premium | Max loss = $X - S_0 + c_0$ |
+| Short stock + **short put** (covered put) | Earns a premium, but gives up gains below $X$ | Max gain = $S_0 - X + p_0$; risk is still unlimited above |
+
+- **Delta comparison (LOS):** covered call delta $= 1 - \Delta_c$, protective put delta
+  $= 1 + \Delta_p$. A long asset plus a short forward has delta 0.
+- **Volatility skew/smile (LOS):** OTM puts usually have higher implied volatility (crash
+  protection is in demand), so downside protection costs more.
+
 
 $$\begin{gathered}S_0 + p_0 = c_0 + \frac{X}{(1+r)^T} \\[4pt] \frac{F_0}{(1+r)^T} + p_0 = c_0 + \frac{X}{(1+r)^T} \\[4pt] c_0 - p_0 = \frac{F_0 - X}{(1+r)^T}\end{gathered}$$
 
@@ -821,3 +885,4 @@ $$\begin{gathered}\text{Arrival cost (bp)} = \text{Side}\times\frac{\bar P - P_0
 | **LOSSER** | Emotional biases: Loss aversion, Overconfidence, Self-control, Status quo, Endowment, Regret aversion |
 | **Clients > Employer > Me** | Priority of transactions (ethics) |
 | **Written consent vs disclosure** | IV(B) needs written consent; I(B) and VI(A) need disclosure |
+| **SAMURAI** | A valid benchmark is Specified in advance, Appropriate, Measurable, Unambiguous, Reflective of current investment opinions, Accountable, Investable |
