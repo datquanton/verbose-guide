@@ -12,6 +12,7 @@ generator**, like the other pages of the CFA tab.
 | `sym.md` | What each letter in a formula stands for, printed as a “Where” line under the expression. Same keys as `why.md`; the build stops if a formula with symbols has no entry |
 | `flows.py` | Draws the twelve flow charts (`so-do/flow-*.svg`) that show how the formulas feed one another |
 | `text.js` | Every word on the page in Vietnamese and English, and the diagram blocks: which chapter each follows, its colour-coded formula and its caption |
+| `game.js` | The flashcard game at the end of the page (flip cards and quick fire). It reads its cards from the formula tables on the page; score and mastery stay in the visitor's browser |
 | `build.js` | Writes both pages, then puts the card on `/cfa/` and in the CFA section of both homepages |
 
 Diagrams are the SVG files in `huong-dan/cong-thuc-cfa-cap-3/so-do/`. Their colours match the

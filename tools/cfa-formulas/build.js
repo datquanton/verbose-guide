@@ -5,6 +5,8 @@ const fs = require('fs');
 const path = require('path');
 const katex = require('katex');
 const { T, FIGS, FLOWS, MAP, SLUG, DATE } = require('./text.js');
+const game = require('./game.js');
+let rowId = 0;
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const OUT = path.join(ROOT, 'huong-dan', SLUG);
@@ -92,7 +94,7 @@ function tableHtml(t, L, ctx, secId) {
   const formulas = t.head[0] === 'Formula';
   const th = t.head.map(h => `<th>${esc(L.th[h] || h)}</th>`).join('') + `<th>${formulas ? L.why : L.use}</th>`;
   const legend = r => { const s = formulas ? sym(secId, r[0], r[1]) : ''; return s ? `<div class="sym"><b>${L.where}:</b> ${cell(s)}</div>` : ''; };
-  const rows = t.rows.map(r => `<tr data-k="${esc(plain(r[0]) + ' ' + ctx)}">` + r.map((x, i) => `<td${i ? ' class="x"' : ''}>${cell(x)}${i === 1 ? legend(r) : ''}</td>`).join('') + `<td class="y">${esc(why(secId, t, r[0]))}</td></tr>`).join('\n');
+  const rows = t.rows.map(r => `<tr${formulas ? ` id="f${++rowId}"` : ''} data-k="${esc(plain(r[0]) + ' ' + ctx)}">` + r.map((x, i) => `<td${i ? ' class="x"' : ''}>${cell(x)}${i === 1 ? legend(r) : ''}</td>`).join('') + `<td class="y">${esc(why(secId, t, r[0]))}</td></tr>`).join('\n');
   let note = '';
   if (!formulas) { const k = secId + '|@' + t.head[0]; if (!SYM.has(k)) throw new Error('no table note in sym.md for ' + k); usedSym.add(k); note = `<p class="sym tnote"><b>${L.where}:</b> ${cell(SYM.get(k))}</p>`; }
   return `<div class="tablewrap"><table class="fm${formulas ? ' two' : ''}"><thead><tr>${th}</tr></thead><tbody>\n${rows}\n</tbody></table>${note}</div>`;
@@ -126,7 +128,8 @@ const CSS = `
 .toc b a{color:var(--text-primary)}
 .toc ol{margin:6px 0 0;padding-left:20px;font-size:13.5px;line-height:1.45}.toc li{margin:3px 0}
 h2 .gloss{display:block;font-size:15px;font-weight:400;color:var(--text-muted);letter-spacing:0;margin-top:2px}
-section.bk>h2,section.ch>h3{scroll-margin-top:96px}
+section.bk>h2,section.ch>h3,table.fm tr[id],#flashcards{scroll-margin-top:110px}
+table.fm tr:target td{background:color-mix(in srgb,var(--series-1) 9%,transparent)}
 table.fm td:first-child{width:19%}
 table.fm.two td.x{width:36%}
 .sym{font-size:12.5px;line-height:1.5;color:var(--text-muted);margin-top:6px;max-width:none}
@@ -185,6 +188,7 @@ q.addEventListener('input',run);q.addEventListener('keydown',function(e){if(e.ke
 const ICON = '<svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" style="vertical-align:-2px"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg>';
 
 function page(lang) {
+  rowId = 0;
   const L = T[lang], vi = lang === 'vi';
   const root = vi ? '../../' : '../../../';       // to the site root
   const up = vi ? '' : '../';                      // to the page folder (so-do/, katex/)
@@ -199,8 +203,8 @@ function page(lang) {
   const body = books.map(b => {
     const gloss = L.gloss ? `<span class="gloss">${L.gloss[b.n - 1]}</span>` : '';
     const ctx = plain(b.title);
-    return `<section class="bk" id="${b.id}"><h2>${bookTitle(b)}${gloss}</h2>\n${sectionBody(b, L, up, ctx)}\n` +
-      b.chapters.map(c => `<section class="ch" id="${c.id}"><h3>${L.chapter} ${c.n} · ${esc(c.title)}</h3>\n${sectionBody(c, L, up, plain(c.title) + ' ' + ctx)}\n</section>`).join('\n') + '\n</section>';
+    return `<section class="bk" id="${b.id}" data-t="${L.book} ${b.n} · ${esc(b.title)}"><h2>${bookTitle(b)}${gloss}</h2>\n${sectionBody(b, L, up, ctx)}\n` +
+      b.chapters.map(c => `<section class="ch" id="${c.id}" data-t="${esc(b.title)} · ${L.chapter} ${c.n}"><h3>${L.chapter} ${c.n} · ${esc(c.title)}</h3>\n${sectionBody(c, L, up, plain(c.title) + ' ' + ctx)}\n</section>`).join('\n') + '\n</section>';
   }).join('\n');
   const map = `<figure class="fx map" id="fig-${MAP.id}"><p class="fx-t">${esc(MAP.title[lang])}</p><div class="scroll"><img src="${up}so-do/${MAP.id}.svg" width="${MAP.w}" height="${MAP.h}" alt="${esc(MAP.title[lang])}"></div>` +
     `<figcaption><b>${L.readH}:</b> ${MAP.read[lang]} <a href="${up}so-do/${MAP.id}.svg">${L.full}</a></figcaption></figure>`;
@@ -209,21 +213,26 @@ function page(lang) {
   return `<!doctype html>
 <html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${desc}">
-<link rel="stylesheet" href="${root}assets/site.css"><link rel="stylesheet" href="${up}katex/katex.min.css"><script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script><script src="${root}assets/site.js" defer></script><style>${CSS}</style></head>
+<link rel="stylesheet" href="${root}assets/site.css"><link rel="stylesheet" href="${up}katex/katex.min.css"><script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script><script src="${root}assets/site.js" defer></script><style>${CSS}${game.css}</style></head>
 <body><header class="topbar"><div class="inner"><a class="brand" href="${home}">${L.site}</a><nav>${nav}</nav><span class="right"><a href="${vi ? 'en/' : '../'}" hreflang="${vi ? 'en' : 'vi'}">${L.other}</a><button class="theme" type="button" aria-label="${L.themeLabel}" title="${L.themeLabel}">${ICON}</button></span></div></header>
 <main class="wrap">
 <p class="kicker">${L.kicker}</p><h1>${esc(L.title)}</h1><p class="dek">${desc}</p>
 <p class="byline">${L.byline}</p>
 <div class="points"><h2>${L.pointsH}</h2><ul>${L.points.map(p => `<li>${p}</li>`).join('')}</ul></div>
 <p>${L.lead}</p>
+<p><a class="playlink" href="#flashcards">${game.strings[lang].kicker}: ${game.strings[lang].h.toLowerCase()} ↓</a></p>
+<div class="books">
 <div class="find"><label for="q">${L.findLabel}</label><input id="q" type="search" placeholder="${esc(L.findPh)}" autocomplete="off"><p class="qn" id="qn" aria-live="polite"></p></div>
 <nav class="toc" aria-label="${L.tocH}">
 ${toc}
 </nav>
 ${body}
+</div>
 <div class="after">
 <h2 id="map">${books.length + 1} · ${L.mapH}</h2>
 ${map}
+<h2 id="flashcards">${books.length + 2} · ${game.strings[lang].h}</h2>
+${game.html(lang, books, L.book)}
 <h2>${L.methodH}</h2>
 <ul class="srcs">${L.method.map(x => `<li>${x}</li>`).join('')}</ul>
 <p class="disclaimer">${L.disclaimer}</p>
@@ -231,6 +240,7 @@ ${map}
 </main>
 <footer class="foot"><div class="inner"><p><a href="${home}">${L.site}</a> · ${L.foot}</p></div></footer>
 <script>${JS(L)}</script>
+<script>${game.js(lang)}</script>
 </body></html>
 `;
 }
