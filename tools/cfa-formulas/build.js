@@ -4,7 +4,7 @@
 const fs = require('fs');
 const path = require('path');
 const katex = require('katex');
-const { T, FIGS, MAP, SLUG, DATE } = require('./text.js');
+const { T, FIGS, FLOWS, MAP, SLUG, DATE } = require('./text.js');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const OUT = path.join(ROOT, 'huong-dan', SLUG);
@@ -40,6 +40,28 @@ for (const raw of fs.readFileSync(path.join(__dirname, 'formulas.md'), 'utf8').s
   } else if (!line) table = null;
   else throw new Error('unexpected line in formulas.md: ' + line);
 }
+// one sentence per formula (why.md), keyed by chapter and formula name
+const WHY = new Map(); const used = new Set();
+{ let sec = null;
+  for (const raw of fs.readFileSync(path.join(__dirname, 'why.md'), 'utf8').split('\n')) {
+    const line = raw.trim(); let m;
+    if ((m = line.match(/^## (\S+)$/))) sec = m[1];
+    else if (sec && (m = line.match(/^(.+?) :: (.+)$/))) {
+      const k = sec + '|' + m[1]; if (WHY.has(k)) throw new Error('why.md repeats ' + k);
+      if (!/[.]$/.test(m[2])) throw new Error('why.md: not a full sentence: ' + k);
+      WHY.set(k, m[2]);
+    }
+  }
+}
+function why(secId, t, name) {
+  const k = secId + '|' + name.replace(/\$/g, '') + (t.head[0] === 'Position' ? ' (Greeks)' : '');
+  if (!WHY.has(k)) throw new Error('no sentence in why.md for ' + k);
+  used.add(k); return WHY.get(k);
+}
+for (const f of FLOWS) {
+  const svg = fs.readFileSync(path.join(OUT, 'so-do', `flow-${f.id}.svg`), 'utf8').match(/viewBox="0 0 (\d+) (\d+)"/);
+  f.w = +svg[1]; f.h = +svg[2];
+}
 const nRows = books.reduce((a, b) => a + [b, ...b.chapters].reduce((x, s) => x + s.blocks.reduce((y, k) => y + (k.table && k.table.head[0] === 'Formula' ? k.table.rows.length : 0), 0), 0), 0);
 for (const f of FIGS) if (!books.some(b => b.id === f.at || b.chapters.some(c => c.id === f.at))) throw new Error('diagram has no home: ' + f.id);
 
@@ -48,10 +70,10 @@ function cell(s) {            // text with $inline math$
   return s.split('$').map((part, i) => (i % 2 ? math(part) : esc(part))).join('');
 }
 function plain(s) { return s.replace(/\$/g, '').replace(/\\[a-zA-Z]+|[{}^_\\]/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase(); }
-function tableHtml(t, L, ctx) {
+function tableHtml(t, L, ctx, secId) {
   const formulas = t.head[0] === 'Formula';
-  const th = t.head.map(h => `<th>${esc(L.th[h] || h)}</th>`).join('');
-  const rows = t.rows.map(r => `<tr data-k="${esc(plain(r[0]) + ' ' + ctx)}">` + r.map((x, i) => `<td${i ? ' class="x"' : ''}>${cell(x)}</td>`).join('') + '</tr>').join('\n');
+  const th = t.head.map(h => `<th>${esc(L.th[h] || h)}</th>`).join('') + `<th>${formulas ? L.why : L.use}</th>`;
+  const rows = t.rows.map(r => `<tr data-k="${esc(plain(r[0]) + ' ' + ctx)}">` + r.map((x, i) => `<td${i ? ' class="x"' : ''}>${cell(x)}</td>`).join('') + `<td class="y">${esc(why(secId, t, r[0]))}</td></tr>`).join('\n');
   return `<div class="tablewrap"><table class="fm${formulas ? ' two' : ''}"><thead><tr>${th}</tr></thead><tbody>\n${rows}\n</tbody></table></div>`;
 }
 function figHtml(f, L, up) {
@@ -60,8 +82,14 @@ function figHtml(f, L, up) {
     `<div class="scroll"><a href="${up}so-do/${f.id}.svg"><img src="${up}so-do/${f.id}.svg" width="${f.w}" height="${f.h}" alt="${esc(f.title[L.lang])}"></a></div>` +
     `<figcaption><b>${L.readH}:</b> ${f.read[L.lang]}</figcaption></figure>`;
 }
+function flowHtml(f, L, up) {
+  return `<figure class="fx flow" id="flow-${f.id}"><p class="fx-t"><span class="fx-k">${L.flowH}</span>${esc(f.title[L.lang])}</p>` +
+    `<div class="scroll"><a href="${up}so-do/flow-${f.id}.svg"><img src="${up}so-do/flow-${f.id}.svg" width="${f.w}" height="${f.h}" alt="${esc(f.title[L.lang])}"></a></div>` +
+    `<figcaption><b>${L.readH}:</b> ${esc(f.read[L.lang])}</figcaption></figure>`;
+}
 function sectionBody(s, L, up, ctx) {
-  let h = s.blocks.map(b => (b.table ? tableHtml(b.table, L, ctx) : `<p class="note">${L.notes[b.note]}</p>`)).join('\n');
+  let h = FLOWS.filter(f => f.at === s.id).map(f => flowHtml(f, L, up)).join('\n');
+  h += s.blocks.map(b => (b.table ? tableHtml(b.table, L, ctx, s.id) : `<p class="note">${L.notes[b.note]}</p>`)).join('\n');
   for (const f of FIGS) if (f.at === s.id) h += '\n' + figHtml(f, L, up);
   return h;
 }
@@ -78,7 +106,12 @@ const CSS = `
 .toc ol{margin:6px 0 0;padding-left:20px;font-size:13.5px;line-height:1.45}.toc li{margin:3px 0}
 h2 .gloss{display:block;font-size:15px;font-weight:400;color:var(--text-muted);letter-spacing:0;margin-top:2px}
 section.bk>h2,section.ch>h3{scroll-margin-top:96px}
-table.fm td:first-child{width:30%}
+table.fm td:first-child{width:19%}
+table.fm.two td.x{width:36%}
+table.fm td.y{font-size:13.5px;line-height:1.5;color:var(--text-secondary);min-width:220px}
+figure.fx.flow{max-width:880px}
+figure.fx.flow img{padding:10px 14px 4px}
+figure.fx .fx-k{display:block;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#52514e;margin-bottom:2px}
 table.fm td.x{color:var(--text-primary)}
 table.fm .katex{font-size:1.1em}
 [hidden]{display:none!important}
@@ -96,6 +129,8 @@ figure.fx.map img{min-width:900px}
 body.filtering figure.fx,body.filtering .note,body.filtering .toc,body.filtering .after{display:none}
 @media (max-width:640px){
   figure.fx:not(.map) img{min-width:540px}
+  figure.fx.flow img{min-width:720px}
+  table.fm.two td.y{margin-top:5px;min-width:0}
   table.fm.two thead{display:none}
   table.fm.two tr{display:block;padding:9px 14px;border-bottom:1px solid var(--grid)}
   table.fm.two tr:last-child{border-bottom:0}
@@ -129,7 +164,7 @@ function page(lang) {
   const root = vi ? '../../' : '../../../';       // to the site root
   const up = vi ? '' : '../';                      // to the page folder (so-do/, katex/)
   const home = vi ? root : root + 'en/';
-  const n = { rows: nRows, figsWord: cap(L.num[FIGS.length + 1]) };
+  const n = { rows: nRows, figsWord: cap(L.num[FIGS.length + 1]), flowsWord: cap(L.num[FLOWS.length]) };
   const navHref = vi ? [root + 'vi-mo/', root + 'nganh/', root + 'ket-qua-kinh-doanh/', root + 'cfa/']
                      : [home + '#vi-mo', home + '#nganh', home + '#ket-qua-kinh-doanh', home + '#cfa'];
   const nav = L.nav.map((t, i) => `<a href="${navHref[i]}"${i === 3 ? ' aria-current="page"' : ''}>${t}</a>`).join('');
@@ -181,7 +216,7 @@ fs.writeFileSync(path.join(OUT, 'en', 'index.html'), page('en'));
 
 // ---------- cards on /cfa/ and both homepages ----------
 function card(lang, href) {
-  const L = T[lang], n = { rows: nRows, figsWord: cap(L.num[FIGS.length + 1]) };
+  const L = T[lang], n = { rows: nRows, figsWord: cap(L.num[FIGS.length + 1]), flowsWord: cap(L.num[FLOWS.length]) };
   return `<a class="card" href="${href}"><p class="label">${L.kicker}</p><h3>${esc(L.title)}</h3><p class="sum">${esc(L.card(n))}</p><p class="meta">${L.dateShort}</p></a>`;
 }
 function putCard(file, lang, href, anchor) {
@@ -210,4 +245,5 @@ putCard('cfa/index.html', 'vi', `../huong-dan/${SLUG}/`, '<h1>CFA</h1>');
   s = s.replace(/<p>\d+ bài · cập nhật [^<]*<\/p>/, `<p>${count} bài · cập nhật ${d}/${mo}/${y}</p>`);
   fs.writeFileSync(p, s);
 }
-console.log(`built ${SLUG}: ${nRows} formula rows, ${FIGS.length + 1} diagrams, ${books.length} books`);
+for (const k of WHY.keys()) if (!used.has(k)) throw new Error('why.md has a sentence for no formula: ' + k);
+console.log(`built ${SLUG}: ${nRows} formula rows, ${FLOWS.length} flow charts, ${FIGS.length + 1} diagrams, ${books.length} books`);
