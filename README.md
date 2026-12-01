@@ -13,8 +13,9 @@ Do not edit it here: it is generated in the owner's research vault (`Workshop/De
 | `/huong-dan/` | Guides |
 | `/danh-muc/` | Portfolio consultant (interactive tool; `en/` for English). **Hand-built on this branch, not generated**: register it with the site generator before the next `publish.sh`, or the copy-in may drop it and the homepage links to it. See `danh-muc/README.md` |
 | `/nganh/*-mirae-11-2026/`, `/nganh/mirae-asset-11-2026/` | Mirae Asset coverage: milestones, drivers and cushion for 44 stocks in six industry reports plus an overview (Vietnamese; `en/` for English). **Built on this branch by `tools/mirae-coverage/build.py`, not by the vault generator** (not yet registered there: the vault was not reachable from the session that built them). After any `publish.sh` copy-in, run `python3 tools/mirae-coverage/build.py`: it rebuilds these pages, their homepage card and the industry-grouped `/nganh/` index (safe to re-run). See `tools/mirae-coverage/README.md` |
+| `/cfa/`, `/huong-dan/cong-thuc-cfa-cap-3/` | CFA tab. The Level III formula page (formulas by book and chapter, twelve diagrams; `en/` for English) is **built on this branch by `tools/cfa-formulas/build.js`, not by the vault generator**. After any `publish.sh` copy-in, run `node tools/cfa-formulas/build.js`: it rebuilds the page and restores its cards on `/cfa/` and both homepages (safe to re-run). See `tools/cfa-formulas/README.md` |
 | other folders | Redirects only, for links shared before pages moved |
 
 Every report sits at `/<section>/<topic>-<period>/` (for example `/nganh/chung-khoan-3q26/`); a second language is a subfolder (`en/`).
 
-Personal research, not investment advice. Updated 2026-11-25.
+Personal research, not investment advice. Updated 2026-12-01.
