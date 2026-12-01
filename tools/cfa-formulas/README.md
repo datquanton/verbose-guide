@@ -9,6 +9,7 @@ generator**, like the other pages of the CFA tab.
 |---|---|
 | `formulas.md` | The formulas: one `# Book`, one `## Chapter`, one table per chapter. Math goes between `$...$` (KaTeX). `@note <key>` prints a sentence from `text.js` |
 | `why.md` | One sentence per formula: what it solves for, how, and its basis. Same order as `formulas.md`; the build stops if a formula has no sentence or a sentence has no formula |
+| `sym.md` | What each letter in a formula stands for, printed as a “Where” line under the expression. Same keys as `why.md`; the build stops if a formula with symbols has no entry |
 | `flows.py` | Draws the twelve flow charts (`so-do/flow-*.svg`) that show how the formulas feed one another |
 | `text.js` | Every word on the page in Vietnamese and English, and the diagram blocks: which chapter each follows, its colour-coded formula and its caption |
 | `build.js` | Writes both pages, then puts the card on `/cfa/` and in the CFA section of both homepages |

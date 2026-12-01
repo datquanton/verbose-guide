@@ -19,16 +19,16 @@ exports.T = {
     pointsH: 'Điểm chính',
     points: [
       '<b>Xếp theo giáo trình:</b> mỗi phần là một cuốn sách, mỗi bảng là một chương, theo thứ tự đề cương 2027 của CFA Institute. Gõ tên công thức vào ô tìm để lọc.',
-      '<b>Mỗi công thức một câu:</b> cột thứ ba nói công thức giải quyết điều gì, bằng cách nào và dựa trên cơ sở nào.',
+      '<b>Mỗi công thức một câu:</b> cột thứ ba nói công thức giải quyết điều gì, bằng cách nào và dựa trên cơ sở nào. Ngay dưới mỗi biểu thức, dòng «Trong đó» giải nghĩa từng ký hiệu.',
       '<b>Lưu đồ nối các công thức:</b> mỗi lưu đồ cho thấy kết quả nào đi vào công thức kế tiếp, để dựng lại cả chuỗi từ bước đầu. Ở các sơ đồ còn lại, một số hạng và phần hình tương ứng dùng cùng một màu.',
       '<b>Số liệu là minh họa:</b> các con số trong sơ đồ chỉ để chỉ ra cách tính, không phải dữ liệu thị trường. Chương về quản lý tài sản cá nhân chưa có trên trang này.',
     ],
-    lead: 'Tên công thức, tên chương, câu giải thích và nhãn trên hình giữ nguyên tiếng Anh vì đề thi bằng tiếng Anh. Phần cơ chế có hình động nằm ở ba bài: <a href="../bieu-do-quyen-chon/">biểu đồ lãi lỗ quyền chọn</a>, <a href="../hoan-doi-tuong-lai/">hoán đổi, kỳ hạn và hợp đồng tương lai</a>, và <a href="../quan-tri-tien-te/">quản trị rủi ro tiền tệ</a>.',
+    lead: 'Tên công thức, tên chương, câu giải thích, chú giải ký hiệu và nhãn trên hình giữ nguyên tiếng Anh vì đề thi bằng tiếng Anh. Phần cơ chế có hình động nằm ở ba bài: <a href="../bieu-do-quyen-chon/">biểu đồ lãi lỗ quyền chọn</a>, <a href="../hoan-doi-tuong-lai/">hoán đổi, kỳ hạn và hợp đồng tương lai</a>, và <a href="../quan-tri-tien-te/">quản trị rủi ro tiền tệ</a>.',
     findLabel: 'Tìm công thức', findPh: 'Gõ tên công thức, ví dụ: duration, Sharpe, BPV',
     found: ['công thức khớp', 'công thức khớp'], none: 'Không có công thức nào khớp.',
     tocH: 'Mục lục', book: 'Sách', chapter: 'Chương',
     gloss: ['Phân bổ tài sản', 'Xây dựng danh mục', 'Đo lường hiệu quả đầu tư', 'Phái sinh và quản trị rủi ro', 'Chuẩn mực đạo đức và nghề nghiệp', 'Lộ trình Quản lý danh mục'],
-    why: 'Giải quyết gì, bằng cách nào, dựa trên đâu', use: 'Dùng khi nào, vì sao',
+    where: 'Trong đó', why: 'Giải quyết gì, bằng cách nào, dựa trên đâu', use: 'Dùng khi nào, vì sao',
     flowH: 'Các công thức nối với nhau thế nào',
     th: { Formula: 'Công thức', Expression: 'Biểu thức', Strategy: 'Chiến lược', 'Max gain': 'Lãi tối đa', 'Max loss': 'Lỗ tối đa', Breakeven: 'Điểm hòa vốn', Position: 'Vị thế' },
     notes: {
@@ -61,7 +61,7 @@ exports.T = {
     pointsH: 'Key points',
     points: [
       '<b>Organised like the curriculum:</b> each section is one book and each table is one chapter, in the order of CFA Institute’s 2027 outline. Type a formula name in the search box to filter.',
-      '<b>One sentence per formula:</b> the third column says what the formula solves for, how it does that and what it rests on.',
+      '<b>One sentence per formula:</b> the third column says what the formula solves for, how it does that and what it rests on. Under each expression, a “Where” line spells out every symbol.',
       '<b>Flow charts connect the formulas:</b> each chart shows which result feeds the next formula, so a chain can be rebuilt from its first step. In the other diagrams, a term and its part of the chart share one colour.',
       '<b>Numbers are illustrative:</b> the figures in the diagrams only show how the calculation works; they are not market data. The private wealth chapter is not on this page yet.',
     ],
@@ -70,7 +70,7 @@ exports.T = {
     found: ['formula matches', 'formulas match'], none: 'No formula matches.',
     tocH: 'Contents', book: 'Book', chapter: 'Chapter',
     gloss: null,
-    why: 'What it solves, how, and its basis', use: 'When to use it, and why',
+    where: 'Where', why: 'What it solves, how, and its basis', use: 'When to use it, and why',
     flowH: 'How these formulas connect',
     th: {},
     notes: {

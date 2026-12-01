@@ -53,6 +53,24 @@ const WHY = new Map(); const used = new Set();
     }
   }
 }
+// what each symbol stands for (sym.md), same keys; '-' = the expression is already in words
+const SYM = new Map(); const usedSym = new Set();
+{ let sec = null;
+  for (const raw of fs.readFileSync(path.join(__dirname, 'sym.md'), 'utf8').split('\n')) {
+    const line = raw.trim(); let m;
+    if ((m = line.match(/^## (\S+)$/))) sec = m[1];
+    else if (sec && (m = line.match(/^(.+?) :: (.+)$/))) {
+      const k = sec + '|' + m[1]; if (SYM.has(k)) throw new Error('sym.md repeats ' + k);
+      if (m[2].includes('|')) throw new Error('sym.md: no pipe characters: ' + k);
+      SYM.set(k, m[2]);
+    }
+  }
+}
+function sym(secId, name, expr) {
+  const k = secId + '|' + name.replace(/\$/g, '');
+  if (!SYM.has(k)) { if (expr.includes('$')) throw new Error('no symbols in sym.md for ' + k); return ''; }
+  usedSym.add(k); return SYM.get(k) === '-' ? '' : SYM.get(k);
+}
 function why(secId, t, name) {
   const k = secId + '|' + name.replace(/\$/g, '') + (t.head[0] === 'Position' ? ' (Greeks)' : '');
   if (!WHY.has(k)) throw new Error('no sentence in why.md for ' + k);
@@ -73,8 +91,11 @@ function plain(s) { return s.replace(/\$/g, '').replace(/\\[a-zA-Z]+|[{}^_\\]/g,
 function tableHtml(t, L, ctx, secId) {
   const formulas = t.head[0] === 'Formula';
   const th = t.head.map(h => `<th>${esc(L.th[h] || h)}</th>`).join('') + `<th>${formulas ? L.why : L.use}</th>`;
-  const rows = t.rows.map(r => `<tr data-k="${esc(plain(r[0]) + ' ' + ctx)}">` + r.map((x, i) => `<td${i ? ' class="x"' : ''}>${cell(x)}</td>`).join('') + `<td class="y">${esc(why(secId, t, r[0]))}</td></tr>`).join('\n');
-  return `<div class="tablewrap"><table class="fm${formulas ? ' two' : ''}"><thead><tr>${th}</tr></thead><tbody>\n${rows}\n</tbody></table></div>`;
+  const legend = r => { const s = formulas ? sym(secId, r[0], r[1]) : ''; return s ? `<div class="sym"><b>${L.where}:</b> ${cell(s)}</div>` : ''; };
+  const rows = t.rows.map(r => `<tr data-k="${esc(plain(r[0]) + ' ' + ctx)}">` + r.map((x, i) => `<td${i ? ' class="x"' : ''}>${cell(x)}${i === 1 ? legend(r) : ''}</td>`).join('') + `<td class="y">${esc(why(secId, t, r[0]))}</td></tr>`).join('\n');
+  let note = '';
+  if (!formulas) { const k = secId + '|@' + t.head[0]; if (!SYM.has(k)) throw new Error('no table note in sym.md for ' + k); usedSym.add(k); note = `<p class="sym tnote"><b>${L.where}:</b> ${cell(SYM.get(k))}</p>`; }
+  return `<div class="tablewrap"><table class="fm${formulas ? ' two' : ''}"><thead><tr>${th}</tr></thead><tbody>\n${rows}\n</tbody></table>${note}</div>`;
 }
 function figHtml(f, L, up) {
   const tex = f.tex.map(x => `<div class="fx-f">${math(x, true)}</div>`).join('');
@@ -108,6 +129,10 @@ h2 .gloss{display:block;font-size:15px;font-weight:400;color:var(--text-muted);l
 section.bk>h2,section.ch>h3{scroll-margin-top:96px}
 table.fm td:first-child{width:19%}
 table.fm.two td.x{width:36%}
+.sym{font-size:12.5px;line-height:1.5;color:var(--text-muted);margin-top:6px;max-width:none}
+.sym b{font-weight:600;color:var(--text-secondary)}
+.sym .katex{font-size:1.05em!important;color:var(--text-secondary)}
+.sym.tnote{margin:0;padding:9px 14px 11px;border-top:1px solid var(--grid)}
 table.fm td.y{font-size:13.5px;line-height:1.5;color:var(--text-secondary);min-width:220px}
 figure.fx.flow{max-width:880px}
 figure.fx.flow img{padding:10px 14px 4px}
@@ -245,5 +270,6 @@ putCard('cfa/index.html', 'vi', `../huong-dan/${SLUG}/`, '<h1>CFA</h1>');
   s = s.replace(/<p>\d+ bài · cập nhật [^<]*<\/p>/, `<p>${count} bài · cập nhật ${d}/${mo}/${y}</p>`);
   fs.writeFileSync(p, s);
 }
+for (const k of SYM.keys()) if (!usedSym.has(k)) throw new Error('sym.md has an entry for no formula: ' + k);
 for (const k of WHY.keys()) if (!used.has(k)) throw new Error('why.md has a sentence for no formula: ' + k);
 console.log(`built ${SLUG}: ${nRows} formula rows, ${FLOWS.length} flow charts, ${FIGS.length + 1} diagrams, ${books.length} books`);
