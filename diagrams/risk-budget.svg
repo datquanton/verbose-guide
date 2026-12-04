@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 610" width="780" height="610" font-family="DejaVu Sans, Arial, sans-serif">
+<rect width="780" height="610" fill="#ffffff"/>
+<text x="20" y="28" font-size="16" font-weight="bold" fill="#191919" text-anchor="start">Allocation B: where the money is, and where the risk is</text>
+<text x="20" y="48" font-size="12" font-weight="normal" fill="#52514e" text-anchor="start">Same portfolio, measured two ways. Each band shows how an asset&#x27;s share changes.</text>
+<rect x="20" y="62" width="12" height="12" rx="3" fill="#257de0"/>
+<text x="37" y="72.5" font-size="11.5" font-weight="normal" fill="#52514e" text-anchor="start">Global equity</text>
+<rect x="150.0" y="62" width="12" height="12" rx="3" fill="#f47230"/>
+<text x="167.0" y="72.5" font-size="11.5" font-weight="normal" fill="#52514e" text-anchor="start">Bonds</text>
+<rect x="224.0" y="62" width="12" height="12" rx="3" fill="#00b894"/>
+<text x="241.0" y="72.5" font-size="11.5" font-weight="normal" fill="#52514e" text-anchor="start">Private assets</text>
+<rect x="361.0" y="62" width="12" height="12" rx="3" fill="#f2a600"/>
+<text x="378.0" y="72.5" font-size="11.5" font-weight="normal" fill="#52514e" text-anchor="start">Cash</text>
+<text x="20" y="125" font-size="12.5" font-weight="bold" fill="#191919" text-anchor="start">1 · Money</text>
+<text x="20" y="140" font-size="11" font-weight="normal" fill="#52514e" text-anchor="start">weight</text>
+<text x="20" y="247" font-size="12.5" font-weight="bold" fill="#191919" text-anchor="start">2 · Risk</text>
+<text x="20" y="262" font-size="11" font-weight="normal" fill="#52514e" text-anchor="start">weight × beta</text>
+<path d="M151.0 144 L449.0 144 L569.0 232 L151.0 232 Z" fill="#257de0" opacity="0.16"/>
+<rect x="151.0" y="110" width="298.0" height="34" rx="4" fill="#257de0"/>
+<text x="300.0" y="102" font-size="12.5" font-weight="bold" fill="#191919" text-anchor="middle">50%</text>
+<rect x="151.0" y="232" width="418.0" height="34" rx="4" fill="#257de0"/>
+<text x="360.0" y="283" font-size="12.5" font-weight="bold" fill="#191919" text-anchor="middle">70%</text>
+<text x="360.0" y="298" font-size="10.5" font-weight="normal" fill="#52514e" text-anchor="middle">50% × 1.40</text>
+<path d="M451.0 144 L569.0 144 L590.6 232 L571.0 232 Z" fill="#f47230" opacity="0.16"/>
+<rect x="451.0" y="110" width="118.0" height="34" rx="4" fill="#f47230"/>
+<text x="510.0" y="102" font-size="12.5" font-weight="bold" fill="#191919" text-anchor="middle">20%</text>
+<rect x="571.0" y="232" width="19.6" height="34" rx="4" fill="#f47230"/>
+<text x="580.8" y="283" font-size="12.5" font-weight="bold" fill="#191919" text-anchor="middle">3.6%</text>
+<path d="M571.0 144 L701.0 144 L749.0 232 L592.6 232 Z" fill="#00b894" opacity="0.16"/>
+<rect x="571.0" y="110" width="130.0" height="34" rx="4" fill="#00b894"/>
+<text x="636.0" y="102" font-size="12.5" font-weight="bold" fill="#191919" text-anchor="middle">22%</text>
+<rect x="592.6" y="232" width="156.4" height="34" rx="4" fill="#00b894"/>
+<text x="670.8000000000001" y="283" font-size="12.5" font-weight="bold" fill="#191919" text-anchor="middle">26.4%</text>
+<text x="670.8000000000001" y="298" font-size="10.5" font-weight="normal" fill="#52514e" text-anchor="middle">22% × 1.20</text>
+<rect x="703.0" y="110" width="46.0" height="34" rx="4" fill="#f2a600"/>
+<text x="726.0" y="102" font-size="12.5" font-weight="bold" fill="#191919" text-anchor="middle">8%</text>
+<text x="750" y="283" font-size="11" font-weight="normal" fill="#52514e" text-anchor="end">Cash 0%</text>
+<text x="150" y="318" font-size="11.5" font-weight="normal" fill="#191919" text-anchor="start">Equity is half the money but 70% of the risk. Bonds are a fifth of the money and under 4% of the risk.</text>
+<line x1="20" y1="350" x2="760" y2="350" stroke="#d6d5cf"/>
+<text x="20" y="378" font-size="12.5" font-weight="bold" fill="#191919" text-anchor="start">3 · Pay per unit of risk</text>
+<text x="20" y="394" font-size="11" font-weight="normal" fill="#52514e" text-anchor="start">excess return ÷ (beta × portfolio volatility)</text>
+<line x1="150" y1="412" x2="150" y2="528" stroke="#a3a29b" stroke-width="1"/>
+<text x="140" y="437.0" font-size="12" font-weight="normal" fill="#191919" text-anchor="end">Global equity</text>
+<path d="M150 420 H427.2 a4 4 0 0 1 4 4 V442 a4 4 0 0 1 -4 4 H150 Z" fill="#257de0"/>
+<text x="466.25000000000006" y="437.0" font-size="12.5" font-weight="bold" fill="#191919" text-anchor="start">0.40</text>
+<text x="502.25000000000006" y="437.0" font-size="10.5" font-weight="normal" fill="#52514e" text-anchor="start">= 6.30 ÷ (1.40 × 11.2)</text>
+<text x="140" y="475.0" font-size="12" font-weight="normal" fill="#191919" text-anchor="end">Bonds</text>
+<path d="M150 458 H510.6 a4 4 0 0 1 4 4 V480 a4 4 0 0 1 -4 4 H150 Z" fill="#f47230"/>
+<text x="522.5833333333334" y="475.0" font-size="12.5" font-weight="bold" fill="#191919" text-anchor="start">0.52</text>
+<text x="558.5833333333334" y="475.0" font-size="10.5" font-weight="normal" fill="#52514e" text-anchor="start">= 1.05 ÷ (0.18 × 11.2)</text>
+<text x="140" y="513.0" font-size="12" font-weight="normal" fill="#191919" text-anchor="end">Private assets</text>
+<path d="M150 496 H510.6 a4 4 0 0 1 4 4 V518 a4 4 0 0 1 -4 4 H150 Z" fill="#00b894"/>
+<text x="522.5833333333334" y="513.0" font-size="12.5" font-weight="bold" fill="#191919" text-anchor="start">0.52</text>
+<text x="558.5833333333334" y="513.0" font-size="10.5" font-weight="normal" fill="#52514e" text-anchor="start">= 7.00 ÷ (1.20 × 11.2)</text>
+<line x1="456.3" y1="406" x2="456.3" y2="528" stroke="#191919" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="456.25000000000006" y="401" font-size="11" font-weight="bold" fill="#191919" text-anchor="middle">Portfolio 0.44 (Sharpe ratio)</text>
+<text x="20" y="566" font-size="11.5" font-weight="normal" fill="#191919" text-anchor="start">Equity sits below the line: it is paid least for the risk it uses. Bonds and private assets sit above it.</text>
+<text x="20" y="584" font-size="11.5" font-weight="normal" fill="#191919" text-anchor="start">Move risk from equity to the other two until all three bars are the same length. That is the optimal budget.</text>
+</svg>
