@@ -365,7 +365,8 @@ function decoderPage(blank) {
   BOOKS.forEach(b => b.cards.forEach((c, i) => rows.push(
     blank ? `<tr style="--c:#b9b8b1;--book:#191919"><td class="st">${esc(c[2])}</td><td class="go"></td><td class="fl"></td></tr>`
       : `<tr style="--c:${POS[i]};--book:${b.colour}"><td class="st">${esc(c[2])}</td><td class="go"><span class="ic">${b.icons[i]}</span><b>${b.n}.${i + 1}</b> ${esc(b.nick.replace('The ', ''))} · ${esc(b.tags[i])}</td><td class="fl"><b>${rich(c[4][0][0])}:</b> ${rich(c[4][0][1])}</td></tr>`)));
-  if (blank) for (let i = rows.length - 1; i > 0; i--) { const j = (i * 7 + 3) % (i + 1); [rows[i], rows[j]] = [rows[j], rows[i]]; }   // fixed shuffle, so the order gives nothing away
+  if (blank) { let seed = 20270; const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;   // fixed shuffle, so the order gives nothing away
+    for (let i = rows.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [rows[i], rows[j]] = [rows[j], rows[i]]; } }
   const half = Math.ceil(rows.length / 2), tbl = r => `<table><thead><tr><th>If the stem says</th><th>Go to</th><th>Write this first</th></tr></thead><tbody>${r.join('')}</tbody></table>`;
   return `<div class="page extra decoder${blank ? ' drill' : ''}"><h1>${blank ? 'Route drill' : 'Stem decoder'} <small>${blank ? 'the stems are shuffled: write where each one sends you and the first line you would write' : 'from the words in the question to the first line on your scratch paper'}</small></h1>
 <div class="cols">${tbl(rows.slice(0, half))}${tbl(rows.slice(half))}</div></div>`;
@@ -596,9 +597,9 @@ header { display: flex; align-items: center; gap: 1.6mm; }
 .wk .route { margin: 0 0 1.4mm; font-size: 8pt; color: #333; background: color-mix(in srgb, var(--book) 8%, #fff); border-radius: 1.5mm; padding: .8mm 2mm; } .wk .route b { color: var(--book); } .wk .route .ic { font-size: 10pt; margin-right: 1.2mm; }
 .wk .leaf .fx { font-size: 8.3pt; } .wk .ans { margin: 1.4mm 0 0; font-weight: bold; }
 /* families */
-.families .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm 5mm; }
-.fam { border-left: 1.2mm solid var(--c); padding: .6mm 0 .6mm 3mm; font-size: 8.8pt; line-height: 1.38; }
-.fam h4 { margin: 0 0 1mm; font-size: 10pt; display: flex; align-items: center; gap: 1.6mm; } .fam .no { width: 4.8mm; height: 4.8mm; font-size: 8pt; }
+.families .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9mm 6mm; margin-top: 3mm; }
+.fam { border-left: 1.2mm solid var(--c); padding: 1mm 0 1mm 3.4mm; font-size: 10.4pt; line-height: 1.42; }
+.fam h4 { margin: 0 0 1.4mm; font-size: 11.6pt; display: flex; align-items: center; gap: 1.6mm; } .fam .no { width: 4.8mm; height: 4.8mm; font-size: 8pt; }
 .fam p { margin: 0 0 1.2mm; color: #52514e; } .fam ul { margin: 0; padding-left: 4mm; } .fam li { margin: .7mm 0; }
 /* route drill */
 .drill td { height: 9.4mm; } .drill .go, .drill .fl { border-bottom: .3mm solid #b9b8b1; }
