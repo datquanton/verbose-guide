@@ -354,18 +354,20 @@ function methodPage() {
 <li>Still stuck after a minute: write what you have, flag the question and move on. Marks are given for method.</li>
 </ol>
 <h3>What is in this pack</h3>
-<p>Six walks to read aloud, six maps, a stem decoder, a page of look-alikes, then two levels of recall sheets in the same shapes: level 1 hides the formulas, level 2 leaves only the scene. Book 5 has no formulas, so its staircase holds the Standards.</p>
+<p>An atlas of the 36 objects, six walks to read aloud, the six maps, a stem decoder, six worked stems, the eight formula families and a page of look-alikes. Then the practice sheets: a route drill, and two levels of recall sheets in the same shapes as the maps. Book 5 has no formulas, so its staircase holds the Standards.</p>
 <p class="fine">Scope: 2027 Level III core and Portfolio Management pathway. Private wealth formulas are not included. The exam is computer-based; scratch material is supplied by the test centre, so check its rules and do not plan on writing anything before the session starts. Personal study notes; check them against the official curriculum.</p>
 </div></div></div>`;
 }
 
 // Words in a question stem -> where to go -> the first line to write.
-function decoderPage() {
+function decoderPage(blank) {
   const rows = [];
   BOOKS.forEach(b => b.cards.forEach((c, i) => rows.push(
-    `<tr style="--c:${POS[i]};--book:${b.colour}"><td class="st">${esc(c[2])}</td><td class="go"><span class="ic">${b.icons[i]}</span><b>${b.n}.${i + 1}</b> ${esc(b.nick.replace('The ', ''))} · ${esc(b.tags[i])}</td><td class="fl"><b>${rich(c[4][0][0])}:</b> ${rich(c[4][0][1])}</td></tr>`)));
+    blank ? `<tr style="--c:#b9b8b1;--book:#191919"><td class="st">${esc(c[2])}</td><td class="go"></td><td class="fl"></td></tr>`
+      : `<tr style="--c:${POS[i]};--book:${b.colour}"><td class="st">${esc(c[2])}</td><td class="go"><span class="ic">${b.icons[i]}</span><b>${b.n}.${i + 1}</b> ${esc(b.nick.replace('The ', ''))} · ${esc(b.tags[i])}</td><td class="fl"><b>${rich(c[4][0][0])}:</b> ${rich(c[4][0][1])}</td></tr>`)));
+  if (blank) for (let i = rows.length - 1; i > 0; i--) { const j = (i * 7 + 3) % (i + 1); [rows[i], rows[j]] = [rows[j], rows[i]]; }   // fixed shuffle, so the order gives nothing away
   const half = Math.ceil(rows.length / 2), tbl = r => `<table><thead><tr><th>If the stem says</th><th>Go to</th><th>Write this first</th></tr></thead><tbody>${r.join('')}</tbody></table>`;
-  return `<div class="page extra decoder"><h1>Stem decoder <small>from the words in the question to the first line on your scratch paper</small></h1>
+  return `<div class="page extra decoder${blank ? ' drill' : ''}"><h1>${blank ? 'Route drill' : 'Stem decoder'} <small>${blank ? 'the stems are shuffled: write where each one sends you and the first line you would write' : 'from the words in the question to the first line on your scratch paper'}</small></h1>
 <div class="cols">${tbl(rows.slice(0, half))}${tbl(rows.slice(half))}</div></div>`;
 }
 
@@ -408,6 +410,58 @@ function storiesPage() {
   const md = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
   return `<div class="page extra stories"><h1>Six walks <small>read one aloud each day; the bold words are the six branches, in order</small></h1><div class="grid">
 ${BOOKS.map(b => `<div class="story" style="--book:${b.colour}"><h4><span class="ic">${b.icons[0]}</span>Book ${b.n} · ${esc(b.nick)} <small>${esc(b.title)}</small></h4><p>${md(STORIES[b.n])}</p></div>`).join('')}</div></div>`;
+}
+
+// The 36 objects on one page.
+function atlasPage() {
+  const cell = b => `<div class="scene" style="--book:${b.colour}"><h4>Book ${b.n} · ${esc(b.title)}<span class="nick">${esc(b.nick)}</span></h4>
+<ol>${b.cards.map((c, i) => `<li style="--c:${POS[i]}"><span class="ic">${b.icons[i]}</span><b>${esc(b.tags[i])}</b><span class="vb2">${esc(c[0].toLowerCase())}</span></li>`).join('')}</ol><p>${esc(b.how)}</p></div>`;
+  return `<div class="page extra atlas"><h1>The atlas <small>six places, six objects in each: if you can recite this page, you can find every formula</small></h1><div class="grid">${BOOKS.map(cell).join('')}</div>
+<div class="plan"><h3>A two-week rotation, about ten minutes a day</h3><table><tr>
+<th>Days 1 to 6</th><td>One book a day, in order. Read its walk aloud, study its map for two minutes, then fill in its level 1 recall sheet. Mark the misses.</td></tr><tr>
+<th>Day 7</th><td>Cover the right-hand columns of the stem decoder and do the route drill. Read the look-alikes once.</td></tr><tr>
+<th>Days 8 to 13</th><td>One book a day again, now on the level 2 sheet: name the six objects first, then write the formulas. Redo yesterday's misses before starting.</td></tr><tr>
+<th>Day 14</th><td>Write this atlas from memory on a blank page: six places, six objects each. Then one worked stem per book without looking at the flow.</td></tr></table></div></div>`;
+}
+
+// The route in action on six stems. Words between ** are the cues.
+const WORKED = [
+  [1, 4, 'An endowment holds **30%** in global equity. The asset\'s **beta to the portfolio** is 1.5 and **portfolio volatility** is 10%. Determine its share of total risk.',
+    ['Marginal = 1.5 × 10% = 15%', 'Absolute = 0.30 × 15% = 4.5%', 'Share = 4.5% ÷ 10% = 45%'], '45% of the risk from 30% of the money.'],
+  [2, 2, 'A bond pays an **annual coupon** of 4.5% and trades at 98.00. With an unchanged curve its **price in one year** is 98.60. Duration is 6.2, convexity 50. The manager **expects yields to rise** 30 bp and credit losses of 0.10%.',
+    ['Yield income = 4.5 ÷ 98 = 4.59%', '+ Rolldown = 0.60 ÷ 98 = 0.61%', '+ Price change = −6.2 × 0.30% + ½ × 50 × (0.30%)² = −1.84%', '− Credit losses 0.10%'], 'Expected return ≈ 3.27%.'],
+  [3, 2, 'Banks: **portfolio weight** 60% and return 10%; **benchmark weight** 50% and return 8%. The total benchmark returned 7%. Calculate the three effects for banks.',
+    ['Allocation = (0.60 − 0.50) × (8% − 7%) = 0.10%', 'Selection = 0.50 × (10% − 8%) = 1.00%', 'Interaction = (0.60 − 0.50) × (10% − 8%) = 0.20%'], 'Banks added 1.30%, mostly from picking.'],
+  [4, 1, 'A fund **owns shares** trading at 50. It **buys a 45 put** for 1.80 and **sells a 56 call** for 1.10. Calculate the maximum gain, maximum loss and breakeven.',
+    ['Net premium paid = 1.80 − 1.10 = 0.70', 'Max gain = 56 − 50 − 0.70 = 5.30', 'Max loss = 50 − 45 + 0.70 = 5.70', 'Breakeven = 50 + 0.70 = 50.70'], 'A collar: 5.30 up, 5.70 down, breakeven 50.70.'],
+  [5, 5, 'A candidate writes in a study chat: "No actual questions, but **derivatives were weighted heavily** and one item set **matched the swaps example**." Determine whether a Standard was violated.',
+    ['Which step? The CFA name: Standard VII', 'VII(A) Conduct in the program', 'Saying what was emphasised reveals exam content'], 'Violation. He could share only what CFA Institute publishes.'],
+  [6, 5, 'A manager decides to buy 50,000 shares at a **decision price** of 40.00. The order **arrives** at 40.20. 35,000 shares are filled for 1,417,000 in total. The stock closes at 41.00, **15,000 are unfilled**, and fees are 700.',
+    ['Delay = 35,000 × (40.20 − 40.00) = 7,000', 'Trading = 1,417,000 − 35,000 × 40.20 = 10,000', 'Opportunity = 15,000 × (41.00 − 40.00) = 15,000', '+ Fees 700'], 'Shortfall = 32,700, or 163.5 bp of the 2,000,000 paper trade.'],
+];
+function workedPage() {
+  const md = (t, c) => esc(t).replace(/\*\*(.+?)\*\*/g, `<mark style="--c:${c}">$1</mark>`);
+  const cell = ([n, i, stem, flow, ans]) => { const b = BOOKS[n - 1];
+    return `<div class="wk" style="--c:${POS[i]};--book:${b.colour}"><p class="stem">${md(stem, POS[i])}</p>
+<p class="route"><span class="ic">${b.icons[i]}</span><b>Book ${b.n} · ${esc(b.nick)}</b> → ${i + 1} ${esc(b.tags[i])} → ${esc(b.cards[i][0].toLowerCase())}</p>
+<div class="leaves flow">${flow.map(f => `<div class="leaf"><span class="fx">${esc(f)}</span></div>`).join('<div class="dn">↓</div>')}</div><p class="ans">${esc(ans)}</p></div>`; };
+  return `<div class="page extra worked"><h1>The route in action <small>underline the cues, name the place, write the flow, then calculate</small></h1><div class="grid">${WORKED.map(cell).join('')}</div></div>`;
+}
+
+// The eight patterns and the formulas that belong to each.
+const FAMILIES = [
+  ['Gap ÷ one contract', 'A hedge is a missing amount divided by what one contract supplies.', ['Equity futures for a target beta', 'Bond futures for a target BPV', 'Swap notional for a target duration', 'Futures to close a liability gap', 'Currency futures for a hedge']],
+  ['Return ÷ risk', 'Every performance ratio. Only the risk in the denominator changes.', ['Sharpe: total volatility', 'Treynor: beta', 'Information ratio: tracking error', 'Appraisal ratio: residual risk', 'Sortino: downside deviation', 'Excess return ÷ marginal risk']],
+  ['Weight × price of risk', 'What a holding contributes is how much you hold times what one unit does.', ['Absolute contribution to risk', 'Contribution to variance', 'Sector contribution to return', 'Portfolio duration and DTS', 'Brinson effects']],
+  ['−Duration × Δ + ½ Convexity × Δ²', 'Every bond price change, whatever moved.', ['Price change from yields', 'Price change from spreads', 'Key rate durations, one term per rate', 'Effective duration: the same, measured by repricing']],
+  ['Portfolio − benchmark', 'Anything called "active" or "excess" is a difference from the benchmark.', ['Excess return', 'Active weights and active share', 'Active risk and tracking error', 'Overweight and underweight in key rate durations']],
+  ['(1 + a)(1 + b) − 1', 'Returns that follow one another multiply.', ['Return in your own currency', 'Time-weighted return across periods', 'Forward rate: spot × ratio of (1 + rates)', 'Geometric excess: divide by (1 + B)']],
+  ['Yield + growth + repricing', 'A long-run return is what you are paid, plus how it grows, plus the change in price.', ['Grinold-Kroner', 'Property: cap rate + NOI growth − change in cap rate', 'Bond: rolling yield + price change', 'Equity return from GDP growth']],
+  ['What you planned − what you got', 'A cost is a gap between a reference price and the price achieved.', ['Implementation shortfall', 'Delay, trading and opportunity cost', 'Effective spread against the midquote', 'VWAP and arrival cost', 'Market-adjusted cost']],
+];
+function familiesPage() {
+  return `<div class="page extra families"><h1>Eight families <small>when a formula will not come, decide which family it must belong to and rebuild it</small></h1><div class="grid">
+${FAMILIES.map(([a, b, m], i) => `<div class="fam" style="--c:${POS[i % 6]}"><h4><span class="no">${i + 1}</span>${esc(a)}</h4><p>${esc(b)}</p><ul>${m.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div></div>`;
 }
 
 const CSS = `
@@ -524,6 +578,30 @@ header { display: flex; align-items: center; gap: 1.6mm; }
 .story { border-top: 1.4mm solid var(--book); background: color-mix(in srgb, var(--book) 5%, #fff); border-radius: 0 0 3mm 3mm; padding: 2.6mm 5mm 3.4mm; font-size: 10.2pt; line-height: 1.5; }
 .story h4 { margin: 0 0 1.6mm; font-size: 12.5pt; color: var(--book); } .story h4 small { font-size: 8.4pt; font-weight: normal; color: #52514e; margin-left: 1.5mm; } .story h4 .ic { margin-right: 1.5mm; }
 .story p { margin: 0; } .story b { color: var(--book); }
+/* atlas */
+.atlas .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm 5mm; }
+.scene { border: 1px solid color-mix(in srgb, var(--book) 45%, #fff); border-top: 1.6mm solid var(--book); border-radius: 0 0 3mm 3mm; padding: 2.4mm 4mm 2.6mm; background: color-mix(in srgb, var(--book) 4%, #fff); }
+.scene h4 { margin: 0 0 1.4mm; font-size: 10.6pt; color: var(--book); } .scene .nick { display: inline-block; margin-left: 2mm; padding: .2mm 2.2mm; border-radius: 3mm; background: var(--book); color: #fff; font-size: 8.4pt; }
+.scene ol { list-style: none; margin: 0; padding: 0; counter-reset: n; } .scene li { counter-increment: n; display: flex; align-items: baseline; gap: 1.6mm; padding: .9mm 0; border-bottom: 1px dotted #d6d5cf; font-size: 9.4pt; }
+.scene li::before { content: counter(n); flex: none; width: 4.6mm; height: 4.6mm; border-radius: 50%; background: var(--c); color: #fff; font-size: 7.6pt; font-weight: bold; text-align: center; line-height: 4.6mm; }
+.scene li .ic { font-size: 11pt; } .scene .vb2 { color: #52514e; font-size: 8pt; margin-left: auto; text-align: right; }
+.scene p { margin: 1.6mm 0 0; font-size: 7.8pt; color: #52514e; }
+.plan { margin-top: 4mm; border-top: .5mm solid #334155; padding-top: 2mm; }
+.plan h3 { margin: 0 0 1.2mm; font-size: 10.4pt; color: #334155; }
+.plan table { border-collapse: collapse; width: 100%; font-size: 8.8pt; } .plan th { text-align: left; white-space: nowrap; padding: 1mm 4mm 1mm 0; vertical-align: top; width: 1%; } .plan td { padding: 1mm 0; border-bottom: 1px solid #e1e0d9; }
+/* worked stems */
+.worked .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.4mm 5mm; }
+.wk { border: 1px solid #d6d5cf; border-top: 1.4mm solid var(--book); border-radius: 0 0 3mm 3mm; padding: 2.2mm 3.4mm; font-size: 8.5pt; }
+.wk .stem { margin: 0 0 1.4mm; font-style: italic; line-height: 1.42; } .wk mark { background: none; font-weight: bold; font-style: normal; border-bottom: .6mm solid var(--c); color: inherit; }
+.wk .route { margin: 0 0 1.4mm; font-size: 8pt; color: #333; background: color-mix(in srgb, var(--book) 8%, #fff); border-radius: 1.5mm; padding: .8mm 2mm; } .wk .route b { color: var(--book); } .wk .route .ic { font-size: 10pt; margin-right: 1.2mm; }
+.wk .leaf .fx { font-size: 8.3pt; } .wk .ans { margin: 1.4mm 0 0; font-weight: bold; }
+/* families */
+.families .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm 5mm; }
+.fam { border-left: 1.2mm solid var(--c); padding: .6mm 0 .6mm 3mm; font-size: 8.8pt; line-height: 1.38; }
+.fam h4 { margin: 0 0 1mm; font-size: 10pt; display: flex; align-items: center; gap: 1.6mm; } .fam .no { width: 4.8mm; height: 4.8mm; font-size: 8pt; }
+.fam p { margin: 0 0 1.2mm; color: #52514e; } .fam ul { margin: 0; padding-left: 4mm; } .fam li { margin: .7mm 0; }
+/* route drill */
+.drill td { height: 9.4mm; } .drill .go, .drill .fl { border-bottom: .3mm solid #b9b8b1; }
 /* method page */
 .method { font-size: 8.6pt; line-height: 1.36; padding: 0 4mm; }
 .method h1 { font-size: 16pt; margin: 0 0 2mm; border-bottom: .6mm solid #334155; padding-bottom: 1.5mm; }
@@ -541,10 +619,14 @@ header { display: flex; align-items: center; gap: 1.6mm; }
 const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>CFA Level III Formula Mind Maps</title>
 <link rel="stylesheet" href="file://${KATEX_CSS}"><style>${CSS}</style></head><body>
 ${methodPage()}
+${atlasPage()}
 ${storiesPage()}
 ${BOOKS.map(b => mapPage(b, 0)).join('\n')}
-${decoderPage()}
+${decoderPage(false)}
+${workedPage()}
+${familiesPage()}
 ${twinsPage()}
+${decoderPage(true)}
 ${BOOKS.map(b => mapPage(b, 1)).join('\n')}
 ${BOOKS.map(b => mapPage(b, 2)).join('\n')}
 </body></html>`;
@@ -567,5 +649,6 @@ ${BOOKS.map(b => mapPage(b, 2)).join('\n')}
   await page.pdf({ path: OUT, format: 'A4', landscape: true, printBackground: true, outline: true, tagged: true, preferCSSPageSize: true });
   await browser.close();
   fs.unlinkSync(tmp);
-  console.log('pages:', 4 + BOOKS.length * 3, '| overflow:', over.length ? '\n  ' + over.join('\n  ') : 'none');
+  require('child_process').execFileSync('python3', ['-I', path.join(__dirname, 'bookmarks.py'), OUT], { stdio: 'inherit' });
+  console.log('pages:', 8 + BOOKS.length * 3, '| overflow:', over.length ? '\n  ' + over.join('\n  ') : 'none');
 })();
