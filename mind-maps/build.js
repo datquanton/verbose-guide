@@ -180,7 +180,7 @@ const BOOKS = [
       ['V and VI · THE WORK AND ITS CONFLICTS', 'Was the research sound and the conflict disclosed?', 'report · model change · owns the stock · referral', false, [
         ['V A  Diligence and reasonable basis', 'check sources, including third-party research'],
         ['V B  Communication · V C  Records', 'separate fact from opinion; keep the support'],
-        ['VI A  Avoid or disclose conflicts', 'plain language, to clients and employer'],
+        ['VI A  Disclosure of conflicts', 'avoid them, or disclose in plain language to clients and employer'],
         ['VI B  Priority · VI C  Referral fees', 'client, then employer, then self; disclose fees']]],
       ['VII · THE CFA NAME', 'Was the program or the designation misused?', 'exam content · "CFA Level III" · complaint', true, [
         ['A  Conduct in the program', 'never reveal what was on an exam'],
