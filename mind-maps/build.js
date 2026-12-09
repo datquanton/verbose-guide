@@ -521,7 +521,7 @@ header { display: flex; align-items: center; gap: 1.6mm; }
 .twin { border-left: 1mm solid #334155; padding: .5mm 0 .5mm 2.6mm; font-size: 8.8pt; line-height: 1.34; }
 .twin h4 { margin: 0 0 .7mm; font-size: 9.9pt; } .twin p { margin: 0 0 .5mm; } .twin .tell { color: #8a3b10; } .twin .katex { font-size: 1em; }
 .stories .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm 8mm; }
-.story { border-top: 1.4mm solid var(--book); background: color-mix(in srgb, var(--book) 5%, #fff); border-radius: 0 0 3mm 3mm; padding: 3mm 5mm 4mm; font-size: 11pt; line-height: 1.55; }
+.story { border-top: 1.4mm solid var(--book); background: color-mix(in srgb, var(--book) 5%, #fff); border-radius: 0 0 3mm 3mm; padding: 2.6mm 5mm 3.4mm; font-size: 10.2pt; line-height: 1.5; }
 .story h4 { margin: 0 0 1.6mm; font-size: 12.5pt; color: var(--book); } .story h4 small { font-size: 8.4pt; font-weight: normal; color: #52514e; margin-left: 1.5mm; } .story h4 .ic { margin-right: 1.5mm; }
 .story p { margin: 0; } .story b { color: var(--book); }
 /* method page */
