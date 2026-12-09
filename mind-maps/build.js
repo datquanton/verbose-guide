@@ -301,7 +301,11 @@ ${st(54.5, 4, 0)}${st(163.5, 4, 1)}${st(36.3, 22, 2)}${st(109, 22, 3)}${st(181.7
 <div class="line bd">${bd}</div>${card(b, 5, bl, 1, 'terminus')}</div>`;
   },
 };
-function mapPage(b, blank) { return LAYOUT[b.layout](b, blank).replace('class="page ', `style="--book:${b.colour}" class="page map${blank ? ' blank' : ''} `); }
+function mapPage(b, level) {          // 0 = the map, 1 = formulas blank, 2 = only the scene is left
+  const cls = ['', ' blank', ' blank blank2'][level];
+  const label = ['', 'recall sheet, level 1: write the formulas', 'recall sheet, level 2: name each branch, then write its formulas'][level];
+  return LAYOUT[b.layout](b, level > 0).replace('class="page ', `style="--book:${b.colour}" class="page map${cls} `).replace('<small>recall sheet</small>', `<small>${label}</small>`);
+}
 
 const PATTERNS = [
   ['Gap ÷ one contract', 'every hedge: beta, duration, currency'],
@@ -333,7 +337,7 @@ function methodPage() {
 <h3>The 10-minute daily drill</h3>
 <ol>
 <li>Pick one book. Without looking, say its sentence and name the six branches (1 minute).</li>
-<li>Take its recall sheet and fill in every line from memory (6 minutes).</li>
+<li>Take its level 1 recall sheet and fill in every line from memory (6 minutes). When that is easy, move to level 2.</li>
 <li>Check against the map. Mark each miss (3 minutes).</li>
 <li>Next day, redo only the missed branches first. Revisit the whole book after 3 days, then after 7.</li>
 </ol>
@@ -350,9 +354,60 @@ function methodPage() {
 <li>Still stuck after a minute: write what you have, flag the question and move on. Marks are given for method.</li>
 </ol>
 <h3>What is in this pack</h3>
-<p>Six maps, one for each curriculum book, then six recall sheets in the same shapes with the formulas left blank. Book 5 has no formulas, so its staircase holds the Standards.</p>
+<p>Six walks to read aloud, six maps, a stem decoder, a page of look-alikes, then two levels of recall sheets in the same shapes: level 1 hides the formulas, level 2 leaves only the scene. Book 5 has no formulas, so its staircase holds the Standards.</p>
 <p class="fine">Scope: 2027 Level III core and Portfolio Management pathway. Private wealth formulas are not included. The exam is computer-based; scratch material is supplied by the test centre, so check its rules and do not plan on writing anything before the session starts. Personal study notes; check them against the official curriculum.</p>
 </div></div></div>`;
+}
+
+// Words in a question stem -> where to go -> the first line to write.
+function decoderPage() {
+  const rows = [];
+  BOOKS.forEach(b => b.cards.forEach((c, i) => rows.push(
+    `<tr style="--c:${POS[i]};--book:${b.colour}"><td class="st">${esc(c[2])}</td><td class="go"><span class="ic">${b.icons[i]}</span><b>${b.n}.${i + 1}</b> ${esc(b.nick.replace('The ', ''))} · ${esc(b.tags[i])}</td><td class="fl"><b>${rich(c[4][0][0])}:</b> ${rich(c[4][0][1])}</td></tr>`)));
+  const half = Math.ceil(rows.length / 2), tbl = r => `<table><thead><tr><th>If the stem says</th><th>Go to</th><th>Write this first</th></tr></thead><tbody>${r.join('')}</tbody></table>`;
+  return `<div class="page extra decoder"><h1>Stem decoder <small>from the words in the question to the first line on your scratch paper</small></h1>
+<div class="cols">${tbl(rows.slice(0, half))}${tbl(rows.slice(half))}</div></div>`;
+}
+
+// Formulas that are easy to swap, and the one thing that tells them apart.
+const TWINS = [
+  ['Marginal vs absolute contribution to risk', 'Marginal is per unit: beta × portfolio volatility. Absolute is what you hold: weight × marginal.', 'Weight appears only in the absolute one.'],
+  ['Brinson-Fachler vs Brinson-Hood-Beebower allocation', 'Fachler: $(w - W)(B_i - B)$. Hood-Beebower: $(w - W)\\,B_i$.', 'Fachler subtracts the total benchmark, so an overweight pays only if the sector beat it.'],
+  ['Selection vs interaction', 'Selection: $W(R_i - B_i)$. Interaction: $(w - W)(R_i - B_i)$.', 'Selection uses the benchmark weight. Interaction uses the weight difference.'],
+  ['Sharpe, Treynor, information, appraisal', 'All are return ÷ risk. Risk is total volatility, beta, tracking error, residual volatility.', 'Over the risk-free rate for the first two, over the benchmark for the third, alpha for the fourth.'],
+  ['Arithmetic vs geometric excess return', '$R - B$   vs   $(R - B) / (1 + B)$.', 'Geometric divides by what the benchmark grew to.'],
+  ['Time-weighted vs money-weighted return', 'Time-weighted links sub-period returns. Money-weighted is one rate that fits all the cash flows.', 'Who controls the cash flows? Client: time-weighted. Manager: money-weighted.'],
+  ['Delay vs trading vs opportunity cost', 'Delay: filled × $(P_0 - P_d)$. Trading: fills against $P_0$. Opportunity: unfilled × $(P_n - P_d)$.', 'Delay and trading use shares filled. Opportunity uses shares not filled.'],
+  ['Effective vs quoted spread', 'Effective: 2 × (trade price − midquote). Quoted: ask − bid.', 'Effective uses the price you actually got.'],
+  ['Pay-fixed vs receive-fixed swap', 'Receive fixed acts like owning a bond. Pay fixed acts like being short one.', 'Receive fixed gains when rates fall. Pay fixed gains when rates rise.'],
+  ['Bid vs offer on a currency quote', 'Giving the base currency: bid, the lower number. Getting it: offer, the higher number.', 'Forward points come from the same side as the spot rate.'],
+  ['Bullet vs barbell', 'Same duration. The barbell has more convexity and usually less yield.', 'Steepening or calm rates: bullet. Flattening or volatile rates: barbell.'],
+  ['Covered call vs protective put breakeven', 'Covered call: $S_0 - c$. Protective put: $S_0 + p$.', 'A premium you receive lowers the breakeven. One you pay raises it.'],
+  ['Call spread vs put spread (same direction)', 'Bull call: pay a net premium, breakeven $X_L$ + net. Bull put: receive one, breakeven $X_H$ − net.', 'Max gain + max loss always equals the gap between the strikes.'],
+  ['Variance factor vs volatility factor', 'True variance = reported × $(1+\\lambda)/(1-\\lambda)$.', 'For volatility take the square root of the factor.'],
+  ['Macaulay, modified, effective duration', 'Macaulay is a time in years. Modified = Macaulay ÷ (1 + y). Effective reprices the bond.', 'Embedded option in the stem: effective.'],
+  ['Funded ratio vs funded status', 'Ratio: assets ÷ liabilities. Status: assets − liabilities.', 'A ratio has no units. A status is money.'],
+  ['Spread duration vs duration times spread', 'Spread duration for a move in basis points. DTS = spread duration × spread for a move in percent of the spread.', '"Spreads widen by 10%" in the stem: use DTS.'],
+  ['Active share vs active risk', 'Active share: ½ Σ |weight differences|. Active risk: volatility of active returns.', 'Active share needs no returns at all.'],
+];
+function twinsPage() {
+  const cell = t => `<div class="twin"><h4>${esc(t[0])}</h4><p>${rich(t[1])}</p><p class="tell"><b>Tell them apart:</b> ${rich(t[2])}</p></div>`;
+  return `<div class="page extra twins"><h1>Look-alikes <small>formulas that get swapped under pressure, and the one thing that separates them</small></h1><div class="grid">${TWINS.map(cell).join('')}</div></div>`;
+}
+
+// One short walk through each scene. Read it aloud once a day for a week.
+const STORIES = {
+  1: 'You are a captain planning a crossing. First you **read the weather**: trend growth and what the central bank will do. Then you **price the cargo**: what each asset should earn. Before leaving you **check the compass**, because smoothed numbers lie about risk. You **choose the route** with the highest utility, **balance the load** so no single asset carries too much of the risk, and once at sea you **hold the course** inside a corridor.',
+  2: 'You are putting up a tower. The **foundation** is the equity book: how concentrated, how far from the benchmark. You take out the **measuring tape** and find how far a bond moves for one basis point. You **stack the storeys** of its return one on another, bring in the **crane** of leverage, call the **inspection** to see whether the institution can pay what it owes, and at the top you are handed **the bill** for trading.',
+  3: 'It is race day. The **stopwatch** gives the return by the rules. You look across at the **rival lane**, the benchmark. The **replay** shows where the gap came from: weighting or picking. The **judges** divide return by risk. Then you count **the crashes**, the bad periods. Last comes **the prize money**: how the manager is paid.',
+  4: 'You sit in a control room with two banks of switches. On the left, options: a **balance** that ties call, put and stock together, an **umbrella** over a stock you own, and a **ladder** of two strikes. On the right, overlays: a **dial** that sets beta or duration with a number of contracts, a **storm gauge** for volatility and rates, and an **exchange booth** for everything in another currency.',
+  5: 'You climb a staircase and each step is a wider duty. First **you**: honest and competent. Then **the market**, which you keep fair. Then **the client**, who comes first. Then **the firm** that employs you. Then **the work** itself, done with care and with conflicts disclosed. At the top is **the name**: the CFA program and the designation.',
+  6: 'You ride the metro. The Equity line has two stops: **Index station**, where you follow a benchmark or a style, and **Active station**, where you build the bets. You change to the Bond line: **Liability station** to match what is owed, **Curve station** to take a view on rates, **Credit station** to be paid for default risk. Both lines end at **the terminus**, where the trade is done and its cost is counted.',
+};
+function storiesPage() {
+  const md = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+  return `<div class="page extra stories"><h1>Six walks <small>read one aloud each day; the bold words are the six branches, in order</small></h1><div class="grid">
+${BOOKS.map(b => `<div class="story" style="--book:${b.colour}"><h4><span class="ic">${b.icons[0]}</span>Book ${b.n} · ${esc(b.nick)} <small>${esc(b.title)}</small></h4><p>${md(STORIES[b.n])}</p></div>`).join('')}</div></div>`;
 }
 
 const CSS = `
@@ -449,6 +504,26 @@ header { display: flex; align-items: center; gap: 1.6mm; }
 .terminus { grid-column: 2; grid-row: 1 / 4; border: .7mm solid #191919; border-radius: 4mm; display: flex; flex-direction: column; justify-content: center; }
 .terminus .leaf { padding-top: 1.6mm; padding-bottom: 1.6mm; }
 
+/* level 2: only the scene is left */
+.blank2 .vb, .blank2 .tag, .blank2 .q, .blank2 .cue, .blank2 .nm, .blank2 .spine { visibility: hidden; }
+.blank2 .leaf .nm { height: 1.2mm; }
+/* extra pages */
+.extra { padding: 0 3mm; }
+.extra h1 { font-size: 16pt; margin: 0 0 2.5mm; border-bottom: .6mm solid #334155; padding-bottom: 1.5mm; }
+.extra h1 small { font-size: 9pt; font-weight: normal; color: #52514e; margin-left: 2mm; }
+.decoder .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+.decoder table { border-collapse: collapse; width: 100%; font-size: 7.3pt; line-height: 1.25; }
+.decoder th { text-align: left; font-size: 6.8pt; letter-spacing: .06em; text-transform: uppercase; color: #52514e; border-bottom: .4mm solid #8a8983; padding: 0 1.5mm 1mm 0; }
+.decoder td { border-bottom: 1px solid #e1e0d9; padding: 1.05mm 1.5mm 1.05mm 0; vertical-align: middle; }
+.decoder .st { width: 31%; font-style: italic; } .decoder .go { width: 27%; border-left: 1mm solid var(--c); padding-left: 1.5mm; } .decoder .go b { color: var(--book); }
+.decoder .go .ic { font-size: 9pt; margin-right: 1mm; } .decoder .katex { font-size: 1em; }
+.twins .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm 6mm; }
+.twin { border-left: 1mm solid #334155; padding: .5mm 0 .5mm 2.6mm; font-size: 8.8pt; line-height: 1.34; }
+.twin h4 { margin: 0 0 .7mm; font-size: 9.9pt; } .twin p { margin: 0 0 .5mm; } .twin .tell { color: #8a3b10; } .twin .katex { font-size: 1em; }
+.stories .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm 8mm; }
+.story { border-top: 1.4mm solid var(--book); background: color-mix(in srgb, var(--book) 5%, #fff); border-radius: 0 0 3mm 3mm; padding: 3mm 5mm 4mm; font-size: 11pt; line-height: 1.55; }
+.story h4 { margin: 0 0 1.6mm; font-size: 12.5pt; color: var(--book); } .story h4 small { font-size: 8.4pt; font-weight: normal; color: #52514e; margin-left: 1.5mm; } .story h4 .ic { margin-right: 1.5mm; }
+.story p { margin: 0; } .story b { color: var(--book); }
 /* method page */
 .method { font-size: 8.6pt; line-height: 1.36; padding: 0 4mm; }
 .method h1 { font-size: 16pt; margin: 0 0 2mm; border-bottom: .6mm solid #334155; padding-bottom: 1.5mm; }
@@ -466,8 +541,12 @@ header { display: flex; align-items: center; gap: 1.6mm; }
 const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>CFA Level III Formula Mind Maps</title>
 <link rel="stylesheet" href="file://${KATEX_CSS}"><style>${CSS}</style></head><body>
 ${methodPage()}
-${BOOKS.map(b => mapPage(b, false)).join('\n')}
-${BOOKS.map(b => mapPage(b, true)).join('\n')}
+${storiesPage()}
+${BOOKS.map(b => mapPage(b, 0)).join('\n')}
+${decoderPage()}
+${twinsPage()}
+${BOOKS.map(b => mapPage(b, 1)).join('\n')}
+${BOOKS.map(b => mapPage(b, 2)).join('\n')}
 </body></html>`;
 
 (async () => {
@@ -488,5 +567,5 @@ ${BOOKS.map(b => mapPage(b, true)).join('\n')}
   await page.pdf({ path: OUT, format: 'A4', landscape: true, printBackground: true, outline: true, tagged: true, preferCSSPageSize: true });
   await browser.close();
   fs.unlinkSync(tmp);
-  console.log('pages:', 1 + BOOKS.length * 2, '| overflow:', over.length ? '\n  ' + over.join('\n  ') : 'none');
+  console.log('pages:', 4 + BOOKS.length * 3, '| overflow:', over.length ? '\n  ' + over.join('\n  ') : 'none');
 })();
