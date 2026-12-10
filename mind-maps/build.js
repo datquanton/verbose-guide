@@ -16,7 +16,7 @@ const rich = s => s.split('$').map((p, i) => (i % 2 ? katex.renderToString(p, { 
 const POS = ['#257de0', '#f47230', '#00a383', '#c98500', '#d6568f', '#008a17'];
 
 // A card: [VERB, the question it answers, words in the stem that should trigger it, flow?, leaves]
-// A leaf: [name, content]; math goes between $...$. flow = true draws arrows between the leaves.
+// A leaf: [name, content]; math goes between $...$. A legend from KEYS (below) is added as a third item. flow = true draws arrows between the leaves.
 const BOOKS = [
   { layout: 'voyage', nick: 'The Voyage', how: 'Snake through the ports: down the first column, up the second, down the third.', icons: ['🌦️', '🏷️', '🧭', '🗺️', '⚖️', '⚓'], tags: ['read the weather', 'price the cargo', 'check the compass', 'choose the route', 'balance the load', 'hold the course'], n: 1, title: 'Asset Allocation', colour: '#0f766e',
     spine: 'Forecast the world, price the assets, fix the risk numbers, pick the mix, see where the risk sits, keep it there.',
@@ -90,7 +90,7 @@ const BOOKS = [
     spine: 'Measure the return, compare it with a benchmark, explain the gap, judge it against risk, look at the downside, set the fee.',
     cards: [
       ['MEASURE', 'What was the return, by the rules?', 'external cash flow · composite · GIPS', true, [
-        ['Cash-flow weight', '$w_i = \\dfrac{CD - D_i}{CD}$'],
+        ['Cash-flow weight', '$w_i$ = days left after the flow ÷ days in the period'],
         ['Modified Dietz', '$\\dfrac{V_1 - V_0 - CF}{V_0 + \\sum CF_i\\,w_i}$'],
         ['Time-weighted return', '$(1+r_1)(1+r_2)\\cdots(1+r_n) - 1$'],
         ['Composite', 'weight by beginning value; report dispersion']]],
@@ -224,12 +224,69 @@ const BOOKS = [
     ] },
 ];
 
+// Legends for the formulas whose letters are not obvious. Key: '<book>:<leaf name>'. Shown under the
+// formula on the maps only (the recall sheets stay blank). A key that matches no leaf stops the build.
+const KEYS = {
+  '1:Taylor rule': '$i^{*}$ target policy rate · $r_n$ neutral real rate · $\\pi$ inflation: expected, target · $\\hat Y$ growth: expected, trend',
+  '1:Macro identity': 'trade balance = private saving surplus + government surplus',
+  '1:Forward exchange rate': '$S$ spot: price currency per 1 base · $i$ rate for the period, not per year',
+  '1:Grinold-Kroner': '$D/P$ dividend yield · $\\Delta S$ % change in shares (buybacks make it negative) · $i$ inflation · $g$ real earnings growth · $\\Delta P/E$ repricing',
+  '1:Singer-Terhaar premium': '$\\varphi$ degree of integration (0 to 1) · $\\rho$ correlation with the global market · $\\sigma$ asset volatility · $SR_M$ global market Sharpe ratio · $SR$ the asset\'s own',
+  '1:Smoothed return': '$R$ reported · $r$ true · $\\lambda$ weight on last period\'s reported return',
+  '1:Volatility clusters (ARCH)': '$\\gamma$ constant · $\\sigma_{t-1}^2$ last period\'s variance · $\\eta_t$ this period\'s surprise',
+  '1:Utility': '$\\lambda$ risk aversion · $\\sigma^2$ variance of the mix',
+  '1:Surplus return': '$\\Delta A$, $\\Delta L$ change in assets and in liabilities · $A_0$ starting assets',
+  '1:Risk parity': 'each of the $n$ assets adds an equal slice of variance',
+  '1:Marginal contribution': '$\\beta_{i,P}$ beta of asset $i$ to the portfolio · $\\sigma_P$ portfolio volatility',
+  '1:After-tax corridor': '$RR$ rebalancing range, after tax ($at$) and pre-tax ($pt$) · $t$ tax rate',
+
+  '2:Effective duration (options)': '$PV_-$, $PV_+$ price if the curve shifts down, up by $\\Delta y$ · $PV_0$ price now',
+  '2:+ Price change from the view': '$D$ modified duration · $C$ convexity · $\\Delta y$ expected yield change',
+  '2:− Credit losses ± currency': '$R_{FC}$ return in the foreign currency · $R_{FX}$ % change of that currency',
+  '2:Leveraged return': '$r_I$ return on the assets · $V_B$ borrowed · $V_E$ own equity · $r_B$ borrowing cost',
+  '2:Duration of equity': '$A$ assets · $E$ equity · $D_A$, $D_L$ durations · $\\Delta i/\\Delta y$ move in liability yield per move in asset yield',
+  '2:Private fund NAV': '$G$ growth · $C_t$ contributions · $D_t$ distributions · $RC_t$ contribution rate · $CC$ committed · $PIC$ paid in',
+
+  '3:Modified Dietz': '$V_0$, $V_1$ start and end value · $CF$ external cash flows',
+  '3:Decomposition': '$P$ portfolio · $M$ market index · $S$ style · $A$ active · $B$ benchmark',
+  '3:Allocation': '$w_i$ portfolio weight · $W_i$ benchmark weight · $R_i$, $B_i$ sector return in the portfolio, in the benchmark · $B$ total benchmark',
+  '3:Appraisal ratio': '$\\alpha$ return above what beta explains · $\\sigma_\\varepsilon$ volatility of the residual',
+  '3:Sortino': '$r_T$ target return · $\\sigma_{down}$ deviation counting only returns below the target',
+
+  '4:Put-call parity': '$S_0$ stock · $p_0$, $c_0$ put and call premium · $X$ strike · $r$ risk-free rate · $T$ years to expiry · $F_0$ forward price',
+  '4:Covered call': '$X$ strike · $c$ call premium received · $p$ put premium paid · $X_H$, $X_L$ higher and lower strike',
+  '4:Equity futures': '$\\beta_T$ target, $\\beta_S$ current, $\\beta_f$ futures beta · $S$ portfolio value · $F$ value of one contract',
+  '4:Bond futures': '$BPV_T$ target, $BPV_P$ portfolio · $CTD$ cheapest-to-deliver bond · $CF$ its conversion factor',
+  '4:Swap notional': '$MDUR$ modified duration of target, portfolio, swap · $MV_P$ portfolio value',
+  '4:Variance swap payoff': '$\\sigma$ realised volatility · $X$ strike · $N_{var}$ variance notional · 252 trading days a year, 21 a month',
+  '4:Risk': 'Risk $\\rho$: asset return ($FC$) vs currency move ($FX$) · Hedge ratio $\\rho$: your-currency return ($DC$) vs currency move',
+
+  '6:Growth at a price': '$g$ expected earnings growth in %',
+  '6:Style analysis': '$R^s_t$ return of each style index · $\\beta^s$ weight on that style',
+  '6:Active share': '$w_{P,i}$, $w_{B,i}$ weight of stock $i$ in the portfolio, in the benchmark',
+  '6:Fundamental law': '$IC$ forecast skill · $BR$ independent bets a year · $\\sigma_A$ active risk · $TC$ share of the view that reaches the portfolio',
+  '6:With leverage': '$k$ leverage · $R_a$ asset return · $R_d$ borrowing cost · $\\sigma$ volatility',
+  '6:Futures needed': '$CTD$ cheapest-to-deliver bond · $CF$ its conversion factor',
+  '6:Price change': '$D$ duration · $C$ convexity · $\\Delta y$ yield change',
+  '6:Non-parallel move': '$KRD_k$ duration to the rate at maturity $k$ · $\\Delta r_k$ change in that rate',
+  '6:What the spread repays': '$POD$ probability of default · $LGD$ loss given default (share of value lost)',
+  '6:Price effect': '$SD$ spread duration · $\\Delta s$ change in the spread · $\\%\\Delta s$ that change ÷ the spread',
+  '6:Excess spread return': 'spread earned − loss if spreads widen − expected default loss · $s$ spread · $t$ years held',
+  '6:Delay': '$P_d$ decision price · $P_0$ arrival price · $P_n$ closing price · $s_j p_j$ shares × price of each fill',
+};
+{ const seen = new Set();
+  BOOKS.forEach(b => b.cards.forEach(c => c[4].forEach(l => { const k = b.n + ':' + l[0]; if (KEYS[k]) { l[2] = KEYS[k]; seen.add(k); } })));
+  const miss = Object.keys(KEYS).filter(k => !seen.has(k)); if (miss.length) throw new Error('legend with no leaf: ' + miss.join(' | ')); }
+
 // ---------- page pieces ----------
 function leaves(c, blank, cols) {
   const [, , , flow, ls] = c;
-  const rows = ls.map(([name, body]) =>
-    `<div class="leaf"><span class="nm">${rich(name)}</span>${blank ? '<span class="rule"></span>' : `<span class="fx">${rich(body)}</span>`}</div>`);
-  return `<div class="leaves c${cols}${flow ? ' flow' : ''}">${rows.join(flow && cols === 1 ? '<div class="dn">↓</div>' : '')}</div>`;
+  const wide = cols === 2;            // narrow columns: the legends go in one block across the card
+  const rows = ls.map(([name, body, key]) =>
+    `<div class="leaf"><span class="nm">${rich(name)}</span>${blank ? '<span class="rule"></span>' : `<span class="fx">${rich(body)}</span>${key && !wide ? `<span class="ky">${rich(key)}</span>` : ''}`}</div>`);
+  const keyed = wide && !blank ? ls.filter(l => l[2]) : [];
+  const block = keyed.length ? `<div class="ky wide">${keyed.map(([name, , key]) => `<span>${keyed.length > 1 ? `<b>${rich(name.replace(/^[+−] /, ''))}:</b> ` : ''}${rich(key)}</span>`).join('')}</div>` : '';
+  return `<div class="leaves c${cols}${flow ? ' flow' : ''}">${rows.join(flow && cols === 1 ? '<div class="dn">↓</div>' : '')}${block}</div>`;
 }
 function head(b, c, i) {
   return `<header><span class="ic">${b.icons[i]}</span><span class="no">${i + 1}</span><span class="vb">${esc(c[0])}</span></header>
@@ -273,7 +330,7 @@ ${floors}<div class="ground">▲ ${esc(b.how)}</div></div>`;
     const mark = (i, x, y) => `<span class="mk" style="--c:${POS[i]};left:${x}%;top:${y}">${i + 1}</span>`;
     return `<div class="page race"><div class="row up">${top}</div>
 <div class="track"><svg viewBox="0 0 281 30" preserveAspectRatio="none"><rect x="1.5" y="3" width="278" height="24" rx="12" class="tar"/><rect x="7" y="7.5" width="267" height="15" rx="7.5" class="infield"/><rect x="4.2" y="5.2" width="272.6" height="19.6" rx="9.8" class="lane"/></svg>
-${mark(0, 16.67, '3mm')}${mark(1, 50, '3mm')}${mark(2, 83.33, '3mm')}${mark(3, 83.33, '27mm')}${mark(4, 50, '27mm')}${mark(5, 16.67, '27mm')}
+${mark(0, 16.67, '2.6mm')}${mark(1, 50, '2.6mm')}${mark(2, 83.33, '2.6mm')}${mark(3, 83.33, '23.4mm')}${mark(4, 50, '23.4mm')}${mark(5, 16.67, '23.4mm')}
 <div class="infieldtext">${titleBlock(b, bl)}<p class="spine">🏁 ${esc(b.spine)}</p></div></div>
 <div class="row down">${bottom}</div></div>`;
   },
@@ -484,6 +541,8 @@ header { display: flex; align-items: center; gap: 1.6mm; }
 .leaf .nm { display: block; font-weight: bold; font-size: 8pt; color: #333; }
 .leaf .fx { display: block; margin-top: .4mm; font-size: 8.8pt; }
 .leaf .katex { font-size: 1.04em; }
+.ky { display: block; margin-top: .5mm; font-size: 7.1pt; line-height: 1.28; color: #5f5e5a; } .ky .katex { font-size: 1em; color: #191919; }
+.ky.wide { grid-column: 1 / -1; margin-top: .2mm; padding: .8mm 2mm; border-radius: 1.2mm; background: color-mix(in srgb, var(--c) 7%, #fff); } .ky.wide > span { display: block; } .ky.wide b { color: #333; }
 .leaves.flow .leaf { border-left-color: var(--c); }
 .dn { height: 2.4mm; line-height: 2.4mm; padding-left: 1.2mm; font-size: 8pt; color: var(--c); font-weight: bold; }
 .leaves.c2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2mm 4mm; align-content: start; }
@@ -497,7 +556,7 @@ header { display: flex; align-items: center; gap: 1.6mm; }
 .how { margin: .8mm 0 0; font-size: 7.6pt; color: #52514e; }
 
 /* 1 voyage */
-.voyage { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 27mm 1fr; column-gap: 8mm; row-gap: 2mm; }
+.voyage { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 20mm 1fr; column-gap: 8mm; row-gap: 2mm; }
 .voyage .card { border-color: #9cc3e4; box-shadow: inset 0 0 0 1.2mm #f1f8fd; }
 .sea { grid-row: 2; grid-column: 1 / 4; position: relative; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 8mm; background: #e4f1fa; border-radius: 3mm; }
 .sea svg { position: absolute; inset: 0; width: 100%; height: 100%; } .sea path { fill: none; stroke: #a9cfea; stroke-width: .5; }
@@ -505,6 +564,8 @@ header { display: flex; align-items: center; gap: 1.6mm; }
 .sea .arr { flex: none; font-size: 22pt; font-weight: bold; color: #1b6aa8; line-height: 1; }
 .hop { position: absolute; font-size: 20pt; font-weight: bold; color: #1b6aa8; width: 8mm; text-align: center; line-height: 1; }
 .hop.h1 { left: calc((100% - 16mm) / 3); top: 80%; } .hop.h2 { left: calc((100% - 16mm) / 3 * 2 + 8mm); top: 16%; }
+
+.voyage .card { padding: 1.6mm 3mm; } .voyage .leaf { padding-top: .5mm; padding-bottom: .5mm; } .voyage .cue { margin-bottom: 1mm; }
 
 /* 2 tower */
 .tower { display: flex; flex-direction: column; gap: 1.2mm; }
@@ -518,20 +579,20 @@ header { display: flex; align-items: center; gap: 1.6mm; }
 .ground { flex: none; height: 5.4mm; border-top: 1mm solid #8a8983; font-size: 7.6pt; color: #52514e; padding-top: .6mm; text-align: center; }
 
 /* 3 race */
-.race { display: grid; grid-template-rows: 1fr 30mm 1fr; gap: 2mm; }
+.race { display: grid; grid-template-rows: 1fr 26mm 1fr; gap: 2mm; }
 .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; min-height: 0; }
 .race .up .card { border-bottom: 1.2mm solid var(--c); } .race .down .card { border-top: 1.2mm solid var(--c); }
 .track { position: relative; } .track svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .tar { fill: #4a4a47; } .infield { fill: #eef6ea; } .lane { fill: none; stroke: #fff; stroke-width: .35; stroke-dasharray: 3 2.4; }
 .mk { position: absolute; transform: translate(-50%, -50%); width: 6mm; height: 6mm; border-radius: 50%; background: var(--c); color: #fff; font-weight: bold; font-size: 9pt; display: flex; align-items: center; justify-content: center; border: .5mm solid #fff; }
-.infieldtext { position: absolute; left: 10mm; right: 10mm; top: 8.4mm; text-align: center; } .infieldtext .spine { font-size: 8pt; margin-top: .4mm; }
+.infieldtext { position: absolute; left: 10mm; right: 10mm; top: 7.4mm; text-align: center; } .infieldtext .spine { font-size: 8pt; margin-top: .4mm; }
 
 /* 4 control room */
 .panel { display: grid; grid-template-columns: 1fr 23mm 1fr; grid-template-rows: auto 1fr; gap: 2mm 0; }
 .bar { grid-column: 1 / 4; text-align: center; padding: 1.4mm 4mm; border-radius: 2.5mm; background: #2b2b2a; }
 .bar .ttl { color: #fff; } .bar .ttl .nick { background: #ffb38a; color: #2b2b2a; } .bar .ttl small { color: #d6d5cf; } .bar .spine { color: #f0efec; font-size: 8.4pt; }
-.bank { display: grid; grid-template-rows: repeat(3, 1fr); gap: 2mm; min-height: 0; }
-.panel .card { border: .5mm solid #c9c8c2; border-radius: 2mm; background: #fcfcfa; }
+.bank { display: flex; flex-direction: column; gap: 1.5mm; min-height: 0; } .bank .card { flex: 1 1 auto; }
+.panel .card { border: .5mm solid #c9c8c2; border-radius: 2mm; background: #fcfcfa; padding: 1.5mm 3mm; } .panel .cue { margin-bottom: 1mm; } .panel .leaves.c2 { gap: .6mm 4mm; } .panel .leaf { padding-top: .5mm; padding-bottom: .5mm; } .panel .ky.wide { padding: .5mm 2mm; }
 .panel .no { box-shadow: 0 0 0 .6mm #fff, 0 0 0 1mm var(--c); }
 .cable { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: space-around; }
 .cable::before { content: ""; position: absolute; top: 2mm; bottom: 2mm; left: 50%; width: 1.4mm; margin-left: -.7mm; background: #2b2b2a; border-radius: 1mm; }
@@ -548,7 +609,7 @@ header { display: flex; align-items: center; gap: 1.6mm; }
 .plaque .ttl { font-size: 14pt; }
 
 /* 6 metro */
-.metro { display: grid; grid-template-columns: 1fr 60mm; grid-template-rows: 54mm 26mm 1fr; gap: 2mm 3mm; }
+.metro { display: grid; grid-template-columns: 1fr 60mm; grid-template-rows: 65mm 26mm 1fr; gap: 2mm 3mm; }
 .line { display: grid; gap: 3mm; min-height: 0; grid-column: 1; } .line.eq { grid-template-columns: 1fr 1fr; } .line.bd { grid-template-columns: repeat(3, 1fr); grid-row: 3; }
 .line.eq .card { border-bottom: 1.4mm solid #6d28d9; } .line.bd .card { border-top: 1.4mm solid #1d4ed8; }
 .tracks { grid-column: 1; grid-row: 2; position: relative; } .tracks svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
