@@ -1,0 +1,18 @@
+{
+ "path": "nganh/ngan-hang-trien-vong-2027/",
+ "en": true,
+ "date": "2026-12-11",
+ "kind": "outlook",
+ "industries": [
+  "ngan-hang"
+ ],
+ "title": {
+  "vi": "Ngân hàng 2027: tín dụng, lãi suất, thanh khoản và nợ xấu qua số liệu công khai",
+  "en": "Banks 2027: credit, rates, liquidity and bad debt in the public data"
+ },
+ "sum": {
+  "vi": "Tín dụng tăng nhanh hơn huy động trong năm 2026 và lãi suất tăng khoảng 1-1,4 điểm %. Từ 19/10, NHNN chuyển sang yêu cầu giảm lãi suất và bơm thanh khoản, nhưng vốn kỳ hạn 1-6 tháng vẫn đắt. Bài này tổng hợp số liệu của NHNN, Cục Thống kê, Bộ Tài chính, Quốc hội và VBMA, cùng các mốc cần theo dõi trong năm 2027.",
+  "en": "Credit outgrew deposits in 2026 and rates rose by about 1-1.4 percentage points. From 19 October the State Bank asked for lower rates and added liquidity, but 1-6 month money is still expensive. This note gathers the figures from the State Bank, the statistics office, the finance ministry, the National Assembly and VBMA, with the dates to watch in 2027."
+ },
+ "built_by": "claude-branch"
+}
