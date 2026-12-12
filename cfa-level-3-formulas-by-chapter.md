@@ -15,6 +15,9 @@
 >
 > **Edition.** Your textbook files are the 2026 edition. Prep providers report the same chapters
 > for 2027 in every book except Ethics.
+>
+> **Reading list.** The last section lists real events and books in which these formulas decided
+> who made or lost money. Read one when a chapter feels dry.
 
 # Book 1 — Asset Allocation
 
@@ -446,3 +449,43 @@ application chapter and the Asset Manager Code. Use the ethics drill in the Stud
 | Total levered cost | Unlevered cost + extra cost of leverage<br><span class="why">Gives the cost of holding an exposure with leverage as the unlevered cost plus the extra cost of leverage, so that ETFs, futures and swaps can be compared on the same basis.</span> | 6.4 |
 | Extra cost of leverage, ETF | $\left(1 - \dfrac{1}{\text{leverage factor}}\right)\times$ borrowing cost<br><span class="sym">Where: leverage factor = exposure ÷ the investor's own capital</span><br><span class="why">Estimates the extra cost of a levered ETF position as the borrowed share of the exposure, one minus one over the leverage factor, times the borrowing cost.</span> | 6.4 |
 | Extra cost of leverage, futures or swaps | $\left(1 - \dfrac{1}{\text{leverage factor}}\right)\times$ opportunity cost<br><span class="sym">Where: leverage factor = exposure ÷ the investor's own capital</span><br><span class="why">Estimates the extra cost of leverage through futures or swaps as the same borrowed share times the opportunity cost of cash, because the financing rate is built into the derivative's price.</span> | 6.4 |
+
+<div class="pagebreak"></div>
+
+# Reading list — stories that bring the formulas to life
+
+> Each item is a real event or book in which one of these formulas decided who made or lost money.
+> Read the story, then work one number from it with the formula in the third column: a story you
+> have calculated stays with you far longer than one you have only read. The last column is the
+> Study Notes section.
+
+## Start with these five
+
+| Read | The story | Formula it brings to life | Notes |
+| --- | ------ | ------ | - |
+| **Silicon Valley Bank, March 2023.** Federal Reserve, *Review of the Federal Reserve's Supervision and Regulation of Silicon Valley Bank* (April 2023); the executive summary is enough | A bank put its deposits into long-dated bonds. Rates rose, the bonds fell, depositors noticed, and about USD 42 billion left in a single day | Duration of bank equity $D_E$ and the volatility of equity: assets ÷ equity is leverage, which turns a small loss on assets into a wipe-out of equity | 8.2 |
+| ***When Genius Failed***, Roger Lowenstein (Long-Term Capital Management, 1998) | Nobel laureates ran a hedge fund on about 25 times leverage, betting that spreads would converge. In the crisis every position moved together | Leveraged return, spread duration, and correlations jumping towards 1 in a crisis. Also the best lesson in liquidity planning | 4.3, 4.8 |
+| ***No One Would Listen***, Harry Markopolos (Madoff) | An analyst spotted Madoff's fraud largely because the returns were too smooth to be real, and spent years trying to get anyone to act | Smoothed returns, a Sharpe ratio that is too good, due diligence and verification. Hiring Madoff was the ultimate Type I error | 3.5, 7.3, 7.6 |
+| ***Pioneering Portfolio Management***, David Swensen (Yale endowment) | The architect of the endowment model explains why he held so much in alternatives and how he kept the spending budget stable | Spending rules: Yale's rule is a real hybrid of last year's spending grown with inflation and a share of market value. Also rebalancing, the roles of alternatives and liquidity | 8.1, 8.3, 3.13 |
+| ***Trillions***, Robin Wigglesworth | How index funds took on Wall Street, with John Bogle as the rebel | Index-based equity, fees, active share, and why picking managers is hard | 5.3, 5.5, 7.6 |
+
+## By topic
+
+| Read | The story | Formula it brings to life | Notes |
+| --- | ------ | ------ | - |
+| **UBS Global Investment Returns Yearbook** (Dimson, Marsh and Staunton; a free summary edition each year) | More than a century of real returns, country by country | Equity premium building blocks and the Singer-Terhaar premium: what history says each market has paid | 3.2, 3.3 |
+| **"The Illiquidity Discount?"**, Cliff Asness (AQR, 2019) | Private assets look calm partly because they are priced rarely: "volatility laundering" | Smoothed returns: what $\lambda$ hides, and why you de-smooth before optimising | 3.5 |
+| **"The All Weather Story"**, Bridgewater (free online) | How Ray Dalio built a portfolio that balances risk rather than capital | Risk parity and contributions to risk | 3.12 |
+| **The UK pension (LDI) crisis, September 2022.** Bank of England reports, or the Bloomberg *Odd Lots* episodes on it | Pension funds hedging their liabilities with leverage were forced to sell gilts into a falling market, until the central bank stepped in | Liability-driven investing, leverage and repo, collateral calls: liquidity planning gone wrong | 4.3, 4.4, 4.6 |
+| ***Flash Boys***, Michael Lewis; then André Perold, **"The Implementation Shortfall: Paper versus Reality"** (1988) | Lewis makes spreads and speed dramatic. Perold's short paper is where implementation shortfall was born | Effective spread, electronic markets, implementation shortfall | 5.2, 5.8 |
+| **"Volmageddon", February 2018** (search for the XIV note) | A popular product that was short volatility lost almost all its value in one evening when volatility spiked | Variance swaps: the short side pays when realised volatility beats the strike | 6.6 |
+| **The Swiss franc de-peg (15 January 2015) and the yen carry-trade unwind (August 2024)** | Currencies that had been calm for years moved violently in a day | Currency hedging, roll yield and the carry trade: a forward premium is not free money | 6.7, 6.8 |
+| ***Misbehaving***, Richard Thaler | The behavioural economist who identified many of these biases tells how he found them | Behavioural biases in asset allocation | 3.15 |
+
+## A few minutes a day
+
+| Read | The story | Formula it brings to life | Notes |
+| --- | ------ | ------ | - |
+| **Money Stuff**, Matt Levine (free email newsletter) | Daily, funny and clear on whatever happened in markets | Leverage, swaps, index funds, trading and fraud, in turn | — |
+| **Odd Lots** (Bloomberg podcast) | Long conversations with practitioners; good for a commute | Search its archive for SVB, LDI, repo or variance | — |
+
