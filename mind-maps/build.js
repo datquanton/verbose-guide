@@ -28,7 +28,7 @@ const BOOKS = [
         ['Forward exchange rate', '$F = S \\times \\dfrac{1 + i_{price}}{1 + i_{base}}$']]],
       ['PRICE THE ASSETS', 'What should each asset class return?', 'dividend yield · buybacks · integration · cap rate', false, [
         ['Grinold-Kroner', '$\\dfrac{D}{P} - \\Delta S + (i + g) + \\Delta\\dfrac{P}{E}$'],
-        ['Singer-Terhaar premium', '$\\varphi\\,\\rho\\,\\sigma\\,SR_{M} + (1-\\varphi)\\,\\sigma\\,SR + \\text{illiquidity}$'],
+        ['Singer-Terhaar premium', '$\\varphi\\,\\rho\\,(\\sigma\\,SR_G) + (1-\\varphi)\\,(\\sigma\\,SR_G) + \\text{illiquidity}$'],
         ['Expected return', '$R_f$ + risk premium'],
         ['Real estate', 'cap rate + NOI growth − %Δ cap rate']]],
       ['FIX THE RISK NUMBERS', 'Can I trust the reported volatility?', 'appraisal-based · smoothed · serial correlation', true, [
@@ -231,7 +231,7 @@ const KEYS = {
   '1:Macro identity': 'trade balance = private saving surplus + government surplus',
   '1:Forward exchange rate': '$S$ spot: price currency per 1 base · $i$ rate for the period, not per year',
   '1:Grinold-Kroner': '$D/P$ dividend yield · $\\Delta S$ % change in shares (buybacks make it negative) · $i$ inflation · $g$ real earnings growth · $\\Delta P/E$ repricing',
-  '1:Singer-Terhaar premium': '$\\varphi$ degree of integration (0 to 1) · $\\rho$ correlation with the global market · $\\sigma$ asset volatility · $SR_M$ global market Sharpe ratio · $SR$ the asset\'s own',
+  '1:Singer-Terhaar premium': 'COMMON BLOCK in both: $\\sigma\\,SR_G$ = asset volatility × global Sharpe ratio. Integrated = $\\rho$ × block, segmented = 1 × block · $\\varphi$ integration, 0 to 1 · $\\rho$ correlation with the global market',
   '1:Smoothed return': '$R$ reported · $r$ true · $\\lambda$ weight on last period\'s reported return',
   '1:Volatility clusters (ARCH)': '$\\gamma$ constant · $\\sigma_{t-1}^2$ last period\'s variance · $\\eta_t$ this period\'s surprise',
   '1:Utility': '$\\lambda$ risk aversion · $\\sigma^2$ variance of the mix',
