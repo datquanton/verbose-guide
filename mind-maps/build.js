@@ -278,12 +278,48 @@ const KEYS = {
   BOOKS.forEach(b => b.cards.forEach(c => c[4].forEach(l => { const k = b.n + ':' + l[0]; if (KEYS[k]) { l[2] = KEYS[k]; seen.add(k); } })));
   const miss = Object.keys(KEYS).filter(k => !seen.has(k)); if (miss.length) throw new Error('legend with no leaf: ' + miss.join(' | ')); }
 
+// "Fun side": an origin story or surprising fact for the harder formulas, shared with the Formulas by
+// Chapter sheet. [key '<book>:<leaf name>', title, text]. The leaf gets a star on the map; the notes
+// fill two pages after the look-alikes. A key that matches no leaf stops the build.
+const FUN = [
+  ["1:Taylor rule", "Taylor rule", "John Taylor wrote it in 1993 to describe what the Fed had actually been doing since 1987, and it fitted strikingly well. Markets now use it to say a central bank is \"behind the curve\", as many said of the Fed in 2021–22. Read: Taylor, \"Discretion versus Policy Rules in Practice\" (1993)."],
+  ["1:Grinold-Kroner", "Grinold-Kroner", "Published by Richard Grinold and Kenneth Kroner at Barclays Global Investors in 2002. $\\Delta S$ is the sleeper: US companies have often handed back more cash through buybacks than through dividends since the late 1990s, so the dividend yield alone understates the income."],
+  ["1:Singer-Terhaar premium", "Singer-Terhaar", "From Brian Singer and Kevin Terhaar's 1997 monograph for CFA Institute's Research Foundation. The neat part: $\\sigma \\times$ global Sharpe sits in both halves, so integration only decides whether you multiply by $\\rho$. An island market is paid for all its risk; a plugged-in one only for the risk it shares with the world."],
+  ["1:True variance", "True variance (de-smoothing)", "Getmansky, Lo and Makarov (2004) showed that funds holding illiquid assets report serially correlated returns, the fingerprint of smoothing; Cliff Asness later called it \"volatility laundering\". Madoff's almost-never-down returns were the extreme case. The factor drops out in one line: take the variance of both sides of the smoothing equation and solve."],
+  ["1:Utility", "Utility", "The 0.005 is just ½ × 1/100, there because returns go in as % numbers; with decimals it becomes 0.5. $U$ is a certainty equivalent: the sure return you would accept instead of the risky mix."],
+  ["1:Risk parity", "Risk parity", "Bridgewater built its All Weather portfolio on this idea in 1996. Its weak spot showed in 2022, when stocks and bonds fell together: equal risk only diversifies when the risks don't move as one. Read: Bridgewater, \"The All Weather Story\"."],
+  ["2:Effective number of stocks", "Effective number of stocks", "1/HHI turns a concentration index into a count you can picture: HHI = 0.05 behaves like 20 equal-weighted stocks, however many names the portfolio holds. Competition authorities use the same index to judge mergers."],
+  ["2:Leveraged return", "Leveraged return", "Orange County, California, 1994: its treasurer borrowed through reverse repos to buy more bonds, betting rates would stay low. Rates rose, $r_I$ fell below $r_B$, the leverage term turned negative, and the county lost more than USD 1.5 billion and filed for bankruptcy."],
+  ["2:Duration of equity", "Duration of bank equity", "The US savings-and-loan crisis of the 1980s was this formula on a national scale: thrifts funded 30-year fixed-rate mortgages with short-term deposits, then rates soared. SVB repeated the pattern in 2023. With $A/E$ = 10, a 1% fall in assets wipes out 10% of equity."],
+  ["2:Duration of equity", "Variance of bank equity", "Why the minus sign: the bank is long its assets and short its liabilities, so when they move together the losses cancel. It is the same reason any hedge works, and the same minus sign that makes falling correlation narrow a rebalancing band."],
+  ["2:Private fund NAV", "Private-fund NAV", "This is the Takahashi-Alexander model, built at the Yale endowment to forecast capital calls and distributions for its private-equity programme, so that it would never become a forced seller. Read: Takahashi and Alexander, \"Illiquid Alternative Asset Fund Modeling\" (2002)."],
+  ["2:Hybrid spending", "Hybrid spending rule", "Yale's own rule is a hybrid: about 80% of last year's spending grown with inflation, plus 20% of a target rate times market value. The idea goes back to James Tobin (1974): an endowment should treat today's and tomorrow's generations equally."],
+  ["2:Effective spread (buy)", "Effective spread", "In Michael Lewis's \"Flash Boys\", a company spends hundreds of millions of dollars on a straighter fibre cable from Chicago to New Jersey to shave a few milliseconds, because whoever is fastest earns the spread and everyone else pays it."],
+  ["3:Modified Dietz", "Modified Dietz", "Peter Dietz proposed it in 1966 for pension funds, when a true time-weighted return meant valuing the portfolio at every cash flow, which nobody could do by hand. The weight is a shortcut for \"how long was the money there?\""],
+  ["3:Allocation", "Brinson attribution", "Brinson, Hood and Beebower's 1986 study found that asset allocation explained about 94% of the variation in pension funds' returns over time. It is endlessly misquoted as \"asset allocation explains 94% of returns\", which is a different claim."],
+  ["3:Sharpe, Treynor", "Sharpe ratio", "William Sharpe called it the \"reward-to-variability ratio\" in 1966. The name \"Sharpe ratio\" stuck later, and he wrote it up under that name in 1994."],
+  ["3:Sortino", "Sortino ratio", "Popularised by Frank Sortino (Sortino and van der Meer, \"Downside Risk\", 1991), because investors don't mind upside surprises. Divide by all $N$ periods: dividing only by the bad months makes the risk look worse than it is."],
+  ["4:Put-call parity", "Put-call parity", "Options were already traded in Amsterdam in the 1680s: Joseph de la Vega's \"Confusion of Confusions\" (1688), the oldest book on stock trading, describes them. Parity is pure no-arbitrage: two packages with the same payoff must cost the same today."],
+  ["4:Variance swap payoff", "Variance swaps", "Why divide vega notional by $2X$: the slope of $X^2$ is $2X$, so near the strike a 1-point move in volatility moves variance by about $2X$, and $N_{var}$ = vega ÷ $2X$ makes that worth about one vega notional. The VIX itself is computed from a strip of options that replicates a variance swap. For the short side's nightmare, read about \"Volmageddon\" (February 2018)."],
+  ["4:Forward quote", "Carry trade and roll yield", "The forward premium puzzle (Fama, 1984): high-interest currencies have, on average, not fallen as much as the forward rate predicts. That is why the carry trade tends to pay, until it unwinds all at once, as in August 2024: \"picking up nickels in front of a steamroller\"."],
+  ["6:Active share", "Active share", "Cremers and Petajisto (2009) coined it and found many \"active\" funds with active share below 60%: closet indexers charging active fees. The ½ is there because every overweight is paid for by an underweight, so each bet would otherwise be counted twice."],
+  ["6:Fundamental law", "Fundamental law", "Richard Grinold, 1989. The fun is in the numbers: an IC of 0.05 sounds like noise, but with 400 independent bets $\\sqrt{400}$ = 20, so the information ratio is about 1.0. Skill per bet can be tiny if you have many bets and the transfer coefficient lets you act on them."],
+  ["6:Immunize", "Immunization", "Frank Redington, a British actuary, coined \"immunization\" in 1952 for life insurers matching assets to policy promises. Seventy years later the 2022 UK pension crisis showed what happens when liability hedging is done with leverage."],
+  ["6:Price change", "Convexity", "Convexity is why a barbell beats a bullet when yields move a lot, and why it isn't free: a barbell usually yields less than a bullet of the same duration. You pay for convexity the way you pay for insurance."],
+  ["6:What the spread repays", "Spread ≈ POD × LGD", "The market's standard recovery assumption for senior unsecured debt in CDS pricing is 40%, so LGD is 60%: a 1.2% spread then implies roughly a 2% annual chance of default."],
+  ["6:Risk", "DTS", "Introduced by Lehman Brothers researchers (Ben Dor, Dynkin and colleagues, 2007) after they saw that spreads move in proportion to their level: a 400 bp bond tends to widen about four times as many basis points as a 100 bp bond. So DTS, not duration alone, measures credit risk."],
+  ["6:Implementation shortfall", "Implementation shortfall", "André Perold named it in 1988 by comparing a \"paper portfolio\", which trades instantly at the decision price, with the real one. The gap is everything trading really costs, including the trades you never made."]
+];
+{ const leafOf = {};
+  BOOKS.forEach(b => b.cards.forEach(c => c[4].forEach(l => { leafOf[b.n + ':' + l[0]] = [l, c[0]]; })));
+  FUN.forEach(f => { const hit = leafOf[f[0]]; if (!hit) throw new Error('fun note with no leaf: ' + f[0]); hit[0][3] = true; f.push(hit[1]); }); }
+
 // ---------- page pieces ----------
 function leaves(c, blank, cols) {
   const [, , , flow, ls] = c;
   const wide = cols === 2;            // narrow columns: the legends go in one block across the card
-  const rows = ls.map(([name, body, key]) =>
-    `<div class="leaf"><span class="nm">${rich(name)}</span>${blank ? '<span class="rule"></span>' : `<span class="fx">${rich(body)}</span>${key && !wide ? `<span class="ky">${rich(key)}</span>` : ''}`}</div>`);
+  const rows = ls.map(([name, body, key, fun]) =>
+    `<div class="leaf"><span class="nm">${rich(name)}${fun && !blank ? '<span class="star" title="see Fun side">★</span>' : ''}</span>${blank ? '<span class="rule"></span>' : `<span class="fx">${rich(body)}</span>${key && !wide ? `<span class="ky">${rich(key)}</span>` : ''}`}</div>`);
   const keyed = wide && !blank ? ls.filter(l => l[2]) : [];
   const block = keyed.length ? `<div class="ky wide">${keyed.map(([name, , key]) => `<span>${keyed.length > 1 ? `<b>${rich(name.replace(/^[+−] /, ''))}:</b> ` : ''}${rich(key)}</span>`).join('')}</div>` : '';
   return `<div class="leaves c${cols}${flow ? ' flow' : ''}">${rows.join(flow && cols === 1 ? '<div class="dn">↓</div>' : '')}${block}</div>`;
@@ -411,7 +447,7 @@ function methodPage() {
 <li>Still stuck after a minute: write what you have, flag the question and move on. Marks are given for method.</li>
 </ol>
 <h3>What is in this pack</h3>
-<p>An atlas of the 36 objects, six walks to read aloud, the six maps, a stem decoder, six worked stems, the eight formula families and a page of look-alikes. Then the practice sheets: a route drill, and two levels of recall sheets in the same shapes as the maps. Book 5 has no formulas, so its staircase holds the Standards.</p>
+<p>An atlas of the 36 objects, six walks to read aloud, the six maps, a stem decoder, six worked stems, the eight formula families, a page of look-alikes and two Fun side pages (a ★ on a map points to one). Then the practice sheets: a route drill, and two levels of recall sheets in the same shapes as the maps. Book 5 has no formulas, so its staircase holds the Standards.</p>
 <p class="fine">Scope: 2027 Level III core and Portfolio Management pathway. Private wealth formulas are not included. The exam is computer-based; scratch material is supplied by the test centre, so check its rules and do not plan on writing anything before the session starts. Personal study notes; check them against the official curriculum.</p>
 </div></div></div>`;
 }
@@ -453,6 +489,14 @@ const TWINS = [
 function twinsPage() {
   const cell = t => `<div class="twin"><h4>${esc(t[0])}</h4><p>${rich(t[1])}</p><p class="tell"><b>Tell them apart:</b> ${rich(t[2])}</p></div>`;
   return `<div class="page extra twins"><h1>Look-alikes <small>formulas that get swapped under pressure, and the one thing that separates them</small></h1><div class="grid">${TWINS.map(cell).join('')}</div></div>`;
+}
+
+function funPages() {
+  const byBook = n => FUN.filter(f => f[0].startsWith(n + ':'));
+  const note = f => `<div class="fn"><h4>${esc(f[1])} <small>${esc(f[3].charAt(0) + f[3].slice(1).toLowerCase())}</small></h4><p>${rich(f[2])}</p></div>`;
+  const group = b => byBook(b.n).length ? `<div class="fg" style="--book:${b.colour}"><h3><span class="ic">${b.icons[0]}</span>Book ${b.n} · ${esc(b.nick)}</h3>${byBook(b.n).map(note).join('')}</div>` : '';
+  const pg = (books, part) => `<div class="page extra fun"><h1>Fun side <small>${part}: where the harder formulas came from, and why they look the way they do · ★ on a map points here</small></h1><div class="cols">${BOOKS.filter(b => books.includes(b.n)).map(group).join('')}</div></div>`;
+  return pg([1, 2], 'part 1') + '\n' + pg([3, 4, 5, 6], 'part 2');
 }
 
 // One short walk through each scene. Read it aloud once a day for a week.
@@ -640,6 +684,12 @@ header { display: flex; align-items: center; gap: 1.6mm; }
 .story { border-top: 1.4mm solid var(--book); background: color-mix(in srgb, var(--book) 5%, #fff); border-radius: 0 0 3mm 3mm; padding: 2.6mm 5mm 3.4mm; font-size: 10.2pt; line-height: 1.5; }
 .story h4 { margin: 0 0 1.6mm; font-size: 12.5pt; color: var(--book); } .story h4 small { font-size: 8.4pt; font-weight: normal; color: #52514e; margin-left: 1.5mm; } .story h4 .ic { margin-right: 1.5mm; }
 .story p { margin: 0; } .story b { color: var(--book); }
+.star { color: #c98500; font-size: .8em; margin-left: .8mm; vertical-align: .15em; }
+.fun .cols { columns: 3; column-gap: 6mm; column-fill: auto; height: 172mm; }
+.fg { break-inside: auto; } .fg h3 { break-after: avoid; margin: 0 0 1.4mm; font-size: 10.4pt; color: var(--book); border-bottom: .4mm solid var(--book); padding-bottom: .6mm; } .fg h3 .ic { margin-right: 1.4mm; }
+.fn { break-inside: avoid; border-left: 1mm solid #d99a1e; background: #fdf6e3; border-radius: 0 2mm 2mm 0; padding: 1.3mm 2.6mm 1.5mm; margin: 0 0 2.4mm; font-size: 8.3pt; line-height: 1.38; color: #3d2a08; }
+.fn h4 { margin: 0 0 .6mm; font-size: 9.2pt; color: #8a5208; } .fn h4 small { font-weight: normal; font-size: 7pt; color: #8a8983; margin-left: 1mm; letter-spacing: .03em; }
+.fn p { margin: 0; } .fn .katex { font-size: 1em; }
 /* atlas */
 .atlas .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm 5mm; }
 .scene { border: 1px solid color-mix(in srgb, var(--book) 45%, #fff); border-top: 1.6mm solid var(--book); border-radius: 0 0 3mm 3mm; padding: 2.4mm 4mm 2.6mm; background: color-mix(in srgb, var(--book) 4%, #fff); }
@@ -688,6 +738,7 @@ ${decoderPage(false)}
 ${workedPage()}
 ${familiesPage()}
 ${twinsPage()}
+${funPages()}
 ${decoderPage(true)}
 ${BOOKS.map(b => mapPage(b, 1)).join('\n')}
 ${BOOKS.map(b => mapPage(b, 2)).join('\n')}
@@ -705,6 +756,7 @@ ${BOOKS.map(b => mapPage(b, 2)).join('\n')}
     const out = [];
     document.querySelectorAll('.card, .floor').forEach(c => { if (c.scrollHeight > c.clientHeight + 1 || c.scrollWidth > c.clientWidth + 1) out.push(c.closest('.page').querySelector('.ttl').textContent.slice(0, 30) + ' / ' + c.querySelector('.vb').textContent + ' +' + (c.scrollHeight - c.clientHeight) + 'px h, +' + (c.scrollWidth - c.clientWidth) + 'px w'); });
     document.querySelectorAll('.page').forEach((p, i) => { if (p.scrollHeight > p.clientHeight + 1) out.push('page ' + (i + 1) + ' overflows by ' + (p.scrollHeight - p.clientHeight) + 'px'); });
+    document.querySelectorAll('.fun .cols').forEach(c => { if (c.scrollWidth > c.clientWidth + 1) out.push('fun page spills into a 4th column'); });
     document.querySelectorAll('.leaf .fx').forEach(f => { if (f.scrollWidth > f.clientWidth + 1) out.push('wide: ' + f.textContent.slice(0, 40)); });
     return out;
   });
@@ -712,5 +764,5 @@ ${BOOKS.map(b => mapPage(b, 2)).join('\n')}
   await browser.close();
   fs.unlinkSync(tmp);
   require('child_process').execFileSync('python3', ['-I', path.join(__dirname, 'bookmarks.py'), OUT], { stdio: 'inherit' });
-  console.log('pages:', 8 + BOOKS.length * 3, '| overflow:', over.length ? '\n  ' + over.join('\n  ') : 'none');
+  console.log('pages:', 10 + BOOKS.length * 3, '| overflow:', over.length ? '\n  ' + over.join('\n  ') : 'none');
 })();
