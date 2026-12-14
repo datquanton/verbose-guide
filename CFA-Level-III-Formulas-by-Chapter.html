@@ -121,6 +121,14 @@ td > .why:first-child { margin-top: 0; }
 .fun b { color: #a5640a; }
 .fun .katex { font-size: 1em; color: #5b3a06; }
 .why + br { display: none; }
+.grid2 { page-break-inside: avoid; break-inside: avoid; margin: 0 0 14px; padding: 6px 10px 6px; border-top: 3px solid #475569; background: #f8fafc; border-radius: 0 0 6px 6px; }
+.grid2 > p:first-child { margin: 0 0 4px; font-size: 10.5pt; }
+.grid2 .gq { font-style: italic; color: #52514e; font-size: 9pt; } .grid2 .gs { float: right; font-size: 8pt; color: #8a8983; }
+.grid2 table { table-layout: fixed; margin: 4px 0; background: #fff; }
+.grid2 th, .grid2 td { border: 1px solid #cbd5e1; padding: 4px 6px; font-size: 8.6pt; line-height: 1.35; }
+.grid2 th { background: #e2e8f0; } .grid2 tr > :first-child { width: 22%; background: #eef2f7; }
+.grid2 td strong { color: #1f4e8c; }
+.grid2 .ghook { margin: 4px 0 0; font-size: 8.4pt; color: #8a3b10; }
 </style><style>
 :root { color-scheme: light; }
 html { scroll-padding-top: 16px; }
@@ -186,6 +194,9 @@ Ethics.</p>
 <p><strong>Fun side.</strong> Under the harder formulas, a shaded note
 tells where the formula came from, a surprising fact about it, or why
 each part of it is there.</p>
+<p><strong>Decision grids.</strong> Near the end, the common logic
+questions (policy mix → curve, view → trade, which algorithm, which
+spread) are set out as 2×2 tables.</p>
 <p><strong>Reading list.</strong> The last section lists real events,
 books and the original papers in which these formulas decided who made
 or lost money. Read one when a chapter feels dry.</p>
@@ -3218,7 +3229,419 @@ into the derivative's price.</span></td>
 </table>
 
 
-</div><div class="sec t-nt"><h1 id="s33">Reading
+</div><div class="sec t-nt"><h1 id="s33">Decision
+grids — the common logic questions as 2×2 tables</h1>
+<blockquote>
+<p>Each grid answers one recurring "view → decision" question. Read the
+row, read the column, and the cell is the answer with its reason. The
+hook under each grid is the one line to remember.</p>
+</blockquote>
+<div class="grid2">
+
+<p><strong>Policy mix → yield curve</strong> · <span class="gq">What
+shape will the curve take?</span> <span class="gs">Notes 3.7</span></p>
+<table>
+<thead>
+<tr class="header">
+<th>Fiscal policy ↓ · Monetary policy →</th>
+<th>Loose</th>
+<th>Tight</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Loose</strong></td>
+<td><strong>Steep curve</strong><br>Low short rates; deficits and
+inflation push the long end up.</td>
+<td><strong>High rates, flat curve</strong><br>The central bank lifts
+the short end; deficits keep the long end high.</td>
+</tr>
+<tr class="even">
+<td><strong>Tight</strong></td>
+<td><strong>Moderately steep curve</strong><br>Low short rates, but
+little pressure on the long end.</td>
+<td><strong>Inverted curve</strong><br>High short rates while weak
+growth and low inflation pull long yields down.</td>
+</tr>
+</tbody>
+</table>
+<p class="ghook"><b>Hook:</b> Monetary policy moves the short end; fiscal policy and inflation move the long end.</p>
+
+</div>
+
+<div class="grid2">
+
+<p><strong>How wide should the rebalancing band be?</strong> ·
+<span class="gq">Weigh what trading costs against what drift
+costs.</span> <span class="gs">Notes 3.13</span></p>
+<table>
+<thead>
+<tr class="header">
+<th>Cost of rebalancing ↓ · Cost of drifting →</th>
+<th>Low: high risk tolerance, high correlation, low volatility</th>
+<th>High: low risk tolerance, low correlation, high volatility</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Low: cheap, liquid, tax-exempt</strong></td>
+<td><strong>Middle</strong><br>Cheap to trade, but little need: judge
+which side is stronger.</td>
+<td><strong>Narrowest band</strong><br>Trading is cheap and drift is
+dangerous.</td>
+</tr>
+<tr class="even">
+<td><strong>High: costly, illiquid, taxable</strong></td>
+<td><strong>Widest band</strong><br>Trading is costly and drift does
+little harm. Taxable: range ÷ (1 − t).</td>
+<td><strong>Middle</strong><br>A real trade-off: costs push wider, risk
+pushes narrower.</td>
+</tr>
+</tbody>
+</table>
+<p class="ghook"><b>Hook:</b> "TRiCk widens, Vol narrows": transaction costs, risk tolerance and correlation widen; volatility narrows.</p>
+
+</div>
+
+<div class="grid2">
+
+<p><strong>Surplus and rate moves</strong> · <span class="gq">Hedging
+ratio = BPV of assets ÷ BPV of liabilities. What happens to the
+surplus?</span> <span class="gs">Notes 3.10</span></p>
+<table>
+<thead>
+<tr class="header">
+<th>Hedging ratio ↓ · Rates →</th>
+<th>Fall</th>
+<th>Rise</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Below 1</strong></td>
+<td><strong>Surplus falls</strong><br>Liabilities gain more value than
+the assets.</td>
+<td><strong>Surplus rises</strong><br>Liabilities lose more value than
+the assets.</td>
+</tr>
+<tr class="even">
+<td><strong>Above 1</strong></td>
+<td><strong>Surplus rises</strong><br>Assets gain more value than the
+liabilities.</td>
+<td><strong>Surplus falls</strong><br>Assets lose more value than the
+liabilities.</td>
+</tr>
+</tbody>
+</table>
+<p class="ghook"><b>Hook:</b> Below 1, falling rates hurt. A ratio of 1 leaves the surplus immune to small parallel moves.</p>
+
+</div>
+
+<div class="grid2">
+
+<p><strong>Change duration with an overlay</strong> ·
+<span class="gq">Which derivative position moves duration the way you
+want?</span> <span class="gs">Notes 4.6</span></p>
+<table>
+<thead>
+<tr class="header">
+<th>You want duration to ↓ · Using →</th>
+<th>Bond futures</th>
+<th>Interest rate swaps</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Go up</strong></td>
+<td><strong>Buy futures</strong><br>Contracts = BPV gap ÷ futures BPV,
+where futures BPV = BPV of the CTD ÷ CF.</td>
+<td><strong>Receive fixed</strong><br>Acts like owning a bond. Notional
+= BPV gap ÷ swap BPV per unit of notional.</td>
+</tr>
+<tr class="even">
+<td><strong>Go down</strong></td>
+<td><strong>Sell futures</strong><br>Same formula; the BPV gap is
+negative.</td>
+<td><strong>Pay fixed</strong><br>Acts like being short a bond.</td>
+</tr>
+</tbody>
+</table>
+<p class="ghook"><b>Hook:</b> Receive fixed = long a bond, gains when rates fall. Pay fixed = short a bond, gains when rates rise.</p>
+
+</div>
+
+<div class="grid2">
+
+<p><strong>Bullet or barbell?</strong> · <span class="gq">Same duration:
+which structure fits your views?</span> <span class="gs">Notes
+4.7</span></p>
+<table>
+<thead>
+<tr class="header">
+<th>Curve view ↓ · Rate volatility view →</th>
+<th>Volatility up</th>
+<th>Volatility down</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Flattening</strong></td>
+<td><strong>Barbell, with conviction</strong><br>Both views want
+convexity and the long end.</td>
+<td><strong>Mixed</strong><br>The curve view says barbell, but you pay
+for convexity you don't expect to need. Size by the stronger view.</td>
+</tr>
+<tr class="even">
+<td><strong>Steepening</strong></td>
+<td><strong>Mixed</strong><br>The curve view says bullet, the volatility
+view says barbell. Size by the stronger view.</td>
+<td><strong>Bullet, with conviction</strong><br>Both views favour giving
+up convexity for yield.</td>
+</tr>
+</tbody>
+</table>
+<p class="ghook"><b>Hook:</b> Same duration: the barbell has more convexity and usually less yield. Stable upward-sloping curve: ride it. Parallel fall: extend duration.</p>
+
+</div>
+
+<div class="grid2">
+
+<p><strong>Slope and curvature trades</strong> · <span class="gq">Which
+bonds do you buy and sell?</span> <span class="gs">Notes 4.7</span></p>
+<table>
+<thead>
+<tr class="header">
+<th>Your view is on ↓ · You expect it to →</th>
+<th>Rise</th>
+<th>Fall</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Slope = long − short yield</strong></td>
+<td><strong>Steepener</strong><br>Buy the short end, sell the long end,
+duration-neutral.</td>
+<td><strong>Flattener</strong><br>Buy the long end, sell the short end,
+duration-neutral.</td>
+</tr>
+<tr class="even">
+<td><strong>Butterfly = −short + 2 × middle − long</strong></td>
+<td><strong>Buy the wings, sell the body</strong><br>The middle cheapens
+relative to the wings.</td>
+<td><strong>Buy the body, sell the wings</strong><br>The middle richens
+relative to the wings.</td>
+</tr>
+</tbody>
+</table>
+<p class="ghook"><b>Hook:</b> Buy the part of the curve whose yield you expect to fall relative to the rest; sell the part you expect to cheapen.</p>
+
+</div>
+
+<div class="grid2">
+
+<p><strong>Active share vs active risk</strong> · <span class="gq">What
+kind of active manager is this?</span> <span class="gs">Notes
+5.5</span></p>
+<table>
+<thead>
+<tr class="header">
+<th>Active share ↓ · Active risk →</th>
+<th>Low</th>
+<th>High</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Low</strong></td>
+<td><strong>Closet indexer</strong><br>Index-like portfolio, active
+fees.</td>
+<td><strong>Factor bets</strong><br>Holdings close to the benchmark, but
+large sector or factor tilts.</td>
+</tr>
+<tr class="even">
+<td><strong>High</strong></td>
+<td><strong>Diversified stock picker</strong><br>Many stock bets that
+partly cancel.</td>
+<td><strong>Concentrated stock picker</strong><br>A few large, distinct
+bets.</td>
+</tr>
+</tbody>
+</table>
+<p class="ghook"><b>Hook:</b> Active share measures the holdings difference; active risk measures the return difference.</p>
+
+</div>
+
+<div class="grid2">
+
+<p><strong>Which way to trade the order?</strong> ·
+<span class="gq">Match the execution method to urgency and
+liquidity.</span> <span class="gs">Notes 5.9</span></p>
+<table>
+<thead>
+<tr class="header">
+<th>Urgency ↓ · Order size relative to liquidity →</th>
+<th>Small, liquid stock</th>
+<th>Large, illiquid stock</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Low</strong></td>
+<td><strong>Scheduled algorithm (VWAP, TWAP)</strong><br>Trade along
+with the volume to keep impact low.</td>
+<td><strong>Liquidity-seeking algorithm, dark pools, high-touch
+broker</strong><br>Hunt patiently for hidden liquidity.</td>
+</tr>
+<tr class="even">
+<td><strong>High</strong></td>
+<td><strong>Arrival-price (implementation shortfall)
+algorithm</strong><br>Alpha decays fast: trade early and accept some
+impact.</td>
+<td><strong>Broker risk trade (principal)</strong><br>Certainty of
+execution now, at a higher explicit cost.</td>
+</tr>
+</tbody>
+</table>
+<p class="ghook"><b>Hook:</b> Patience buys lower market impact; urgency buys certainty of execution.</p>
+
+</div>
+
+<div class="grid2">
+
+<p><strong>Options for a direction and a volatility view</strong> ·
+<span class="gq">Buy premium or sell it?</span> <span class="gs">Notes
+6.2</span></p>
+<table>
+<thead>
+<tr class="header">
+<th>Direction ↓ · Volatility view →</th>
+<th>Volatility to rise: own options</th>
+<th>Volatility to fall: sell options</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Bullish</strong></td>
+<td><strong>Buy calls · bull call spread</strong><br>Pay a premium.</td>
+<td><strong>Sell puts · bull put spread · covered
+call</strong><br>Collect a premium.</td>
+</tr>
+<tr class="even">
+<td><strong>Bearish</strong></td>
+<td><strong>Buy puts · bear put spread</strong><br>Pay a premium.</td>
+<td><strong>Sell calls · bear call spread</strong><br>Collect a
+premium.</td>
+</tr>
+</tbody>
+</table>
+<p class="ghook"><b>Hook:</b> No direction view: a big move expected → long straddle; stable now but volatility rising later → calendar spread.</p>
+
+</div>
+
+<div class="grid2">
+
+<p><strong>The four vertical spreads</strong> · <span class="gq">Which
+legs, which premium, which breakeven?</span> <span class="gs">Notes
+6.2</span></p>
+<table>
+<thead>
+<tr class="header">
+<th>Direction ↓ · Built with →</th>
+<th>Calls</th>
+<th>Puts</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Bullish</strong></td>
+<td><strong>Bull call: long <span class="math inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.8333em; vertical-align: -0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0785em;">X</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3283em;"><span class="" style="top: -2.55em; margin-left: -0.0785em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">L</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.15em;"><span class=""></span></span></span></span></span></span></span></span></span></span>, short
+<span class="math inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.8333em; vertical-align: -0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0785em;">X</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3283em;"><span class="" style="top: -2.55em; margin-left: -0.0785em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right: 0.0813em;">H</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.15em;"><span class=""></span></span></span></span></span></span></span></span></span></span></strong><br>Pay the net premium.
+Breakeven = <span class="math inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.8333em; vertical-align: -0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0785em;">X</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3283em;"><span class="" style="top: -2.55em; margin-left: -0.0785em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">L</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.15em;"><span class=""></span></span></span></span></span></span></span></span></span></span> + net.</td>
+<td><strong>Bull put: long <span class="math inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.8333em; vertical-align: -0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0785em;">X</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3283em;"><span class="" style="top: -2.55em; margin-left: -0.0785em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">L</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.15em;"><span class=""></span></span></span></span></span></span></span></span></span></span>, short
+<span class="math inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.8333em; vertical-align: -0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0785em;">X</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3283em;"><span class="" style="top: -2.55em; margin-left: -0.0785em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right: 0.0813em;">H</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.15em;"><span class=""></span></span></span></span></span></span></span></span></span></span></strong><br>Receive the net
+premium. Breakeven = <span class="math inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.8333em; vertical-align: -0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0785em;">X</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3283em;"><span class="" style="top: -2.55em; margin-left: -0.0785em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right: 0.0813em;">H</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.15em;"><span class=""></span></span></span></span></span></span></span></span></span></span> − net.</td>
+</tr>
+<tr class="even">
+<td><strong>Bearish</strong></td>
+<td><strong>Bear call: short <span class="math inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.8333em; vertical-align: -0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0785em;">X</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3283em;"><span class="" style="top: -2.55em; margin-left: -0.0785em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">L</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.15em;"><span class=""></span></span></span></span></span></span></span></span></span></span>, long
+<span class="math inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.8333em; vertical-align: -0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0785em;">X</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3283em;"><span class="" style="top: -2.55em; margin-left: -0.0785em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right: 0.0813em;">H</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.15em;"><span class=""></span></span></span></span></span></span></span></span></span></span></strong><br>Receive the net
+premium. Breakeven = <span class="math inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.8333em; vertical-align: -0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0785em;">X</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3283em;"><span class="" style="top: -2.55em; margin-left: -0.0785em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">L</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.15em;"><span class=""></span></span></span></span></span></span></span></span></span></span> + net.</td>
+<td><strong>Bear put: long <span class="math inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.8333em; vertical-align: -0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0785em;">X</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3283em;"><span class="" style="top: -2.55em; margin-left: -0.0785em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right: 0.0813em;">H</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.15em;"><span class=""></span></span></span></span></span></span></span></span></span></span>, short
+<span class="math inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.8333em; vertical-align: -0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0785em;">X</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3283em;"><span class="" style="top: -2.55em; margin-left: -0.0785em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">L</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.15em;"><span class=""></span></span></span></span></span></span></span></span></span></span></strong><br>Pay the net premium.
+Breakeven = <span class="math inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.8333em; vertical-align: -0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0785em;">X</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3283em;"><span class="" style="top: -2.55em; margin-left: -0.0785em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right: 0.0813em;">H</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.15em;"><span class=""></span></span></span></span></span></span></span></span></span></span> − net.</td>
+</tr>
+</tbody>
+</table>
+<p class="ghook"><b>Hook:</b> Call spreads break even at the low strike + net premium; put spreads at the high strike − net premium. Max gain + max loss = the gap between the strikes.</p>
+
+</div>
+
+<div class="grid2">
+
+<p><strong>Roll yield on a currency forward</strong> ·
+<span class="gq">Do you earn or pay to roll the forward?</span>
+<span class="gs">Notes 6.7</span></p>
+<table>
+<thead>
+<tr class="header">
+<th>You ↓ · The foreign currency trades at a forward →</th>
+<th>Premium: its interest rate is lower</th>
+<th>Discount: its interest rate is higher</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Sell it forward (hedging a foreign asset)</strong></td>
+<td><strong>Positive roll yield</strong><br>You sell forward above
+spot.</td>
+<td><strong>Negative roll yield</strong><br>You sell below spot: hedging
+a high-yield currency costs carry.</td>
+</tr>
+<tr class="even">
+<td><strong>Buy it forward</strong></td>
+<td><strong>Negative roll yield</strong><br>You buy forward above
+spot.</td>
+<td><strong>Positive roll yield</strong><br>You buy forward below
+spot.</td>
+</tr>
+</tbody>
+</table>
+<p class="ghook"><b>Hook:</b> The higher-rate currency trades at a forward discount.</p>
+
+</div>
+
+<div class="grid2">
+
+<p><strong>Type I and Type II errors</strong> · <span class="gq">Hiring
+and firing managers.</span> <span class="gs">Notes 7.6</span></p>
+<table>
+<thead>
+<tr class="header">
+<th>The manager ↓ · You →</th>
+<th>Hire or keep</th>
+<th>Don't hire, or fire</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Has skill</strong></td>
+<td><strong>Right call</strong></td>
+<td><strong>Type II error</strong><br>You let the star go.</td>
+</tr>
+<tr class="even">
+<td><strong>Has no skill</strong></td>
+<td><strong>Type I error</strong><br>You included a dud.</td>
+<td><strong>Right call</strong></td>
+</tr>
+</tbody>
+</table>
+<p class="ghook"><b>Hook:</b> "I = Included a dud; II = let the star go."</p>
+
+</div>
+
+
+
+</div><div class="sec t-nt"><h1 id="s34">Reading
 list — stories that bring the formulas to life</h1>
 <blockquote>
 <p>Each item is a real event or book in which one of these formulas
@@ -3227,7 +3650,7 @@ from it with the formula in the third column: a story you have
 calculated stays with you far longer than one you have only read. The
 last column is the Study Notes section.</p>
 </blockquote>
-</div><div class="sec t-nt"><h2 id="s34">Start with these five</h2>
+</div><div class="sec t-nt"><h2 id="s35">Start with these five</h2>
 <table>
 <thead>
 <tr class="header">
@@ -3290,7 +3713,7 @@ hard</td>
 </tr>
 </tbody>
 </table>
-</div><div class="sec t-nt"><h2 id="s35">By topic</h2>
+</div><div class="sec t-nt"><h2 id="s36">By topic</h2>
 <table>
 <thead>
 <tr class="header">
@@ -3372,7 +3795,7 @@ how he found them</td>
 </tr>
 </tbody>
 </table>
-</div><div class="sec t-nt"><h2 id="s36">The papers behind the
+</div><div class="sec t-nt"><h2 id="s37">The papers behind the
 formulas</h2>
 <p>Most of these are short, and reading where a formula came from makes
 it hard to forget.</p>
@@ -3505,7 +3928,7 @@ options on Amsterdam shares</td>
 </tr>
 </tbody>
 </table>
-</div><div class="sec t-nt"><h2 id="s37">More stories</h2>
+</div><div class="sec t-nt"><h2 id="s38">More stories</h2>
 <table>
 <thead>
 <tr class="header">
@@ -3539,7 +3962,7 @@ their risks had a painful year</td>
 </tr>
 </tbody>
 </table>
-</div><div class="sec t-nt"><h2 id="s38">A few minutes a day</h2>
+</div><div class="sec t-nt"><h2 id="s39">A few minutes a day</h2>
 <table>
 <thead>
 <tr class="header">

@@ -19,6 +19,9 @@
 > **Fun side.** Under the harder formulas, a shaded note tells where the formula came from, a
 > surprising fact about it, or why each part of it is there.
 >
+> **Decision grids.** Near the end, the common logic questions (policy mix → curve, view → trade,
+> which algorithm, which spread) are set out as 2×2 tables.
+>
 > **Reading list.** The last section lists real events, books and the original papers in which these formulas decided
 > who made or lost money. Read one when a chapter feels dry.
 
@@ -452,6 +455,169 @@ application chapter and the Asset Manager Code. Use the ethics drill in the Stud
 | Total levered cost | Unlevered cost + extra cost of leverage<br><span class="why">Gives the cost of holding an exposure with leverage as the unlevered cost plus the extra cost of leverage, so that ETFs, futures and swaps can be compared on the same basis.</span> | 6.4 |
 | Extra cost of leverage, ETF | $\left(1 - \dfrac{1}{\text{leverage factor}}\right)\times$ borrowing cost<br><span class="sym">Where: leverage factor = exposure ÷ the investor's own capital</span><br><span class="why">Estimates the extra cost of a levered ETF position as the borrowed share of the exposure, one minus one over the leverage factor, times the borrowing cost.</span><br><span class="fun"><b>Fun side.</b> Why $1 - 1/\text{leverage}$: with leverage of 2 you put up half the exposure and borrow the other half, so $1 - 1/2$ = 50% of the exposure pays the borrowing cost.</span> | 6.4 |
 | Extra cost of leverage, futures or swaps | $\left(1 - \dfrac{1}{\text{leverage factor}}\right)\times$ opportunity cost<br><span class="sym">Where: leverage factor = exposure ÷ the investor's own capital</span><br><span class="why">Estimates the extra cost of leverage through futures or swaps as the same borrowed share times the opportunity cost of cash, because the financing rate is built into the derivative's price.</span> | 6.4 |
+
+<div class="pagebreak"></div>
+
+# Decision grids — the common logic questions as 2×2 tables
+
+> Each grid answers one recurring "view → decision" question. Read the row, read the column, and the
+> cell is the answer with its reason. The hook under each grid is the one line to remember.
+
+<div class="grid2">
+
+**Policy mix → yield curve** · <span class="gq">What shape will the curve take?</span> <span class="gs">Notes 3.7</span>
+
+| Fiscal policy ↓ · Monetary policy → | Loose | Tight |
+| --- | --- | --- |
+| **Loose** | **Steep curve**<br>Low short rates; deficits and inflation push the long end up. | **High rates, flat curve**<br>The central bank lifts the short end; deficits keep the long end high. |
+| **Tight** | **Moderately steep curve**<br>Low short rates, but little pressure on the long end. | **Inverted curve**<br>High short rates while weak growth and low inflation pull long yields down. |
+
+<p class="ghook"><b>Hook:</b> Monetary policy moves the short end; fiscal policy and inflation move the long end.</p>
+
+</div>
+
+<div class="grid2">
+
+**How wide should the rebalancing band be?** · <span class="gq">Weigh what trading costs against what drift costs.</span> <span class="gs">Notes 3.13</span>
+
+| Cost of rebalancing ↓ · Cost of drifting → | Low: high risk tolerance, high correlation, low volatility | High: low risk tolerance, low correlation, high volatility |
+| --- | --- | --- |
+| **Low: cheap, liquid, tax-exempt** | **Middle**<br>Cheap to trade, but little need: judge which side is stronger. | **Narrowest band**<br>Trading is cheap and drift is dangerous. |
+| **High: costly, illiquid, taxable** | **Widest band**<br>Trading is costly and drift does little harm. Taxable: range ÷ (1 − t). | **Middle**<br>A real trade-off: costs push wider, risk pushes narrower. |
+
+<p class="ghook"><b>Hook:</b> "TRiCk widens, Vol narrows": transaction costs, risk tolerance and correlation widen; volatility narrows.</p>
+
+</div>
+
+<div class="grid2">
+
+**Surplus and rate moves** · <span class="gq">Hedging ratio = BPV of assets ÷ BPV of liabilities. What happens to the surplus?</span> <span class="gs">Notes 3.10</span>
+
+| Hedging ratio ↓ · Rates → | Fall | Rise |
+| --- | --- | --- |
+| **Below 1** | **Surplus falls**<br>Liabilities gain more value than the assets. | **Surplus rises**<br>Liabilities lose more value than the assets. |
+| **Above 1** | **Surplus rises**<br>Assets gain more value than the liabilities. | **Surplus falls**<br>Assets lose more value than the liabilities. |
+
+<p class="ghook"><b>Hook:</b> Below 1, falling rates hurt. A ratio of 1 leaves the surplus immune to small parallel moves.</p>
+
+</div>
+
+<div class="grid2">
+
+**Change duration with an overlay** · <span class="gq">Which derivative position moves duration the way you want?</span> <span class="gs">Notes 4.6</span>
+
+| You want duration to ↓ · Using → | Bond futures | Interest rate swaps |
+| --- | --- | --- |
+| **Go up** | **Buy futures**<br>Contracts = BPV gap ÷ futures BPV, where futures BPV = BPV of the CTD ÷ CF. | **Receive fixed**<br>Acts like owning a bond. Notional = BPV gap ÷ swap BPV per unit of notional. |
+| **Go down** | **Sell futures**<br>Same formula; the BPV gap is negative. | **Pay fixed**<br>Acts like being short a bond. |
+
+<p class="ghook"><b>Hook:</b> Receive fixed = long a bond, gains when rates fall. Pay fixed = short a bond, gains when rates rise.</p>
+
+</div>
+
+<div class="grid2">
+
+**Bullet or barbell?** · <span class="gq">Same duration: which structure fits your views?</span> <span class="gs">Notes 4.7</span>
+
+| Curve view ↓ · Rate volatility view → | Volatility up | Volatility down |
+| --- | --- | --- |
+| **Flattening** | **Barbell, with conviction**<br>Both views want convexity and the long end. | **Mixed**<br>The curve view says barbell, but you pay for convexity you don't expect to need. Size by the stronger view. |
+| **Steepening** | **Mixed**<br>The curve view says bullet, the volatility view says barbell. Size by the stronger view. | **Bullet, with conviction**<br>Both views favour giving up convexity for yield. |
+
+<p class="ghook"><b>Hook:</b> Same duration: the barbell has more convexity and usually less yield. Stable upward-sloping curve: ride it. Parallel fall: extend duration.</p>
+
+</div>
+
+<div class="grid2">
+
+**Slope and curvature trades** · <span class="gq">Which bonds do you buy and sell?</span> <span class="gs">Notes 4.7</span>
+
+| Your view is on ↓ · You expect it to → | Rise | Fall |
+| --- | --- | --- |
+| **Slope = long − short yield** | **Steepener**<br>Buy the short end, sell the long end, duration-neutral. | **Flattener**<br>Buy the long end, sell the short end, duration-neutral. |
+| **Butterfly = −short + 2 × middle − long** | **Buy the wings, sell the body**<br>The middle cheapens relative to the wings. | **Buy the body, sell the wings**<br>The middle richens relative to the wings. |
+
+<p class="ghook"><b>Hook:</b> Buy the part of the curve whose yield you expect to fall relative to the rest; sell the part you expect to cheapen.</p>
+
+</div>
+
+<div class="grid2">
+
+**Active share vs active risk** · <span class="gq">What kind of active manager is this?</span> <span class="gs">Notes 5.5</span>
+
+| Active share ↓ · Active risk → | Low | High |
+| --- | --- | --- |
+| **Low** | **Closet indexer**<br>Index-like portfolio, active fees. | **Factor bets**<br>Holdings close to the benchmark, but large sector or factor tilts. |
+| **High** | **Diversified stock picker**<br>Many stock bets that partly cancel. | **Concentrated stock picker**<br>A few large, distinct bets. |
+
+<p class="ghook"><b>Hook:</b> Active share measures the holdings difference; active risk measures the return difference.</p>
+
+</div>
+
+<div class="grid2">
+
+**Which way to trade the order?** · <span class="gq">Match the execution method to urgency and liquidity.</span> <span class="gs">Notes 5.9</span>
+
+| Urgency ↓ · Order size relative to liquidity → | Small, liquid stock | Large, illiquid stock |
+| --- | --- | --- |
+| **Low** | **Scheduled algorithm (VWAP, TWAP)**<br>Trade along with the volume to keep impact low. | **Liquidity-seeking algorithm, dark pools, high-touch broker**<br>Hunt patiently for hidden liquidity. |
+| **High** | **Arrival-price (implementation shortfall) algorithm**<br>Alpha decays fast: trade early and accept some impact. | **Broker risk trade (principal)**<br>Certainty of execution now, at a higher explicit cost. |
+
+<p class="ghook"><b>Hook:</b> Patience buys lower market impact; urgency buys certainty of execution.</p>
+
+</div>
+
+<div class="grid2">
+
+**Options for a direction and a volatility view** · <span class="gq">Buy premium or sell it?</span> <span class="gs">Notes 6.2</span>
+
+| Direction ↓ · Volatility view → | Volatility to rise: own options | Volatility to fall: sell options |
+| --- | --- | --- |
+| **Bullish** | **Buy calls · bull call spread**<br>Pay a premium. | **Sell puts · bull put spread · covered call**<br>Collect a premium. |
+| **Bearish** | **Buy puts · bear put spread**<br>Pay a premium. | **Sell calls · bear call spread**<br>Collect a premium. |
+
+<p class="ghook"><b>Hook:</b> No direction view: a big move expected → long straddle; stable now but volatility rising later → calendar spread.</p>
+
+</div>
+
+<div class="grid2">
+
+**The four vertical spreads** · <span class="gq">Which legs, which premium, which breakeven?</span> <span class="gs">Notes 6.2</span>
+
+| Direction ↓ · Built with → | Calls | Puts |
+| --- | --- | --- |
+| **Bullish** | **Bull call: long $X_L$, short $X_H$**<br>Pay the net premium. Breakeven = $X_L$ + net. | **Bull put: long $X_L$, short $X_H$**<br>Receive the net premium. Breakeven = $X_H$ − net. |
+| **Bearish** | **Bear call: short $X_L$, long $X_H$**<br>Receive the net premium. Breakeven = $X_L$ + net. | **Bear put: long $X_H$, short $X_L$**<br>Pay the net premium. Breakeven = $X_H$ − net. |
+
+<p class="ghook"><b>Hook:</b> Call spreads break even at the low strike + net premium; put spreads at the high strike − net premium. Max gain + max loss = the gap between the strikes.</p>
+
+</div>
+
+<div class="grid2">
+
+**Roll yield on a currency forward** · <span class="gq">Do you earn or pay to roll the forward?</span> <span class="gs">Notes 6.7</span>
+
+| You ↓ · The foreign currency trades at a forward → | Premium: its interest rate is lower | Discount: its interest rate is higher |
+| --- | --- | --- |
+| **Sell it forward (hedging a foreign asset)** | **Positive roll yield**<br>You sell forward above spot. | **Negative roll yield**<br>You sell below spot: hedging a high-yield currency costs carry. |
+| **Buy it forward** | **Negative roll yield**<br>You buy forward above spot. | **Positive roll yield**<br>You buy forward below spot. |
+
+<p class="ghook"><b>Hook:</b> The higher-rate currency trades at a forward discount.</p>
+
+</div>
+
+<div class="grid2">
+
+**Type I and Type II errors** · <span class="gq">Hiring and firing managers.</span> <span class="gs">Notes 7.6</span>
+
+| The manager ↓ · You → | Hire or keep | Don't hire, or fire |
+| --- | --- | --- |
+| **Has skill** | **Right call** | **Type II error**<br>You let the star go. |
+| **Has no skill** | **Type I error**<br>You included a dud. | **Right call** |
+
+<p class="ghook"><b>Hook:</b> "I = Included a dud; II = let the star go."</p>
+
+</div>
 
 <div class="pagebreak"></div>
 

@@ -497,7 +497,7 @@ function methodPage() {
 <li>Still stuck after a minute: write what you have, flag the question and move on. Marks are given for method.</li>
 </ol>
 <h3>What is in this pack</h3>
-<p>An atlas of the 36 objects, six walks to read aloud, the six maps, a stem decoder, six worked stems, the eight formula families, a page of look-alikes and the Fun side pages (a ★ on a map points to one). Then the practice sheets: a route drill, and two levels of recall sheets in the same shapes as the maps. Book 5 has no formulas, so its staircase holds the Standards.</p>
+<p>An atlas of the 36 objects, six walks to read aloud, the six maps, a stem decoder, six worked stems, the eight formula families, a page of look-alikes, two pages of 2×2 decision grids and the Fun side pages (a ★ on a map points to one). Then the practice sheets: a route drill, and two levels of recall sheets in the same shapes as the maps. Book 5 has no formulas, so its staircase holds the Standards.</p>
 <p class="fine">Scope: 2027 Level III core and Portfolio Management pathway. Private wealth formulas are not included. The exam is computer-based; scratch material is supplied by the test centre, so check its rules and do not plan on writing anything before the session starts. Personal study notes; check them against the official curriculum.</p>
 </div></div></div>`;
 }
@@ -539,6 +539,34 @@ const TWINS = [
 function twinsPage() {
   const cell = t => `<div class="twin"><h4>${esc(t[0])}</h4><p>${rich(t[1])}</p><p class="tell"><b>Tell them apart:</b> ${rich(t[2])}</p></div>`;
   return `<div class="page extra twins"><h1>Look-alikes <small>formulas that get swapped under pressure, and the one thing that separates them</small></h1><div class="grid">${TWINS.map(cell).join('')}</div></div>`;
+}
+
+// The common logic questions as 2x2 grids, shared with the Formulas by Chapter sheet:
+// [book, notes section, title, question, row axis, column axis, [rows], [cols], [[cell, cell], [cell, cell]], hook]; cell = [headline, why].
+const GRIDS = [
+  [1, "3.7", "Policy mix → yield curve", "What shape will the curve take?", "Fiscal policy", "Monetary policy", ["Loose", "Tight"], ["Loose", "Tight"], [[["Steep curve", "Low short rates; deficits and inflation push the long end up."], ["High rates, flat curve", "The central bank lifts the short end; deficits keep the long end high."]], [["Moderately steep curve", "Low short rates, but little pressure on the long end."], ["Inverted curve", "High short rates while weak growth and low inflation pull long yields down."]]], "Monetary policy moves the short end; fiscal policy and inflation move the long end."],
+  [1, "3.13", "How wide should the rebalancing band be?", "Weigh what trading costs against what drift costs.", "Cost of rebalancing", "Cost of drifting", ["Low: cheap, liquid, tax-exempt", "High: costly, illiquid, taxable"], ["Low: high risk tolerance, high correlation, low volatility", "High: low risk tolerance, low correlation, high volatility"], [[["Middle", "Cheap to trade, but little need: judge which side is stronger."], ["Narrowest band", "Trading is cheap and drift is dangerous."]], [["Widest band", "Trading is costly and drift does little harm. Taxable: range ÷ (1 − t)."], ["Middle", "A real trade-off: costs push wider, risk pushes narrower."]]], "\"TRiCk widens, Vol narrows\": transaction costs, risk tolerance and correlation widen; volatility narrows."],
+  [1, "3.10", "Surplus and rate moves", "Hedging ratio = BPV of assets ÷ BPV of liabilities. What happens to the surplus?", "Hedging ratio", "Rates", ["Below 1", "Above 1"], ["Fall", "Rise"], [[["Surplus falls", "Liabilities gain more value than the assets."], ["Surplus rises", "Liabilities lose more value than the assets."]], [["Surplus rises", "Assets gain more value than the liabilities."], ["Surplus falls", "Assets lose more value than the liabilities."]]], "Below 1, falling rates hurt. A ratio of 1 leaves the surplus immune to small parallel moves."],
+  [6, "4.6", "Change duration with an overlay", "Which derivative position moves duration the way you want?", "You want duration to", "Using", ["Go up", "Go down"], ["Bond futures", "Interest rate swaps"], [[["Buy futures", "Contracts = BPV gap ÷ futures BPV, where futures BPV = BPV of the CTD ÷ CF."], ["Receive fixed", "Acts like owning a bond. Notional = BPV gap ÷ swap BPV per unit of notional."]], [["Sell futures", "Same formula; the BPV gap is negative."], ["Pay fixed", "Acts like being short a bond."]]], "Receive fixed = long a bond, gains when rates fall. Pay fixed = short a bond, gains when rates rise."],
+  [6, "4.7", "Bullet or barbell?", "Same duration: which structure fits your views?", "Curve view", "Rate volatility view", ["Flattening", "Steepening"], ["Volatility up", "Volatility down"], [[["Barbell, with conviction", "Both views want convexity and the long end."], ["Mixed", "The curve view says barbell, but you pay for convexity you don't expect to need. Size by the stronger view."]], [["Mixed", "The curve view says bullet, the volatility view says barbell. Size by the stronger view."], ["Bullet, with conviction", "Both views favour giving up convexity for yield."]]], "Same duration: the barbell has more convexity and usually less yield. Stable upward-sloping curve: ride it. Parallel fall: extend duration."],
+  [6, "4.7", "Slope and curvature trades", "Which bonds do you buy and sell?", "Your view is on", "You expect it to", ["Slope = long − short yield", "Butterfly = −short + 2 × middle − long"], ["Rise", "Fall"], [[["Steepener", "Buy the short end, sell the long end, duration-neutral."], ["Flattener", "Buy the long end, sell the short end, duration-neutral."]], [["Buy the wings, sell the body", "The middle cheapens relative to the wings."], ["Buy the body, sell the wings", "The middle richens relative to the wings."]]], "Buy the part of the curve whose yield you expect to fall relative to the rest; sell the part you expect to cheapen."],
+  [6, "5.5", "Active share vs active risk", "What kind of active manager is this?", "Active share", "Active risk", ["Low", "High"], ["Low", "High"], [[["Closet indexer", "Index-like portfolio, active fees."], ["Factor bets", "Holdings close to the benchmark, but large sector or factor tilts."]], [["Diversified stock picker", "Many stock bets that partly cancel."], ["Concentrated stock picker", "A few large, distinct bets."]]], "Active share measures the holdings difference; active risk measures the return difference."],
+  [6, "5.9", "Which way to trade the order?", "Match the execution method to urgency and liquidity.", "Urgency", "Order size relative to liquidity", ["Low", "High"], ["Small, liquid stock", "Large, illiquid stock"], [[["Scheduled algorithm (VWAP, TWAP)", "Trade along with the volume to keep impact low."], ["Liquidity-seeking algorithm, dark pools, high-touch broker", "Hunt patiently for hidden liquidity."]], [["Arrival-price (implementation shortfall) algorithm", "Alpha decays fast: trade early and accept some impact."], ["Broker risk trade (principal)", "Certainty of execution now, at a higher explicit cost."]]], "Patience buys lower market impact; urgency buys certainty of execution."],
+  [4, "6.2", "Options for a direction and a volatility view", "Buy premium or sell it?", "Direction", "Volatility view", ["Bullish", "Bearish"], ["Volatility to rise: own options", "Volatility to fall: sell options"], [[["Buy calls · bull call spread", "Pay a premium."], ["Sell puts · bull put spread · covered call", "Collect a premium."]], [["Buy puts · bear put spread", "Pay a premium."], ["Sell calls · bear call spread", "Collect a premium."]]], "No direction view: a big move expected → long straddle; stable now but volatility rising later → calendar spread."],
+  [4, "6.2", "The four vertical spreads", "Which legs, which premium, which breakeven?", "Direction", "Built with", ["Bullish", "Bearish"], ["Calls", "Puts"], [[["Bull call: long $X_L$, short $X_H$", "Pay the net premium. Breakeven = $X_L$ + net."], ["Bull put: long $X_L$, short $X_H$", "Receive the net premium. Breakeven = $X_H$ − net."]], [["Bear call: short $X_L$, long $X_H$", "Receive the net premium. Breakeven = $X_L$ + net."], ["Bear put: long $X_H$, short $X_L$", "Pay the net premium. Breakeven = $X_H$ − net."]]], "Call spreads break even at the low strike + net premium; put spreads at the high strike − net premium. Max gain + max loss = the gap between the strikes."],
+  [4, "6.7", "Roll yield on a currency forward", "Do you earn or pay to roll the forward?", "You", "The foreign currency trades at a forward", ["Sell it forward (hedging a foreign asset)", "Buy it forward"], ["Premium: its interest rate is lower", "Discount: its interest rate is higher"], [[["Positive roll yield", "You sell forward above spot."], ["Negative roll yield", "You sell below spot: hedging a high-yield currency costs carry."]], [["Negative roll yield", "You buy forward above spot."], ["Positive roll yield", "You buy forward below spot."]]], "The higher-rate currency trades at a forward discount."],
+  [3, "7.6", "Type I and Type II errors", "Hiring and firing managers.", "The manager", "You", ["Has skill", "Has no skill"], ["Hire or keep", "Don't hire, or fire"], [[["Right call", ""], ["Type II error", "You let the star go."]], [["Type I error", "You included a dud."], ["Right call", ""]]], "\"I = Included a dud; II = let the star go.\""]
+];
+function gridPages() {
+  const one = ([n, sec, title, q, ra, ca, rows, cols, cells, hook]) => {
+    const b = BOOKS.find(k => k.n === n);
+    const td = c => `<td><b>${rich(c[0])}</b>${c[1] ? `<span>${rich(c[1])}</span>` : ''}</td>`;
+    return `<div class="g2" style="--book:${b.colour}"><h4>${esc(title)} <small>notes ${sec}</small></h4><p class="gq">${esc(q)}</p>
+<table><tr><th class="ax"><span>${esc(ra)} ↓</span><span>${esc(ca)} →</span></th><th>${esc(cols[0])}</th><th>${esc(cols[1])}</th></tr>
+${rows.map((r, i) => `<tr><th>${esc(r)}</th>${td(cells[i][0])}${td(cells[i][1])}</tr>`).join('')}</table><p class="gh"><b>Hook:</b> ${rich(hook)}</p></div>`;
+  };
+  const page = (list, i) => `<div class="page extra grids"><h1>Decision grids <small>part ${i + 1} of 2: read the row, read the column, the cell is the answer</small></h1><div class="grid">${list.map(one).join('')}</div></div>`;
+  return page(GRIDS.slice(0, 6), 0) + '\n' + page(GRIDS.slice(6), 1);
 }
 
 // Which notes go on which Fun side page: [book, first, last + 1] slices, in the order of FUN.
@@ -744,6 +772,17 @@ header { display: flex; align-items: center; gap: 1.6mm; }
 .fn { break-inside: avoid; border-left: 1mm solid #d99a1e; background: #fdf6e3; border-radius: 0 2mm 2mm 0; padding: 1.3mm 2.6mm 1.5mm; margin: 0 0 2.4mm; font-size: 8.3pt; line-height: 1.38; color: #3d2a08; }
 .fn h4 { margin: 0 0 .6mm; font-size: 9.2pt; color: #8a5208; } .fn h4 small { font-weight: normal; font-size: 7pt; color: #8a8983; margin-left: 1mm; letter-spacing: .03em; }
 .fn p { margin: 0; } .fn .katex { font-size: 1em; }
+.grids .grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; gap: 4mm 5mm; height: 176mm; }
+.g2 { border-top: 1.4mm solid var(--book); background: color-mix(in srgb, var(--book) 4%, #fff); border-radius: 0 0 2.5mm 2.5mm; padding: 1.8mm 2.6mm 2mm; display: flex; flex-direction: column; }
+.g2 h4 { margin: 0; font-size: 10pt; color: var(--book); } .g2 h4 small { font-weight: normal; font-size: 7pt; color: #8a8983; margin-left: 1mm; }
+.g2 .gq { margin: .4mm 0 1.4mm; font-size: 7.6pt; color: #52514e; font-style: italic; }
+.g2 table { border-collapse: collapse; width: 100%; table-layout: fixed; flex: 1; }
+.g2 th, .g2 td { border: .3mm solid color-mix(in srgb, var(--book) 30%, #fff); padding: 1mm 1.4mm; vertical-align: top; font-size: 7.3pt; line-height: 1.3; }
+.g2 th { background: color-mix(in srgb, var(--book) 12%, #fff); text-align: left; font-weight: bold; color: #333; }
+.g2 tr > th:first-child { width: 24%; }
+.g2 th.ax { font-weight: normal; font-size: 6.6pt; color: #52514e; } .g2 th.ax span { display: block; }
+.g2 td { background: #fff; } .g2 td b { display: block; color: var(--book); font-size: 7.8pt; margin-bottom: .4mm; } .g2 td span { color: #444; }
+.g2 .gh { margin: 1.2mm 0 0; font-size: 7.2pt; color: #8a3b10; line-height: 1.3; } .g2 .katex { font-size: 1em; }
 /* atlas */
 .atlas .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm 5mm; }
 .scene { border: 1px solid color-mix(in srgb, var(--book) 45%, #fff); border-top: 1.6mm solid var(--book); border-radius: 0 0 3mm 3mm; padding: 2.4mm 4mm 2.6mm; background: color-mix(in srgb, var(--book) 4%, #fff); }
@@ -792,6 +831,7 @@ ${decoderPage(false)}
 ${workedPage()}
 ${familiesPage()}
 ${twinsPage()}
+${gridPages()}
 ${funPages()}
 ${decoderPage(true)}
 ${BOOKS.map(b => mapPage(b, 1)).join('\n')}
@@ -818,5 +858,5 @@ ${BOOKS.map(b => mapPage(b, 2)).join('\n')}
   await browser.close();
   fs.unlinkSync(tmp);
   require('child_process').execFileSync('python3', ['-I', path.join(__dirname, 'bookmarks.py'), OUT], { stdio: 'inherit' });
-  console.log('pages:', 8 + FUN_PAGES.length + BOOKS.length * 3, '| overflow:', over.length ? '\n  ' + over.join('\n  ') : 'none');
+  console.log('pages:', 10 + FUN_PAGES.length + BOOKS.length * 3, '| overflow:', over.length ? '\n  ' + over.join('\n  ') : 'none');
 })();
