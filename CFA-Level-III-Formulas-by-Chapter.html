@@ -117,6 +117,10 @@ td > .why:first-child { margin-top: 0; }
 .sym .katex { font-size: 1em; color: #374151; }
 .sym + br { display: none; }
 .sym + br + .why { margin-top: 4px; }
+.fun { display: block; margin-top: 5px; padding: 3px 7px 4px; font-size: 8pt; line-height: 1.42; color: #5b3a06; background: #fdf6e3; border-left: 2.5px solid #d99a1e; border-radius: 0 4px 4px 0; page-break-inside: avoid; }
+.fun b { color: #a5640a; }
+.fun .katex { font-size: 1em; color: #5b3a06; }
+.why + br { display: none; }
 </style><style>
 :root { color-scheme: light; }
 html { scroll-padding-top: 16px; }
@@ -179,9 +183,12 @@ explains the formula, with its hook, exam cue and worked example.</p>
 <p><strong>Edition.</strong> Your textbook files are the 2026 edition.
 Prep providers report the same chapters for 2027 in every book except
 Ethics.</p>
-<p><strong>Reading list.</strong> The last section lists real events and
-books in which these formulas decided who made or lost money. Read one
-when a chapter feels dry.</p>
+<p><strong>Fun side.</strong> Under the hardest formulas, a shaded note
+tells where the formula came from, a surprising fact about it, or why it
+has the shape it has.</p>
+<p><strong>Reading list.</strong> The last section lists real events,
+books and the original papers in which these formulas decided who made
+or lost money. Read one when a chapter feels dry.</p>
 </blockquote>
 </div><div class="sec t-aa"><h1 id="s1">Book 1 — Asset Allocation</h1>
 </div><div class="sec t-aa"><h2 id="s2">Chapter
@@ -259,7 +266,12 @@ trend GDP growth</span><br><span class="why">Gives the policy rate a
 central bank should target by starting from the neutral real rate plus
 expected inflation and adding half the output gap and half the inflation
 gap, on the premise that policy leans against overheating and
-above-target inflation.</span></td>
+above-target inflation.</span><br><span class="fun"><b>Fun side.</b>
+John Taylor wrote it in 1993 to describe what the Fed had actually been
+doing since 1987, and it fitted strikingly well. Markets now use it to
+say a central bank is "behind the curve", as many said of the Fed in
+2021–22. Read: Taylor, "Discretion versus Policy Rules in Practice"
+(1993).</span></td>
 <td>3.6</td>
 </tr>
 <tr class="odd">
@@ -304,7 +316,12 @@ P/E</span><br><span class="why">Estimates the expected return on
 equities by adding income (dividend yield minus net share issuance),
 nominal earnings growth and the change in the P/E, on the Gordon growth
 idea that return is yield plus growth, extended for buybacks and
-repricing.</span></td>
+repricing.</span><br><span class="fun"><b>Fun side.</b> Published by
+Richard Grinold and Kenneth Kroner at Barclays Global Investors in 2002.
+<span class="math inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6833em;"></span><span class="mord">Δ</span><span class="mord mathnormal" style="margin-right: 0.0576em;">S</span></span></span></span></span> is the sleeper: US companies
+have often handed back more cash through buybacks than through dividends
+since the late 1990s, so the dividend yield alone understates the
+income.</span></td>
 <td>3.2</td>
 </tr>
 <tr class="even">
@@ -347,7 +364,13 @@ markets, from 0 to 1; <span class="math inline"><span class="katex"><span class=
 segmented formula</span><br><span class="why">Estimates the premium for
 a partly integrated market as the integration-weighted average of the
 integrated and segmented premiums plus an illiquidity premium, because
-real markets sit between the two extremes.</span></td>
+real markets sit between the two
+extremes.</span><br><span class="fun"><b>Fun side.</b> From Brian Singer
+and Kevin Terhaar's 1997 monograph for CFA Institute's Research
+Foundation. The neat part: <span class="math inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6667em; vertical-align: -0.0833em;"></span><span class="mord mathnormal" style="margin-right: 0.0359em;">σ</span><span class="mord">×</span></span></span></span></span> global Sharpe sits in both halves, so integration only
+decides whether you multiply by <span class="math inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.625em; vertical-align: -0.1944em;"></span><span class="mord mathnormal">ρ</span></span></span></span></span>.
+An island market is paid for all its risk; a plugged-in one only for the
+risk it shares with the world.</span></td>
 <td>3.3</td>
 </tr>
 <tr class="even">
@@ -410,7 +433,13 @@ variance of reported returns; <span class="math inline"><span class="katex"><spa
 smoothing weight</span><br><span class="why">Recovers the true variance
 of an appraised asset by scaling the reported variance by (1 + λ)/(1 −
 λ), because the smoothing model implies that observed returns understate
-volatility by exactly that factor.</span></td>
+volatility by exactly that factor.</span><br><span class="fun"><b>Fun
+side.</b> Getmansky, Lo and Makarov (2004) showed that funds holding
+illiquid assets report serially correlated returns, the fingerprint of
+smoothing; Cliff Asness later called it "volatility laundering".
+Madoff's almost-never-down returns were the extreme case. The factor
+drops out in one line: take the variance of both sides of the smoothing
+equation and solve.</span></td>
 <td>3.5</td>
 </tr>
 <tr class="even">
@@ -528,7 +557,12 @@ squared; 0.005 = one half, rescaled for inputs in
 percent</span><br><span class="why">Ranks portfolios by subtracting a
 risk penalty of 0.005 times risk aversion times variance from expected
 return, on mean-variance theory in which an investor trades return
-against variance at a personal rate λ.</span></td>
+against variance at a personal rate
+λ.</span><br><span class="fun"><b>Fun side.</b> The 0.005 is just ½ ×
+1/100, there because returns go in as % numbers; with decimals it
+becomes 0.5. <span class="math inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6833em;"></span><span class="mord mathnormal" style="margin-right: 0.109em;">U</span></span></span></span></span> is a certainty
+equivalent: the sure return you would accept instead of the risky
+mix.</span></td>
 <td>3.10</td>
 </tr>
 <tr class="even">
@@ -575,7 +609,12 @@ asset <span class="math inline"><span class="katex"><span class="katex-html" ari
 variance</span><br><span class="why">Sets weights so that each asset's
 weight times its covariance with the portfolio equals one n-th of
 portfolio variance, on the idea that a portfolio is diversified when
-every asset contributes the same risk.</span></td>
+every asset contributes the same
+risk.</span><br><span class="fun"><b>Fun side.</b> Bridgewater built its
+All Weather portfolio on this idea in 1996. Its weak spot showed in
+2022, when stocks and bonds fell together: equal risk only diversifies
+when the risks don't move as one. Read: Bridgewater, "The All Weather
+Story".</span></td>
 <td>3.12</td>
 </tr>
 <tr class="odd">
@@ -705,7 +744,10 @@ proportionally.</span></td>
 weights</span><br><span class="why">Converts concentration into the
 number of equally weighted stocks that would give the same HHI by taking
 its reciprocal, so that an index can be judged by how many names really
-drive it.</span></td>
+drive it.</span><br><span class="fun"><b>Fun side.</b> 1/HHI turns a
+concentration index into a count you can picture: HHI = 0.05 behaves
+like 20 equal-weighted stocks, however many names the portfolio holds.
+Competition authorities use the same index to judge mergers.</span></td>
 <td>5.1</td>
 </tr>
 <tr class="odd">
@@ -843,7 +885,11 @@ not move, which is the carry of the position.</span></td>
 a decimal</span><br><span class="why">Estimates the price effect of the
 manager's yield view as minus modified duration times the yield change
 plus half of convexity times the yield change squared, a second-order
-Taylor approximation of the price-yield curve.</span></td>
+Taylor approximation of the price-yield
+curve.</span><br><span class="fun"><b>Fun side.</b> Convexity is why a
+barbell beats a bullet when yields move a lot, and why it isn't free: a
+barbell usually yields less than a bullet of the same duration. You pay
+for convexity the way you pay for insurance.</span></td>
 <td>4.1</td>
 </tr>
 <tr class="even">
@@ -885,7 +931,11 @@ capital</span><br><span class="why">Gives the return on the equity of a
 leveraged portfolio as the asset return plus debt-to-equity times the
 gap between the asset return and the borrowing cost, on the fact that
 borrowed money earns the asset return but costs the borrowing
-rate.</span></td>
+rate.</span><br><span class="fun"><b>Fun side.</b> Orange County,
+California, 1994: its treasurer borrowed through reverse repos to buy
+more bonds, betting rates would stay low. Rates rose, <span class="math inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.5806em; vertical-align: -0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0278em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3283em;"><span class="" style="top: -2.55em; margin-left: -0.0278em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right: 0.0785em;">I</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.15em;"><span class=""></span></span></span></span></span></span></span></span></span></span> fell below <span class="math inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.5806em; vertical-align: -0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0278em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3283em;"><span class="" style="top: -2.55em; margin-left: -0.0278em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right: 0.0502em;">B</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.15em;"><span class=""></span></span></span></span></span></span></span></span></span></span>, the leverage term turned negative, and
+the county lost more than USD 1.5 billion and filed for
+bankruptcy.</span></td>
 <td>4.3</td>
 </tr>
 <tr class="even">
@@ -964,7 +1014,13 @@ growth rate of the fund's investments; <span class="math inline"><span class="ka
 distributions in year <span class="math inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6151em;"></span><span class="mord mathnormal">t</span></span></span></span></span></span><br><span class="why">Projects a
 private fund's NAV as last year's NAV grown at rate G plus capital
 contributions minus distributions, which is the cash-flow model used to
-plan the liquidity of a commitment programme.</span></td>
+plan the liquidity of a commitment
+programme.</span><br><span class="fun"><b>Fun side.</b> This is the
+Takahashi-Alexander model, built at the Yale endowment to forecast
+capital calls and distributions for its private-equity programme, so
+that it would never become a forced seller. Read: Takahashi and
+Alexander, "Illiquid Alternative Asset Fund Modeling"
+(2002).</span></td>
 <td>8.3</td>
 </tr>
 <tr class="odd">
@@ -1053,7 +1109,11 @@ move.</span></td>
 0 to 1</span><br><span class="why">Blends the constant-growth and
 market-value rules with a weight w, on the idea that a budget should be
 both stable from year to year and tied to what the endowment can
-sustain.</span></td>
+sustain.</span><br><span class="fun"><b>Fun side.</b> Yale's own rule is
+a hybrid: about 80% of last year's spending grown with inflation, plus
+20% of a target rate times market value. The idea goes back to James
+Tobin (1974): an endowment should treat today's and tomorrow's
+generations equally.</span></td>
 <td>8.1</td>
 </tr>
 <tr class="even">
@@ -1065,7 +1125,12 @@ asset yields</span><br><span class="why">Measures how sensitive a bank's
 or insurer's equity is to interest rates as leveraged asset duration
 minus leveraged liability duration scaled by how much liability rates
 move with asset yields, which follows from equity being assets minus
-liabilities.</span></td>
+liabilities.</span><br><span class="fun"><b>Fun side.</b> The US
+savings-and-loan crisis of the 1980s was this formula on a national
+scale: thrifts funded 30-year fixed-rate mortgages with short-term
+deposits, then rates soared. SVB repeated the pattern in 2023. With
+<span class="math inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 1em; vertical-align: -0.25em;"></span><span class="mord mathnormal">A</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right: 0.0576em;">E</span></span></span></span></span> = 10, a 1% fall in assets wipes out
+10% of equity.</span></td>
 <td>8.2</td>
 </tr>
 <tr class="odd">
@@ -1078,7 +1143,11 @@ value; <span class="math inline"><span class="katex"><span class="katex-html" ar
 two</span><br><span class="why">Measures the volatility of equity
 capital from leverage, the volatilities of assets and liabilities and
 their correlation, which is the variance of assets minus liabilities
-expressed per unit of equity.</span></td>
+expressed per unit of equity.</span><br><span class="fun"><b>Fun
+side.</b> Why the minus sign: the bank is long its assets and short its
+liabilities, so when they move together the losses cancel. It is the
+same reason any hedge works, and the same minus sign that makes falling
+correlation narrow a rebalancing band.</span></td>
 <td>8.2</td>
 </tr>
 <tr class="even">
@@ -1116,7 +1185,12 @@ sellers ask.</span></td>
 <td>Buy: <span class="math inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.7278em; vertical-align: -0.0833em;"></span><span class="mord">2</span><span class="mspace" style="margin-right: 0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right: 0.2222em;"></span></span><span class="base"><span class="strut" style="height: 1em; vertical-align: -0.25em;"></span><span class="mopen">(</span><span class="mord text"><span class="mord">trade&nbsp;price</span></span><span class="mspace" style="margin-right: 0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right: 0.2222em;"></span></span><span class="base"><span class="strut" style="height: 1em; vertical-align: -0.25em;"></span><span class="mord text"><span class="mord">midquote</span></span><span class="mclose">)</span></span></span></span></span>. Sell: reverse the
 bracket<br><span class="why">Measures the round-trip cost actually paid
 as twice the distance between the trade price and the midquote, because
-trades can execute inside or outside the quoted spread.</span></td>
+trades can execute inside or outside the quoted
+spread.</span><br><span class="fun"><b>Fun side.</b> In Michael Lewis's
+"Flash Boys", a company spends hundreds of millions of dollars on a
+straighter fibre cable from Chicago to New Jersey to shave a few
+milliseconds, because whoever is fastest earns the spread and everyone
+else pays it.</span></td>
 <td>5.2</td>
 </tr>
 <tr class="odd">
@@ -1205,7 +1279,12 @@ benchmark.</span></td>
 benchmark weight in sector <span class="math inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span></span>; <span class="math inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.8333em; vertical-align: -0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0502em;">B</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3117em;"><span class="" style="top: -2.55em; margin-left: -0.0502em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.15em;"><span class=""></span></span></span></span></span></span></span></span></span></span> = benchmark return of sector <span class="math inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span></span></span><br><span class="why">Measures the
 allocation effect as the weight difference times the sector benchmark
 return itself, the original version in which any overweight of a sector
-with a positive return counts as positive.</span></td>
+with a positive return counts as
+positive.</span><br><span class="fun"><b>Fun side.</b> Brinson, Hood and
+Beebower's 1986 study found that asset allocation explained about 94% of
+the <i>variation</i> in pension funds' returns over time. It is
+endlessly misquoted as "asset allocation explains 94% of returns", which
+is a different claim.</span></td>
 <td>7.1</td>
 </tr>
 <tr class="even">
@@ -1244,7 +1323,10 @@ only the last part reflects skill.</span></td>
 returns</span><br><span class="why">Measures return per unit of total
 risk as excess return over the risk-free rate divided by the standard
 deviation of returns, on the capital market line where total risk is
-what an undiversified investor bears.</span></td>
+what an undiversified investor bears.</span><br><span class="fun"><b>Fun
+side.</b> William Sharpe called it the "reward-to-variability ratio" in
+1966. The name "Sharpe ratio" stuck later, and he wrote it up under that
+name in 1994.</span></td>
 <td>7.3</td>
 </tr>
 <tr class="even">
@@ -1302,7 +1384,10 @@ and is not skill.</span></td>
 deviation</span><br><span class="why">Measures return per unit of
 harmful risk as return over a target rate divided by downside deviation,
 on the view that investors mind only the volatility that falls below
-their target.</span></td>
+their target.</span><br><span class="fun"><b>Fun side.</b> Popularised
+by Frank Sortino (Sortino and van der Meer, "Downside Risk", 1991),
+because investors don't mind upside surprises. Divide by all <span class="math inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6833em;"></span><span class="mord mathnormal" style="margin-right: 0.109em;">N</span></span></span></span></span> periods: dividing only by the bad months
+makes the risk look worse than it is.</span></td>
 <td>7.3</td>
 </tr>
 <tr class="odd">
@@ -1424,7 +1509,11 @@ was invested</span><br><span class="why">Approximates the period return
 without daily valuations as the gain net of cash flows divided by
 beginning value plus day-weighted cash flows, on the assumption that
 each flow earns the return for the part of the period it was
-invested.</span></td>
+invested.</span><br><span class="fun"><b>Fun side.</b> Peter Dietz
+proposed it in 1966 for pension funds, when a true time-weighted return
+meant valuing the portfolio at every cash flow, which nobody could do by
+hand. The weight is a shortcut for "how long was the money
+there?"</span></td>
 <td>7.8</td>
 </tr>
 <tr class="odd">
@@ -1540,7 +1629,12 @@ expiry.</p>
 years</span><br><span class="why">Links the prices of a European call, a
 put, the stock and a bond by stating that stock plus put equals call
 plus the present value of the strike, because both packages have the
-same payoff at expiry and arbitrage forces equal prices.</span></td>
+same payoff at expiry and arbitrage forces equal
+prices.</span><br><span class="fun"><b>Fun side.</b> Options were
+already traded in Amsterdam in the 1680s: Joseph de la Vega's "Confusion
+of Confusions" (1688), the oldest book on stock trading, describes them.
+Parity is pure no-arbitrage: two packages with the same payoff must cost
+the same today.</span></td>
 <td>6.1</td>
 </tr>
 <tr class="even">
@@ -1849,7 +1943,14 @@ achieved.</span></td>
 variance</span><br><span class="why">Pays the difference between
 realised variance and the strike squared times the variance notional,
 where variance notional is vega notional over twice the strike, so that
-the payoff is linear in variance and convex in volatility.</span></td>
+the payoff is linear in variance and convex in
+volatility.</span><br><span class="fun"><b>Fun side.</b> Why divide vega
+notional by <span class="math inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6833em;"></span><span class="mord">2</span><span class="mord mathnormal" style="margin-right: 0.0785em;">X</span></span></span></span></span>: the slope of <span class="math inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.8141em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0785em;">X</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height: 0.8141em;"><span class="" style="top: -3.063em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span> is <span class="math inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6833em;"></span><span class="mord">2</span><span class="mord mathnormal" style="margin-right: 0.0785em;">X</span></span></span></span></span>,
+so near the strike a 1-point move in volatility moves variance by about
+<span class="math inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6833em;"></span><span class="mord">2</span><span class="mord mathnormal" style="margin-right: 0.0785em;">X</span></span></span></span></span>, and <span class="math inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.8333em; vertical-align: -0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.109em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.1514em;"><span class="" style="top: -2.55em; margin-left: -0.109em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right: 0.0359em;">v</span><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight" style="margin-right: 0.0278em;">r</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.15em;"><span class=""></span></span></span></span></span></span></span></span></span></span> = vega ÷ <span class="math inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6833em;"></span><span class="mord">2</span><span class="mord mathnormal" style="margin-right: 0.0785em;">X</span></span></span></span></span> makes that worth about one vega notional.
+The VIX itself is computed from a strip of options that replicates a
+variance swap. For the short side's nightmare, read about "Volmageddon"
+(February 2018).</span></td>
 <td>6.6</td>
 </tr>
 <tr class="even">
@@ -1965,7 +2066,12 @@ forward.</span></td>
 <td>Decision rules, no formula<br><span class="why">Decides whether a
 hedge earns or costs carry by comparing the forward with spot, on the
 basis that a hedger who sells the foreign currency forward gains when it
-trades at a forward premium and loses at a discount.</span></td>
+trades at a forward premium and loses at a
+discount.</span><br><span class="fun"><b>Fun side.</b> The forward
+premium puzzle (Fama, 1984): high-interest currencies have, on average,
+not fallen as much as the forward rate predicts. That is why the carry
+trade tends to pay, until it unwinds all at once, as in August 2024:
+"picking up nickels in front of a steamroller".</span></td>
 <td>6.7, 6.8</td>
 </tr>
 </tbody>
@@ -2116,7 +2222,22 @@ breadth, the number of independent bets a year; <span class="math inline"><span 
 information coefficient times the square root of breadth times active
 risk times the transfer coefficient, on the principle that value added
 grows with skill, the number of independent bets and the freedom to
-implement them.</span></td>
+implement them.</span><br><span class="fun"><b>Fun side.</b> Richard
+Grinold, 1989. The fun is in the numbers: an IC of 0.05 sounds like
+noise, but with 400 independent bets <span class="math inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 1.04em; vertical-align: -0.1328em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.9072em;"><span class="svg-align" style="top: -3em;"><span class="pstrut" style="height: 3em;"></span><span class="mord" style="padding-left: 0.833em;"><span class="mord">400</span></span></span><span class="" style="top: -2.8672em;"><span class="pstrut" style="height: 3em;"></span><span class="hide-tail" style="min-width: 0.853em; height: 1.08em;"><svg width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"></path></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.1328em;"><span class=""></span></span></span></span></span></span></span></span></span> = 20, so the information ratio is
+about 1.0. Skill per bet can be tiny if you have many bets and the
+transfer coefficient lets you act on them.</span></td>
 <td>5.6</td>
 </tr>
 <tr class="odd">
@@ -2125,7 +2246,11 @@ implement them.</span></td>
 benchmark weight of stock <span class="math inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span></span></span><br><span class="why">Measures how
 different a portfolio's holdings are from the benchmark as half the sum
 of absolute weight differences, where 0 is the index and 1 means no
-overlap.</span></td>
+overlap.</span><br><span class="fun"><b>Fun side.</b> Cremers and
+Petajisto (2009) coined it and found many "active" funds with active
+share below 60%: closet indexers charging active fees. The ½ is there
+because every overweight is paid for by an underweight, so each bet
+would otherwise be counted twice.</span></td>
 <td>5.5</td>
 </tr>
 <tr class="even">
@@ -2299,7 +2424,11 @@ assets, liabilities and hedges are matched.</span></td>
 liability from rate changes by requiring that asset value at least
 equals the liability, that durations match and that asset convexity is
 slightly higher, on the basis that price and reinvestment effects then
-offset for parallel shifts.</span></td>
+offset for parallel shifts.</span><br><span class="fun"><b>Fun side.</b>
+Frank Redington, a British actuary, coined "immunization" in 1952 for
+life insurers matching assets to policy promises. Seventy years later
+the 2022 UK pension crisis showed what happens when liability hedging is
+done with leverage.</span></td>
 <td>4.5</td>
 </tr>
 <tr class="even">
@@ -2483,7 +2612,10 @@ changes and, with carry and default loss, the excess spread return.</p>
 exposure</span><br><span class="why">Approximates the credit spread an
 investor needs as the probability of default times the loss given
 default, on the basis that the spread must at least repay the expected
-loss.</span></td>
+loss.</span><br><span class="fun"><b>Fun side.</b> The market's standard
+recovery assumption for senior unsecured debt in CDS pricing is 40%, so
+LGD is 60%: a 1.2% spread then implies roughly a 2% annual chance of
+default.</span></td>
 <td>4.8</td>
 </tr>
 <tr class="even">
@@ -2565,7 +2697,11 @@ note.</span></td>
 spread</span><br><span class="why">Measures credit risk as spread
 duration times the spread, on the evidence that spreads move in
 proportion to their level rather than by the same number of basis
-points.</span></td>
+points.</span><br><span class="fun"><b>Fun side.</b> Introduced by
+Lehman Brothers researchers (Ben Dor, Dynkin and colleagues, 2007) after
+they saw that spreads move in proportion to their level: a 400 bp bond
+tends to widen about four times as many basis points as a 100 bp bond.
+So DTS, not duration alone, measures credit risk.</span></td>
 <td>4.8</td>
 </tr>
 <tr class="odd">
@@ -2700,7 +2836,11 @@ and arrival cost restates the trading part in basis points.</p>
 <td>Paper return − actual return<br><span class="why">Measures the full
 cost of implementing an investment decision as the return of a paper
 portfolio traded at the decision price minus the actual return, on the
-basis that every gap between idea and result is a cost.</span></td>
+basis that every gap between idea and result is a
+cost.</span><br><span class="fun"><b>Fun side.</b> André Perold named it
+in 1988 by comparing a "paper portfolio", which trades instantly at the
+decision price, with the real one. The gap is everything trading really
+costs, including the trades you never made.</span></td>
 <td>5.8</td>
 </tr>
 <tr class="even">
@@ -3005,7 +3145,174 @@ how he found them</td>
 </tr>
 </tbody>
 </table>
-</div><div class="sec t-nt"><h2 id="s36">A few minutes a day</h2>
+</div><div class="sec t-nt"><h2 id="s36">The papers behind the
+formulas</h2>
+<p>Most of these are short, and reading where a formula came from makes
+it hard to forget.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Read</th>
+<th>The story</th>
+<th>Formula it brings to life</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>John Taylor, "Discretion versus Policy Rules in Practice"
+(1993)</strong></td>
+<td>A simple rule written to describe the Fed's past decisions turned
+out to describe them remarkably well, and became the yardstick for every
+central bank since</td>
+<td>Taylor rule</td>
+<td>3.6</td>
+</tr>
+<tr class="even">
+<td><strong>Richard Grinold and Kenneth Kroner, "The Equity Risk
+Premium" (2002)</strong></td>
+<td>Turning a growth model into a forecast of the stock market's return,
+block by block</td>
+<td>Grinold-Kroner</td>
+<td>3.2</td>
+</tr>
+<tr class="odd">
+<td><strong>Brian Singer and Kevin Terhaar, <em>Economic Foundations of
+Capital Market Returns</em> (1997)</strong></td>
+<td>How to price markets that are only partly connected to the rest of
+the world</td>
+<td>Singer-Terhaar</td>
+<td>3.3</td>
+</tr>
+<tr class="even">
+<td><strong>Getmansky, Lo and Makarov, "An Econometric Model of Serial
+Correlation and Illiquidity in Hedge Fund Returns" (2004)</strong></td>
+<td>Why returns on illiquid funds look too smooth, and how to undo
+it</td>
+<td>Smoothed return, true variance</td>
+<td>3.5</td>
+</tr>
+<tr class="odd">
+<td><strong>James Tobin, "What Is Permanent Endowment Income?"
+(1974)</strong></td>
+<td>An economist asks how much an endowment may spend while being fair
+to future generations</td>
+<td>Spending rules</td>
+<td>8.1</td>
+</tr>
+<tr class="even">
+<td><strong>Dean Takahashi and Seth Alexander, "Illiquid Alternative
+Asset Fund Modeling" (2002)</strong></td>
+<td>Yale's investment office shares the model it used to plan capital
+calls</td>
+<td>Private-fund NAV model</td>
+<td>8.3</td>
+</tr>
+<tr class="odd">
+<td><strong>Frank Redington, "Review of the Principles of Life-Office
+Valuations" (1952)</strong></td>
+<td>An actuary invents immunization to protect insurers' promises from
+rate moves</td>
+<td>Immunization</td>
+<td>4.5</td>
+</tr>
+<tr class="even">
+<td><strong>Ben Dor, Dynkin and colleagues, "DTS (Duration Times
+Spread)" (2007)</strong></td>
+<td>Spreads move in proportion to their level, so credit risk needs a
+new measure</td>
+<td>DTS</td>
+<td>4.8</td>
+</tr>
+<tr class="odd">
+<td><strong>Richard Grinold, "The Fundamental Law of Active Management"
+(1989)</strong></td>
+<td>Why many small edges beat one big one</td>
+<td>Fundamental law</td>
+<td>5.6</td>
+</tr>
+<tr class="even">
+<td><strong>Martijn Cremers and Antti Petajisto, "How Active Is Your
+Fund Manager?" (2009)</strong></td>
+<td>A simple measure that exposed closet indexers</td>
+<td>Active share</td>
+<td>5.5</td>
+</tr>
+<tr class="odd">
+<td><strong>Brinson, Hood and Beebower, "Determinants of Portfolio
+Performance" (1986)</strong></td>
+<td>The study behind attribution, and behind a famous misquote about
+asset allocation</td>
+<td>Brinson attribution</td>
+<td>7.1</td>
+</tr>
+<tr class="even">
+<td><strong>William Sharpe, "The Sharpe Ratio" (1994)</strong></td>
+<td>The inventor explains his own ratio, and what it does and doesn't
+measure</td>
+<td>Sharpe ratio, information ratio</td>
+<td>7.3</td>
+</tr>
+<tr class="odd">
+<td><strong>Frank Sortino and Robert van der Meer, "Downside Risk"
+(1991)</strong></td>
+<td>The case for measuring only the risk investors actually fear</td>
+<td>Sortino ratio, downside deviation</td>
+<td>7.3</td>
+</tr>
+<tr class="even">
+<td><strong>Eugene Fama, "Forward and Spot Exchange Rates"
+(1984)</strong></td>
+<td>Forward rates fail to predict currencies the way theory says, which
+is why carry trades pay</td>
+<td>Roll yield, carry trade</td>
+<td>6.7, 6.8</td>
+</tr>
+<tr class="odd">
+<td><strong>Joseph de la Vega, <em>Confusion of Confusions</em>
+(1688)</strong></td>
+<td>The oldest book on stock trading, written as a dialogue, with
+options on Amsterdam shares</td>
+<td>Options and put-call parity</td>
+<td>6.1</td>
+</tr>
+</tbody>
+</table>
+</div><div class="sec t-nt"><h2 id="s37">More stories</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Read</th>
+<th>The story</th>
+<th>Formula it brings to life</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Orange County bankruptcy, December 1994</strong></td>
+<td>A county treasurer borrowed through reverse repos to buy more bonds.
+Rates rose and the county went bankrupt</td>
+<td>Leveraged return when the assets earn less than the loan costs</td>
+<td>4.3</td>
+</tr>
+<tr class="even">
+<td><strong>The US savings-and-loan crisis, 1980s</strong></td>
+<td>Thrifts funded long fixed-rate mortgages with short-term deposits,
+then rates soared</td>
+<td>Duration of bank equity, decades before SVB</td>
+<td>8.2</td>
+</tr>
+<tr class="odd">
+<td><strong>Risk parity in 2022</strong></td>
+<td>Stocks and bonds fell together, and portfolios built on balancing
+their risks had a painful year</td>
+<td>Risk parity, and correlation as the hidden assumption</td>
+<td>3.12</td>
+</tr>
+</tbody>
+</table>
+</div><div class="sec t-nt"><h2 id="s38">A few minutes a day</h2>
 <table>
 <thead>
 <tr class="header">
