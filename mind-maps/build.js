@@ -280,7 +280,7 @@ const KEYS = {
 
 // "Fun side": an origin story or surprising fact for the harder formulas, shared with the Formulas by
 // Chapter sheet. [key '<book>:<leaf name>', title, text]. The leaf gets a star on the map; the notes
-// fill two pages after the look-alikes. A key that matches no leaf stops the build.
+// fill the pages after the look-alikes. '<book>:' means no leaf. A key that matches no leaf stops the build.
 const FUN = [
   ["1:Taylor rule", "Taylor rule", "John Taylor wrote it in 1993 to describe what the Fed had actually been doing since 1987, and it fitted strikingly well. Markets now use it to say a central bank is \"behind the curve\", as many said of the Fed in 2021–22. Read: Taylor, \"Discretion versus Policy Rules in Practice\" (1993)."],
   ["1:Grinold-Kroner", "Grinold-Kroner", "Published by Richard Grinold and Kenneth Kroner at Barclays Global Investors in 2002. $\\Delta S$ is the sleeper: US companies have often handed back more cash through buybacks than through dividends since the late 1990s, so the dividend yield alone understates the income."],
@@ -308,11 +308,61 @@ const FUN = [
   ["6:Price change", "Convexity", "Convexity is why a barbell beats a bullet when yields move a lot, and why it isn't free: a barbell usually yields less than a bullet of the same duration. You pay for convexity the way you pay for insurance."],
   ["6:What the spread repays", "Spread ≈ POD × LGD", "The market's standard recovery assumption for senior unsecured debt in CDS pricing is 40%, so LGD is 60%: a 1.2% spread then implies roughly a 2% annual chance of default."],
   ["6:Risk", "DTS", "Introduced by Lehman Brothers researchers (Ben Dor, Dynkin and colleagues, 2007) after they saw that spreads move in proportion to their level: a 400 bp bond tends to widen about four times as many basis points as a 100 bp bond. So DTS, not duration alone, measures credit risk."],
-  ["6:Implementation shortfall", "Implementation shortfall", "André Perold named it in 1988 by comparing a \"paper portfolio\", which trades instantly at the decision price, with the real one. The gap is everything trading really costs, including the trades you never made."]
+  ["6:Implementation shortfall", "Implementation shortfall", "André Perold named it in 1988 by comparing a \"paper portfolio\", which trades instantly at the decision price, with the real one. The gap is everything trading really costs, including the trades you never made."],
+  ["1:Trend growth", "Trend growth", "Why it adds up: output = hours worked × output per hour, and the growth rate of a product is roughly the sum of the growth rates. The same trick turns every \"multiply\" model in this chapter into an \"add\" model."],
+  ["1:", "Equity market value", "Why these three: profits are GDP × the profit share, and market value is profits × P/E. Take growth rates and the product becomes a sum: GDP growth + change in profit share + change in P/E, plus the dividend yield you collect. Over the very long run only GDP can keep growing; a share of GDP and a P/E cannot rise forever."],
+  ["1:Macro identity", "Macro identity", "Why it must hold: everything produced is consumed, invested, spent by government or exported net ($Y = C + I + G + X - M$), and every income is consumed, saved or taxed ($Y = C + S + T$). Set them equal and $C$ cancels. A trade deficit means someone at home is spending more than they earn."],
+  ["1:Forward exchange rate", "Forward exchange rate", "Why the price currency's rate sits on top: start with one unit of the base currency. Either earn $i_B$ on it, or convert at $S$, earn $i_P$ and lock in converting back at $F$. No arbitrage makes both end in the same place: $F(1 + i_B) = S(1 + i_P)$. Hook: the rate on top belongs to the currency on top of the quote P/B."],
+  ["1:Real estate", "Real estate return", "Why it looks like Grinold-Kroner: cap rate = NOI ÷ value, so value = NOI ÷ cap rate. Return is income (the cap rate) plus growth (NOI growth) plus repricing, and a rising cap rate means a falling value: hence the minus sign."],
+  ["1:", "Break-even inflation", "Why it is not a pure forecast: the nominal bond also pays investors for bearing inflation risk, and the inflation-linked bond may carry a liquidity premium. So the gap is expected inflation plus an inflation risk premium, give or take liquidity. Read it as inflation priced in, not inflation expected."],
+  ["1:Volatility clusters (ARCH)", "ARCH volatility", "Why $\\eta^2$ and not $\\eta$: a surprise of −3% and one of +3% both make tomorrow look riskier, so the shock is squared and its sign disappears. $\\alpha$ keeps the memory of yesterday's variance, which is why big days cluster. The long-run variance $\\gamma / (1 - \\alpha - \\beta)$ is where the forecast settles when no new shocks arrive; it needs $\\alpha + \\beta < 1$."],
+  ["1:", "Counting covariance inputs", "Why $N(N-1)/2$: each pair of assets needs one covariance, and A-with-B is the same as B-with-A. With 100 assets that is 100 + 4,950 = 5,050 numbers to estimate. A three-factor model needs 300 + 6 + 100 = 406. Fewer inputs, fewer estimation errors."],
+  ["1:Surplus return", "Surplus return", "Why divide by assets and not by the surplus: the surplus can be tiny or negative, so a return on it would explode or flip sign. Assets give a stable base, and the numerator still captures what matters: assets have to beat the growth in liabilities."],
+  ["1:Marginal contribution", "Marginal and absolute contribution", "Why beta to the portfolio: adding a little more of an asset changes portfolio risk in proportion to how it moves with the portfolio, not how volatile it is alone. Because the weighted betas add up to 1 ($\\sum w_i \\beta_{i,P} = 1$), the ACTRs add up exactly to $\\sigma_P$: risk splits into parts that sum to the whole."],
+  ["1:After-tax corridor", "After-tax corridor", "Why divide by $(1 - t)$: the government absorbs $t$ of every gain and loss, so a pre-tax drift of $x$ is only $x(1 - t)$ of after-tax risk. To tolerate the same after-tax risk, the band can stretch to $x \\div (1 - t)$."],
+  ["2:Concentration", "HHI", "Why square the weights: squaring makes big positions count far more than small ones. Equal weights across $N$ stocks give $N \\times (1/N)^2 = 1/N$, which is why $1/HHI$ reads as \"how many equal-weighted stocks this behaves like\"."],
+  ["2:Tracking error", "Tracking error", "Why the volatility of the difference, not the difference of volatilities: two portfolios can have exactly the same volatility and still drift apart every month. Tracking error asks how far apart you move, which is what a benchmark-relative client cares about."],
+  ["2:Value of a basis point", "Basis point value", "Why × 0.0001: one basis point is 0.01%, which is 0.0001 as a decimal. MV × modified duration is the money change for a yield move of 1.00, that is 100%, which never happens; 0.0001 scales it down to one basis point."],
+  ["2:Effective duration (options)", "Effective duration", "Why the 2: the price gap $PV_- - PV_+$ spans a move down and a move up, two shifts in total. Dividing by $PV_0$ turns it into a percentage. You reprice the bond rather than use its cash flows because an embedded option changes the cash flows when rates move."],
+  ["2:", "Effective convexity", "Why $PV_- + PV_+ - 2PV_0$: it is how far the average of the two shocked prices sits above today's price. On a straight line that gap is zero. A bond whose price curve bends upwards gains more when yields fall than it loses when they rise; a callable bond can bend the other way."],
+  ["2:+ Rolldown", "Rolldown return", "Why a bond gains with no change in rates: on an upward-sloping curve, a 5-year bond is a 4-year bond a year later, and 4-year yields are lower, so its price rises. You earn that just by holding it while it rolls down the curve."],
+  ["2:Futures leverage", "Futures leverage", "Why notional minus margin: the margin is your own money and the rest of the exposure is effectively borrowed. Margin of 5% of notional gives (100 − 5) ÷ 5 = 19 times borrowed money on top of your own."],
+  ["2:Rebate rate", "Rebate rate", "Why a rebate: the borrower posts cash collateral; the lender invests it and hands back the interest minus a fee for the loan. For a stock everyone wants to short the fee is high, and the rebate can turn negative: the borrower then pays the lender on top of its own collateral."],
+  ["2:", "Cash-flow matching", "Why divide by 1 + coupon: in its final year the longest bond pays its last coupon and its par together, so par × (1 + coupon) must equal the final liability. Then you work backwards year by year, counting the coupons each bond pays into earlier years."],
+  ["2:", "Convexity identity", "Why dispersion appears: convexity is a weighted average of $t(t+1) = t^2 + t$, and the average of $t^2$ equals the average $t$ squared plus the variance of $t$. So two portfolios with the same duration differ in convexity only by how spread out their cash flows are: the barbell's extra convexity in one line."],
+  ["3:Geometric excess", "Geometric excess return", "Why divide by $1 + B$: it compares ending wealth, $(1+R) \\div (1+B) - 1$, which simplifies to $(R - B) \\div (1 + B)$. Unlike $R - B$, it compounds neatly from period to period."],
+  ["3:Sharpe, Treynor", "Treynor ratio", "Why beta and not volatility: for a portfolio that is one piece of a diversified whole, only the market risk it brings survives; its own diversifiable risk washes out. Use Treynor for a slice and Sharpe for the investor's whole portfolio."],
+  ["3:Appraisal ratio", "Appraisal ratio", "Why $\\sigma_\\varepsilon$: alpha is earned by taking risk the market doesn't explain, so it is judged against exactly that risk. The square root strips the market's share out of total variance: $\\sigma_P^2 - \\beta^2\\sigma_M^2$ is what is left."],
+  ["3:Time-weighted return", "Time-weighted return", "Why chain-link sub-periods: each sub-period return is earned on the money actually there, so a client's well- or badly-timed deposit can't flatter or punish the manager. That is why GIPS wants it: the manager is judged on the decisions the manager controls."],
+  ["3:Cash-flow weight", "Cash-flow weight", "Why $CD - D_i$: money arriving on day $D_i$ was invested only for the remaining days of the period. A deposit early in the month counts almost fully; one on the last day hardly at all."],
+  ["4:With a forward", "Put-call-forward parity", "Why $F_0 / (1+r)^T$ replaces $S_0$: holding the stock and holding a forward on it end in the same place, and the present value of the forward price is what the stock is worth today (ignoring dividends). Swap one for the other and parity still holds."],
+  ["4:Synthetic long forward", "Synthetic long forward", "Why a long call plus a short put is a forward: at the same strike, at expiry you buy at $X$ whatever happens. Above $X$ you exercise the call; below it you are assigned on the put. That is a forward at price $X$, so it is worth the present value of $F_0 - X$."],
+  ["4:Annualise volatility", "Annualising volatility", "Why a square root: variances of independent periods add up, so variance grows with time and volatility with the square root of time. A year's variance is 12 times a month's; its volatility is only $\\sqrt{12} \\approx 3.5$ times."],
+  ["4:Bond futures", "BPV hedge ratio", "Why × CF: the futures price tracks the cheapest-to-deliver bond's price divided by its conversion factor, so one contract's BPV is $BPV_{CTD} \\div CF$. Dividing the BPV gap by that is the same as multiplying by CF."],
+  ["4:Equity futures", "Equity futures needed", "Why $S / F$: $(\\beta_T - \\beta_S) \\times S$ is the beta-weighted money you need to add or remove, and each contract delivers $\\beta_f \\times F$ of it. Divide one by the other and you have the number of contracts."],
+  ["4:Probability of a rate move", "Probability of a rate move", "Why a simple ratio: the futures-implied rate is a probability-weighted average of \"no change\" and \"change\". Implied = current + $p$ × size of the move, so $p$ = (implied − current) ÷ size."],
+  ["4:", "Futures quoted as 100 − rate", "Why 100 minus the rate: so the contract behaves like a bond, with its price falling when rates rise. Traders can then apply the same instincts to rate futures as to bonds."],
+  ["4:Variance swap payoff", "Blended variance", "Why blend variances, not volatilities: variance adds across time; volatility doesn't. Half a year at 12 and half at 20 gives a variance of 272, a volatility of about 16.5, above the 16 you get by averaging the volatilities."],
+  ["4:Risk", "Domestic-currency variance", "Why it looks like a two-asset portfolio: the domestic return is roughly the asset return plus the currency return, a portfolio with weights of 1 and 1. So the variance is the two variances plus 2 × covariance. When the currency tends to rise as the asset falls ($\\rho < 0$), the currency is a natural hedge."],
+  ["4:", "Risk-free foreign asset", "Why × $(1 + R_{FC})$: a foreign bill carries no risk in its own currency, so all the risk is the exchange rate, applied to the grown amount you convert home."],
+  ["4:Hedge ratio", "Minimum-variance hedge ratio", "Why Cov ÷ Var: it is a regression slope, the beta of your domestic-currency return on the currency return. The hedge that removes the most variance offsets exactly that beta, so it can be more or less than 100%."],
+  ["6:", "Active return by holdings", "Why only the active weights: the benchmark weights earn the benchmark return, which cancels in $R_P - R_B$. Only the bets, the overweights and underweights, can make or lose money against the benchmark."],
+  ["6:With leverage", "Leveraged geometric return", "Why $-\\tfrac12(k\\sigma)^2$: compound return ≈ arithmetic return − ½ variance (volatility drag), and leverage multiplies volatility by $k$, so the drag grows with $k^2$. Push leverage far enough and the compound return falls even while the arithmetic return keeps rising."],
+  ["6:", "Turnover", "Why the smaller of purchases and sales: new money coming in forces purchases that aren't really trading decisions. Taking the minimum counts only the money actually switched from one holding to another."],
+  ["6:Butterfly spread", "Butterfly spread", "Why 2 on the middle: it measures curvature, how far the middle yield sits above the straight line between the wings. On a perfectly straight curve, 2 × middle = short + long and the butterfly is zero."],
+  ["6:Non-parallel move", "Key rate duration", "Why they add up: shift every key rate by the same amount and you have a parallel shift, so the key rate durations sum to effective duration. Each one tells you where along the curve the risk lives."],
+  ["6:Price effect", "Price change from DTS", "Why it equals $-SD \\times \\Delta s$: $DTS \\times \\%\\Delta s = SD \\times s \\times (\\Delta s \\div s) = SD \\times \\Delta s$. DTS just lets you think in proportional moves, which is how spreads actually behave."],
+  ["6:Excess spread return", "Excess spread return", "Why three parts: you earn the spread for the time held ($s_0 \\times t$), gain or lose as the spread moves ($-$duration × $\\Delta s$), and expect to lose $t \\times POD \\times LGD$ to defaults. It is the shape of any bond return: income, price change, losses."],
+  ["6:", "Bond value at risk", "Why $\\sqrt{\\text{days}}$: yield changes on independent days add in variance, so the move over $n$ days scales with $\\sqrt{n}$, the same root as annualising volatility. $z$ sets the confidence level, for example 1.65 for 95% one-tailed."],
+  ["6:", "CDS upfront premium", "Why an upfront payment: CDS contracts pay standard coupons, such as 100 or 500 bp a year, so they can be traded and netted easily. If the fair spread differs, the gap is settled today as its present value: roughly the spread gap × spread duration."],
+  ["6:", "Arrival cost", "Why Side = ±1: paying above arrival hurts a buyer and selling below it hurts a seller. Multiplying by +1 or −1 makes the cost positive in both cases, so buys and sells can be averaged together."],
+  ["6:", "Market-adjusted cost", "Why subtract β × index cost: if the whole market rose while you were buying, part of your cost was just the market. Taking out the market's move, scaled by the stock's beta, leaves the part the trader is responsible for."],
+  ["6:", "Extra cost of leverage", "Why $1 - 1/\\text{leverage}$: with leverage of 2 you put up half the exposure and borrow the other half, so $1 - 1/2$ = 50% of the exposure pays the borrowing cost."]
 ];
 { const leafOf = {};
   BOOKS.forEach(b => b.cards.forEach(c => c[4].forEach(l => { leafOf[b.n + ':' + l[0]] = [l, c[0]]; })));
-  FUN.forEach(f => { const hit = leafOf[f[0]]; if (!hit) throw new Error('fun note with no leaf: ' + f[0]); hit[0][3] = true; f.push(hit[1]); }); }
+  FUN.forEach(f => { if (/^\d:$/.test(f[0])) { f.push(''); return; }   // a note for the book, with no leaf on the map
+    const hit = leafOf[f[0]]; if (!hit) throw new Error('fun note with no leaf: ' + f[0]); hit[0][3] = true; f.push(hit[1]); }); }
 
 // ---------- page pieces ----------
 function leaves(c, blank, cols) {
@@ -447,7 +497,7 @@ function methodPage() {
 <li>Still stuck after a minute: write what you have, flag the question and move on. Marks are given for method.</li>
 </ol>
 <h3>What is in this pack</h3>
-<p>An atlas of the 36 objects, six walks to read aloud, the six maps, a stem decoder, six worked stems, the eight formula families, a page of look-alikes and two Fun side pages (a ★ on a map points to one). Then the practice sheets: a route drill, and two levels of recall sheets in the same shapes as the maps. Book 5 has no formulas, so its staircase holds the Standards.</p>
+<p>An atlas of the 36 objects, six walks to read aloud, the six maps, a stem decoder, six worked stems, the eight formula families, a page of look-alikes and the Fun side pages (a ★ on a map points to one). Then the practice sheets: a route drill, and two levels of recall sheets in the same shapes as the maps. Book 5 has no formulas, so its staircase holds the Standards.</p>
 <p class="fine">Scope: 2027 Level III core and Portfolio Management pathway. Private wealth formulas are not included. The exam is computer-based; scratch material is supplied by the test centre, so check its rules and do not plan on writing anything before the session starts. Personal study notes; check them against the official curriculum.</p>
 </div></div></div>`;
 }
@@ -491,12 +541,16 @@ function twinsPage() {
   return `<div class="page extra twins"><h1>Look-alikes <small>formulas that get swapped under pressure, and the one thing that separates them</small></h1><div class="grid">${TWINS.map(cell).join('')}</div></div>`;
 }
 
+// Which notes go on which Fun side page: [book, first, last + 1] slices, in the order of FUN.
+const FUN_PAGES = [[[1, 0, 12]], [[1, 12, 17], [2, 0, 8]], [[2, 8, 17], [3, 0, 4]], [[3, 4, 9], [4, 0, 8]], [[4, 8, 14], [6, 0, 7]], [[6, 7, 19]]];
 function funPages() {
   const byBook = n => FUN.filter(f => f[0].startsWith(n + ':'));
-  const note = f => `<div class="fn"><h4>${esc(f[1])} <small>${esc(f[3].charAt(0) + f[3].slice(1).toLowerCase())}</small></h4><p>${rich(f[2])}</p></div>`;
-  const group = b => byBook(b.n).length ? `<div class="fg" style="--book:${b.colour}"><h3><span class="ic">${b.icons[0]}</span>Book ${b.n} · ${esc(b.nick)}</h3>${byBook(b.n).map(note).join('')}</div>` : '';
-  const pg = (books, part) => `<div class="page extra fun"><h1>Fun side <small>${part}: where the harder formulas came from, and why they look the way they do · ★ on a map points here</small></h1><div class="cols">${BOOKS.filter(b => books.includes(b.n)).map(group).join('')}</div></div>`;
-  return pg([1, 2], 'part 1') + '\n' + pg([3, 4, 5, 6], 'part 2');
+  { const used = FUN_PAGES.flat().reduce((a, [, x, y]) => a + y - x, 0);   // every note placed exactly once
+    if (used !== FUN.length || FUN_PAGES.flat().some(([n, , y]) => y > byBook(n).length)) throw new Error('FUN_PAGES does not cover FUN: ' + used + ' of ' + FUN.length); }
+  const note = f => `<div class="fn"><h4>${esc(f[1])}${f[3] ? ` <small>${esc(f[3].charAt(0) + f[3].slice(1).toLowerCase())}</small>` : ''}</h4><p>${rich(f[2])}</p></div>`;
+  const group = ([n, x, y]) => { const b = BOOKS.find(k => k.n === n);
+    return `<div class="fg" style="--book:${b.colour}"><h3><span class="ic">${b.icons[0]}</span>Book ${n} · ${esc(b.nick)}${x ? ' <small>continued</small>' : ''}</h3>${byBook(n).slice(x, y).map(note).join('')}</div>`; };
+  return FUN_PAGES.map((pg, i) => `<div class="page extra fun"><h1>Fun side <small>part ${i + 1} of ${FUN_PAGES.length}: where the harder formulas came from, and why each part is there · ★ on a map points here</small></h1><div class="cols">${pg.map(group).join('')}</div></div>`).join('\n');
 }
 
 // One short walk through each scene. Read it aloud once a day for a week.
@@ -686,7 +740,7 @@ header { display: flex; align-items: center; gap: 1.6mm; }
 .story p { margin: 0; } .story b { color: var(--book); }
 .star { color: #c98500; font-size: .8em; margin-left: .8mm; vertical-align: .15em; }
 .fun .cols { columns: 3; column-gap: 6mm; column-fill: auto; height: 172mm; }
-.fg { break-inside: auto; } .fg h3 { break-after: avoid; margin: 0 0 1.4mm; font-size: 10.4pt; color: var(--book); border-bottom: .4mm solid var(--book); padding-bottom: .6mm; } .fg h3 .ic { margin-right: 1.4mm; }
+.fg { break-inside: auto; } .fg h3 { break-after: avoid; margin: 0 0 1.4mm; font-size: 10.4pt; color: var(--book); border-bottom: .4mm solid var(--book); padding-bottom: .6mm; } .fg h3 .ic { margin-right: 1.4mm; } .fg h3 small { font-weight: normal; font-size: 7.6pt; color: #8a8983; margin-left: 1.4mm; }
 .fn { break-inside: avoid; border-left: 1mm solid #d99a1e; background: #fdf6e3; border-radius: 0 2mm 2mm 0; padding: 1.3mm 2.6mm 1.5mm; margin: 0 0 2.4mm; font-size: 8.3pt; line-height: 1.38; color: #3d2a08; }
 .fn h4 { margin: 0 0 .6mm; font-size: 9.2pt; color: #8a5208; } .fn h4 small { font-weight: normal; font-size: 7pt; color: #8a8983; margin-left: 1mm; letter-spacing: .03em; }
 .fn p { margin: 0; } .fn .katex { font-size: 1em; }
@@ -764,5 +818,5 @@ ${BOOKS.map(b => mapPage(b, 2)).join('\n')}
   await browser.close();
   fs.unlinkSync(tmp);
   require('child_process').execFileSync('python3', ['-I', path.join(__dirname, 'bookmarks.py'), OUT], { stdio: 'inherit' });
-  console.log('pages:', 10 + BOOKS.length * 3, '| overflow:', over.length ? '\n  ' + over.join('\n  ') : 'none');
+  console.log('pages:', 8 + FUN_PAGES.length + BOOKS.length * 3, '| overflow:', over.length ? '\n  ' + over.join('\n  ') : 'none');
 })();
