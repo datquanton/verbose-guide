@@ -1084,6 +1084,19 @@ A corporate bond trades at a spread of 250 bp with spread duration 4.8. Over one
 
 <div class="grid2">
 
+**Policy mix → level of nominal rates** · <span class="gq">Will nominal rates be high or low?</span> <span class="gs">CME Part 1</span>
+
+| Fiscal policy ↓ · Monetary policy → | Loose | Tight |
+| --- | --- | --- |
+| **Loose** | **High**<br>Deficits push the real rate up; easy money pushes expected inflation up. Both parts rise. | **Either high or low**<br>Deficits push the real rate up; tight money pushes actual and expected inflation down. Opposite directions, so the net effect is ambiguous. |
+| **Tight** | **Either high or low**<br>Little borrowing keeps the real rate down; easy money pushes expected inflation up. Opposite directions. | **Low**<br>Low real rate and low expected inflation. Both parts fall. |
+
+<p class="ghook"><b>Hook:</b> Nominal rate = real rate (fiscal) + expected inflation (monetary). Same direction gives a clear answer; opposite directions give "either". This grid is the LEVEL of rates; the one above is the SLOPE of the curve.</p>
+
+</div>
+
+<div class="grid2">
+
 **How wide should the rebalancing band be?** · <span class="gq">Weigh what trading costs against what drift costs.</span> <span class="gs">Notes 3.13</span>
 
 | Cost of rebalancing ↓ · Cost of drifting → | Low: high risk tolerance, high correlation, low volatility | High: low risk tolerance, low correlation, high volatility |
