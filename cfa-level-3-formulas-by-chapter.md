@@ -76,6 +76,14 @@
 
 </div>
 
+<div class="pagebreak"></div>
+
+**Business cycle and capital markets: who turns first** (CME Part 1, how business cycles affect short- and long-term expectations). The four turn in order: **stocks → long bond yields → short rates → inflation**. Stocks and long yields price the future; short rates follow today's inflation, and inflation reacts last. So in a **slowdown**, short rates are still rising (inflation is still climbing), long yields peak and start to fall (a 10-year yield is roughly the average short rate expected over 10 years, and markets see cuts coming), and stocks fall (lower expected profits, higher discount rate). Low and falling short rates belong to **contraction** and **initial recovery**. Trap: "economy slowing, so rates fall" is true only for long rates.
+
+![Business cycle: who turns first](diagrams/business-cycle.png)
+
+<div class="pagebreak"></div>
+
 ## Chapter 2 · Capital Market Expectations, Part 2: Forecasting Asset Class Returns
 
 | Formula | Expression | Notes |
