@@ -3359,6 +3359,17 @@ hedge ratio when yields on the three do not move together.</span></td>
 </tr>
 </tbody>
 </table>
+<p><strong>Conservative immunization: certainty first.</strong> When the
+client wants to minimize the variance of the realized return over a
+horizon, match Macaulay duration to the horizon first, keep the value of
+the assets at least equal to the liability, then choose the portfolio
+with the lower convexity (cash flows bunched near the horizon, closest
+to a zero-coupon bond). Compare convexity only between portfolios with
+similar durations and cash-flow yields: then lower convexity means lower
+dispersion. Exam answer chain: objective → conservative immunization →
+duration matched → lower convexity → less dispersion → closer to a
+zero-coupon bond → minimum variance.</p>
+<p><img src="diagrams/immunization-conservative.png" alt="Conservative immunization vs taking more risk"></p>
 </div><div class="sec t-pa"><h2 id="s30">Chapter 5 · Yield Curve
 Strategies</h2>
 <table>

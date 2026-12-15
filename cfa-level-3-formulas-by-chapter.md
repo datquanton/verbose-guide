@@ -559,6 +559,10 @@ application chapter and the Asset Manager Code. Use the ethics drill in the Stud
 | Swap notional to close the gap | $\dfrac{BPV_{\text{liability}} - BPV_{\text{asset}}}{BPV_{\text{swap}}/100}$<br><span class="words"><b>In words:</b> Swap notional = (liability BPV − asset BPV) ÷ (swap BPV per 100 of notional ÷ 100).</span><br><span class="sym">Where: $BPV_{\text{swap}}$ = basis point value of the swap per 100 of notional</span><br><span class="why">Finds the receive-fixed swap notional needed as the BPV gap divided by the swap's BPV per 100 of notional, on the same logic as futures with a different instrument.</span> | 4.6 |
 | Hedge balance | Asset BPV × Δyield + hedge BPV × Δyield = liability BPV × Δyield<br><span class="sym">Where: BPV = basis point value; Δyield = change in the yield of the asset, the hedge or the liability</span><br><span class="why">Tests any hedge by requiring that the change in asset value plus the change in hedge value equals the change in liability value for the same yield move, which also shows the hedge ratio when yields on the three do not move together.</span> | 4.6 |
 
+**Conservative immunization: certainty first.** When the client wants to minimize the variance of the realized return over a horizon, match Macaulay duration to the horizon first, keep the value of the assets at least equal to the liability, then choose the portfolio with the lower convexity (cash flows bunched near the horizon, closest to a zero-coupon bond). Compare convexity only between portfolios with similar durations and cash-flow yields: then lower convexity means lower dispersion. Exam answer chain: objective → conservative immunization → duration matched → lower convexity → less dispersion → closer to a zero-coupon bond → minimum variance.
+
+![Conservative immunization vs taking more risk](diagrams/immunization-conservative.png)
+
 ## Chapter 5 · Yield Curve Strategies
 
 | Formula | Expression | Notes |
