@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560" font-family="DejaVu Sans, Arial, sans-serif">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2a78d6"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0a7a2f"/></marker>
+<marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c26a00"/></marker>
+</defs>
+<title>Implementation shortfall: four stops on one line</title>
+<rect width="1000" height="560" fill="#fff"/>
+<text x="30" y="40" font-size="24" font-weight="bold" fill="#1b1b1b">Implementation shortfall: four stops on one line</text>
+<text x="30" y="66" font-size="15" fill="#52514e">Every cost is a gap between two stops. Filled shares take the stairs; unfilled shares take the lift. Example: buy 30,000, fill 20,000.</text>
+
+<!-- timeline -->
+<line x1="80" y1="200" x2="940" y2="200" stroke="#1b1b1b" stroke-width="3"/>
+<g font-size="15" text-anchor="middle">
+  <circle cx="130" cy="200" r="11" fill="#1b1b1b"/>
+  <text x="130" y="140" font-weight="bold" font-size="17">1 · Decision</text><text x="130" y="162" fill="#52514e">PM decides</text><text x="130" y="236" font-weight="bold" font-size="18">Pd = 15.45</text>
+  <circle cx="370" cy="200" r="11" fill="#1b1b1b"/>
+  <text x="370" y="140" font-weight="bold" font-size="17">2 · Arrival</text><text x="370" y="162" fill="#52514e">order reaches the market</text><text x="370" y="236" font-weight="bold" font-size="18">P0 = 15.47</text>
+  <circle cx="610" cy="200" r="11" fill="#1b1b1b"/>
+  <text x="610" y="140" font-weight="bold" font-size="17">3 · Execution</text><text x="610" y="162" fill="#52514e">trader buys 20,000</text><text x="610" y="236" font-weight="bold" font-size="18">p = 15.51</text>
+  <circle cx="860" cy="200" r="11" fill="#1b1b1b"/>
+  <text x="860" y="140" font-weight="bold" font-size="17">4 · End</text><text x="860" y="162" fill="#52514e">order cancelled</text><text x="860" y="236" font-weight="bold" font-size="18">Pn = 15.50</text>
+</g>
+
+<!-- stairs: filled shares -->
+<text x="30" y="290" font-size="16" font-weight="bold" fill="#1b1b1b">Filled 20,000 shares take the stairs</text>
+<line x1="140" y1="320" x2="358" y2="320" stroke="#2a78d6" stroke-width="5" marker-end="url(#ab)"/>
+<text x="250" y="348" font-size="16" font-weight="bold" fill="#2a78d6" text-anchor="middle">DELAY</text>
+<text x="250" y="370" font-size="14" fill="#1b1b1b" text-anchor="middle">20,000 × 0.02 = 400</text>
+<text x="250" y="390" font-size="12.5" fill="#52514e" text-anchor="middle">the desk was slow</text>
+<line x1="382" y1="320" x2="598" y2="320" stroke="#0a7a2f" stroke-width="5" marker-end="url(#ag)"/>
+<text x="490" y="348" font-size="16" font-weight="bold" fill="#0a7a2f" text-anchor="middle">TRADING</text>
+<text x="490" y="370" font-size="14" fill="#1b1b1b" text-anchor="middle">20,000 × 0.04 = 800</text>
+<text x="490" y="390" font-size="12.5" fill="#52514e" text-anchor="middle">the price moved as we bought</text>
+<text x="700" y="326" font-size="14" fill="#52514e">+ fees 20,000 × 0.01 = 200</text>
+
+<!-- lift: unfilled shares -->
+<text x="30" y="440" font-size="16" font-weight="bold" fill="#1b1b1b">Unfilled 10,000 shares take the lift</text>
+<line x1="140" y1="470" x2="848" y2="470" stroke="#c26a00" stroke-width="5" stroke-dasharray="12 6" marker-end="url(#ao)"/>
+<text x="495" y="498" font-size="16" font-weight="bold" fill="#c26a00" text-anchor="middle">OPPORTUNITY</text>
+<text x="495" y="520" font-size="14" fill="#1b1b1b" text-anchor="middle">10,000 × (15.50 − 15.45) = 500 · from the decision all the way to the end</text>
+
+<text x="30" y="550" font-size="14" fill="#1b1b1b"><tspan font-weight="bold">Shortfall = 400 + 800 + 500 + 200 = 1,900</tspan> = paper gain 1,500 − real result (−400). Any other price in the stem is not a stop.</text>
+</svg>
