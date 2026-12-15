@@ -19,6 +19,9 @@
 > **Fun side.** Under the harder formulas, a shaded note tells where the formula came from, a
 > surprising fact about it, or why each part of it is there.
 >
+> **Variable map.** Near the end: what every letter in these formulas means, why it is defined that
+> way, the exam-wording traps, how to rebuild a formula if you blank, and how the formulas connect.
+>
 > **Vignette practice.** Six exam-style cases with three linked calculation questions each, then
 > worked answers.
 >
@@ -475,6 +478,289 @@ application chapter and the Asset Manager Code. Use the ethics drill in the Stud
 | Total levered cost | Unlevered cost + extra cost of leverage<br><span class="why">Gives the cost of holding an exposure with leverage as the unlevered cost plus the extra cost of leverage, so that ETFs, futures and swaps can be compared on the same basis.</span> | 6.4 |
 | Extra cost of leverage, ETF | $\left(1 - \dfrac{1}{\text{leverage factor}}\right)\times$ borrowing cost<br><span class="sym">Where: leverage factor = exposure ÷ the investor's own capital</span><br><span class="why">Estimates the extra cost of a levered ETF position as the borrowed share of the exposure, one minus one over the leverage factor, times the borrowing cost.</span><br><span class="fun"><b>Fun side.</b> Why $1 - 1/\text{leverage}$: with leverage of 2 you put up half the exposure and borrow the other half, so $1 - 1/2$ = 50% of the exposure pays the borrowing cost.</span> | 6.4 |
 | Extra cost of leverage, futures or swaps | $\left(1 - \dfrac{1}{\text{leverage factor}}\right)\times$ opportunity cost<br><span class="sym">Where: leverage factor = exposure ÷ the investor's own capital</span><br><span class="why">Estimates the extra cost of leverage through futures or swaps as the same borrowed share times the opportunity cost of cash, because the financing rate is built into the derivative's price.</span> | 6.4 |
+
+<!-- variable-map:start -->
+
+<div class="pagebreak"></div>
+
+# Variable map — what each letter means
+
+> The variables behind the formulas, in seven families. For each one: **why** it is defined that way, the
+> exam-wording **trap**, and how to rebuild it **if you blank**. Each family ends with the principle that
+> makes its formulas work, how they connect across the curriculum, and three drills. The same map, laid out
+> as a landscape mind map, is CFA-Level-III-Variable-Mind-Map.pdf.
+
+![The variables behind the formulas: seven families](diagrams/variable-map.png)
+
+## 1 · Risk and co-movement
+
+*Variance of a sum: risk adds up in variance.* · Where it lives: Capital market expectations (forecasting volatility and covariances) · asset allocation (optimisation, risk budgeting) · institutional investors (bank equity risk) · currency management · performance evaluation · active equity (active risk).
+
+| Variable | Why it is defined this way | Exam-wording trap | If you blank |
+| --- | ------ | ------ | ----- |
+| $\sigma$<br>**Volatility** | The square root of variance, so it is in % like returns and can sit beside them in a ratio. | The stem gives "volatility" but the formula needs variance (utility, ARCH, variance swaps): square it first. | Check the units: a formula that adds things to $\sigma^2$ wants %². |
+| $\sigma^2$<br>**Variance** | Variances of independent pieces add up, across assets (plus covariance terms) and across time. Volatilities do not. | The smoothing factor $(1+\lambda)/(1-\lambda)$ scales variance; the tax factor $(1-t)$ scales volatility. | "Add in variance, report in volatility." |
+| $\rho$<br>**Correlation** | Covariance rescaled to −1 … +1 so it has no units: $\text{Cov} = \rho\,\sigma_1\sigma_2$. | Higher correlation is good for a bank's equity risk (minus sign) and widens a rebalancing band, but it is bad for diversification. | Plug in $\rho = 1$ and $\rho = 0$ and ask which answer makes sense. |
+| $\beta$<br>**Beta** | Covariance with a reference ÷ the reference's variance: a regression slope. | To the market (Treynor, alpha), to the portfolio (MCTR), of the futures ($\beta_f$), of the stock to the index (market-adjusted cost). | Ask "beta relative to what?" That reference's variance is the denominator. |
+| $TE$<br>**Tracking error** | The volatility of the difference $R_P - R_B$: how far apart you drift from the benchmark. | "Active risk", "tracking risk" and "standard deviation of excess returns" all mean this. It is not $\sigma_P - \sigma_B$. | Two funds with the same volatility can still drift apart every month. |
+| $\sigma_{down}$<br>**Downside deviation** | Counts only shortfalls below the target $r_T$, squared, divided by all $N$ periods. | "Semi-standard deviation", "minimum acceptable return". Dividing by the bad months only overstates risk. | Every period happened, so every period is in $N$. |
+| $\sigma_\varepsilon$<br>**Residual risk** | $\sqrt{\sigma_P^2 - \beta^2\sigma_M^2}$: the risk the market does not explain, the risk alpha is earned on. | "Unsystematic risk", "standard error of the regression", "non-market risk". | Total variance = market part + leftover part. |
+| $\eta$<br>**Surprise (ARCH)** | Last period's return minus what was expected; squared in the model so its sign disappears. | "Good news calms markets" is wrong here: a rally and a crash of the same size give the same forecast. | Calm lowers volatility, not good news. |
+
+<div class="vbig">
+
+**Why the formulas work.** Almost every risk formula is the variance of a sum: $\sigma^2(X \pm Y) = \sigma_X^2 + \sigma_Y^2 \pm 2\rho\,\sigma_X\sigma_Y$. Portfolio variance, return in your own currency, bank equity (a difference, so minus), tracking error (a difference) and rebalancing drift are all this one identity. Volatility is just its square root for reporting.
+
+**How it connects:** Estimate the inputs: ARCH, de-smoothing, factor models → Build the covariance matrix → Optimise and budget risk: MCTR = $\beta \times \sigma_P$ → Hedge: the minimum-variance ratio is a beta → Judge the result: Sharpe, IR, Sortino
+
+**Drills:**
+
+1. Write $\sigma^2(X \pm Y)$ from memory, then show which of the five formulas above each is a special case of: who is X, who is Y, which sign.
+2. Move $\rho$ from −1 to +1 and say aloud what happens to bank equity risk, to a rebalancing band and to a currency hedge ratio.
+3. For each ratio, name the risk the investor cannot diversify away, and you have its denominator.
+
+</div>
+
+## 2 · Weights, leverage and preferences
+
+*Results are weighted sums; leverage is a weight above 1.* · Where it lives: Asset allocation (utility, goals) · fixed income (leverage, repo) · institutional investors (banks and insurers) · capital market expectations (Singer-Terhaar) · active equity (130/30, leverage) · performance attribution.
+
+| Variable | Why it is defined this way | Exam-wording trap | If you blank |
+| --- | ------ | ------ | ----- |
+| $w_i,\ W_i$<br>**Portfolio vs benchmark weight** | Allocation needs the bet $(w_i - W_i)$; selection isolates stock picking at the benchmark weight $W_i$. | Selection uses $W_i$, not $w_i$. Brinson-Fachler subtracts the total benchmark return $B$. | Selection asks: "if I had held the benchmark's weight, what did picking add?" |
+| $M = A/E$<br>**Leverage multiplier** | All the assets move but only equity absorbs it. The liability weight is $M - 1 = L/E$. | The stem gives the "equity capital ratio" $E/A$: invert it. Forgetting the $-1$ on liabilities. | Draw the balance sheet: assets 100, liabilities 90, equity 10. |
+| $V_B / V_E$<br>**Borrowed ÷ equity** | The spread $r_I - r_B$ is earned only on the borrowed money; your own money earns $r_I$. | Using borrowed ÷ assets, or an annual loan rate for a 90-day period. | Own money earns $r_I$; each borrowed unit adds $r_I - r_B$. |
+| $k$<br>**Leverage (compound return)** | Exposure ÷ own capital multiplies return and volatility; the drag $\tfrac12(k\sigma)^2$ grows with $k^2$. | "Compound" or "geometric" return means include the drag; "arithmetic" means leave it out. | Compound ≈ arithmetic − ½ variance. |
+| $\varphi$<br>**Degree of integration** | The weight on the integrated premium; $1 - \varphi$ goes on the segmented one. | The stem gives the degree of segmentation 0.4, so $\varphi$ = 0.6. | $\varphi$ = 1 is a fully global market: only $\rho\sigma$ is paid. |
+| $\lambda$ (utility)<br>**Risk aversion** | The price of variance: $U = E(R) - 0.005\,\lambda\sigma^2$, where 0.005 = ½ × 1/100 for % inputs. | Same letter as the smoothing weight. With decimal inputs the constant is 0.5. | Higher $\lambda$ punishes risk more, so the safer mix wins. |
+| $\lambda$ (smoothing)<br>**Weight on last reported return** | Stale appraisals carry the old number forward: $R_t = (1-\lambda)r_t + \lambda R_{t-1}$. | Putting $\lambda$ on the true return; applying the variance factor to volatility. | $\lambda = 0$ must give reported = true. |
+| $t$ (tax)<br>**Tax rate** | The government shares gains and losses: return and volatility both × $(1-t)$; ranges ÷ $(1-t)$. | Same letter as time; a tax-exempt account takes no adjustment at all. | Taxes shrink risk, so the band can be wider. |
+
+<div class="vbig">
+
+**Why the formulas work.** A portfolio's result is a weighted sum, and leverage is only a weight above 1 on the assets, paid for by a negative weight on borrowing: $r_P = \tfrac{A}{E}r_I - \tfrac{B}{E}r_B$. The same weights give the duration and the risk of equity. Preferences ($\lambda$, $\varphi$) are weights too: they turn risk into return units, or blend two premiums.
+
+**How it connects:** Choose weights with utility ($\lambda$) → Finance them: leverage and repo ($V_B/V_E$) → Their risk: $D_E$ and $\sigma_E$ with $M$ and $M - 1$ → Blend premiums with $\varphi$ → Explain results with $w - W$
+
+**Drills:**
+
+1. Rewrite the leveraged return as weights of 1.5 on assets and −0.5 on borrowing, then do the same for duration of equity.
+2. Explain in one sentence why allocation and interaction use $w - W$ but selection uses $W$.
+3. Set $\varphi$ to 0 and to 1 and say which premium you get each time and why.
+
+</div>
+
+## 3 · Rates, yields and spreads
+
+*Income + growth or roll + repricing − losses.* · Where it lives: Capital market expectations (Taylor rule, policy mix, Grinold-Kroner, real estate, building blocks) · fixed income (return model, credit) · currency (forward rates) · derivatives (fed funds futures).
+
+| Variable | Why it is defined this way | Exam-wording trap | If you blank |
+| --- | ------ | ------ | ----- |
+| $R_B$ vs $r_B$<br>**Benchmark return vs borrowing rate** | Performance chapters: $R_B$ is the benchmark. Leverage formula: $r_B$ is the cost of borrowing. | Same letters in two chapters. | Read the chapter heading before the letter. |
+| $i$<br>**Inflation · interest rate · liability yield** | Grinold-Kroner and Taylor: inflation. Forward rate: $i_P$, $i_B$ are interest rates. Bank duration: $\Delta i$ is the move in liability yields. | Three meanings of one letter. | Ask what is moving: prices, deposits or loans? |
+| $r_f,\ r_T$<br>**Risk-free vs target return** | Sharpe and Treynor subtract $r_f$; Sortino subtracts the target $r_T$. | "Minimum acceptable return" (MAR) is $r_T$, not $r_f$. | Sortino measures shortfall against the client's own floor. |
+| $g$<br>**Growth** | Grinold-Kroner: real earnings growth, made nominal as $i + g$. Real estate: NOI growth. | Using nominal growth and adding inflation again. | Nominal = real + inflation, once. |
+| $\Delta y$<br>**Change in yield** | Duration and convexity are derived with yields as decimals: 50 bp = 0.005. | $(\Delta y)^2$ with 0.5 instead of 0.005 gives an absurd convexity effect. | Convexity effects are small: tenths of a percent, not whole points. |
+| $s,\ \Delta s,\ \%\Delta s$<br>**Spread, change, relative change** | Spreads move in proportion to their level, so DTS uses the relative move $\%\Delta s$. | "Widen by 20%" is relative (use DTS); "widen by 20 bp" is absolute (use spread duration). | DTS × %Δs = SD × Δs: convert one into the other. |
+| $POD,\ LGD$<br>**Default probability, loss given default** | Expected loss = POD × LGD; the spread roughly repays it. | The stem gives the recovery rate: LGD = 1 − recovery. 40% recovery → 60% LGD. | You lose what you do not recover. |
+| Cap rate<br>**NOI ÷ value** | Value = NOI ÷ cap rate, so a rising cap rate means a falling price. | Adding a cap-rate rise instead of subtracting it. | Same shape as Grinold-Kroner: income + growth + repricing. |
+
+<div class="vbig">
+
+**Why the formulas work.** Every expected return has the same shape: income + growth or roll + repricing − losses. Grinold-Kroner, the cap-rate model and the bond return model are the same recipe in three markets. Rates price everything through discounting; spreads repay expected loss plus a risk premium.
+
+**How it connects:** Policy rate: Taylor rule → Curve shape: policy mix → Yields and spreads → Expected bond return: income, rolldown, $\Delta y$, $\Delta s$, losses → Currency: the rate gap sets the forward
+
+**Drills:**
+
+1. Line up Grinold-Kroner, real estate and the bond return model in four columns: income, growth or roll, repricing, losses.
+2. Say in one sentence why the higher-rate currency trades at a forward discount.
+3. Convert a recovery rate, a relative spread move and a holding period into the inputs a formula needs.
+
+</div>
+
+## 4 · Sensitivities
+
+*Price change ≈ −sensitivity × move + ½ × convexity × move².* · Where it lives: Fixed-income overview · liability-driven investing · yield-curve strategies · credit strategies · swaps, forwards and futures · institutional investors (bank duration).
+
+| Variable | Why it is defined this way | Exam-wording trap | If you blank |
+| --- | ------ | ------ | ----- |
+| MacDur<br>**Macaulay duration** | A weighted-average time to the cash flows, in years. A zero-coupon bond's equals its maturity. | Using it directly for a price change; it must become modified duration first. | It is a time: ask "when, on average, do I get paid?" |
+| ModDur<br>**Modified duration** | MacDur ÷ (1 + periodic yield): % price change for a 1.00 change in yield. | Dividing by the annual yield for a semi-annual bond. | Price change ≈ −ModDur × Δy. |
+| EffDur<br>**Effective duration** | Reprice with the curve shifted down and up: $(PV_- - PV_+)/(2\,\Delta\text{Curve}\,PV_0)$. | "Callable", "embedded option", "MBS" mean effective duration. Forgetting the 2. | The gap spans two shifts: one down, one up. |
+| SD<br>**Spread duration** | Sensitivity to the spread only. For a floater it is large while rate duration is tiny (the coupon resets). | Using modified duration for a spread move, or spread duration for a rate move. | Match the duration to what moves. |
+| KRD<br>**Key rate durations** | Sensitivity to one point of the curve; they add up to effective duration. | Using one duration for a twist or steepening. | Each KRD meets its own rate change, then add. |
+| $C$<br>**Convexity** | The curve of the price line: $+\tfrac12 C(\Delta y)^2$ helps whichever way yields move. Callables can be negative. | Subtracting the convexity term when yields rise. | Convexity is insurance: it always adds for an option-free bond. |
+| BPV<br>**Basis point value** | MV × ModDur × 0.0001: money gained or lost per 1 bp. | Per 100 bp instead of per 1 bp; forgetting the CTD conversion factor for futures. | One basis point = 0.0001. |
+| DTS<br>**Duration times spread** | SD × spread: risk for a relative (%) move in spreads. | "Spreads widen by 10% of their level" in the stem: use DTS. | A 400 bp bond moves about four times as many bp as a 100 bp bond. |
+
+<div class="vbig">
+
+**Why the formulas work.** A sensitivity is how much the price moves for a small move in one driver (duration for yields, spread duration for spreads, KRD for one point of the curve, beta for the market). Convexity is how that sensitivity itself bends. Price change ≈ −sensitivity × move + ½ × convexity × move². Hedging means matching sensitivities in money (BPV), then closing the gap with contracts.
+
+**How it connects:** Measure: MacDur → ModDur → EffDur → BPV → Match a liability: immunization, BPV gap → Close the gap: futures (× CF) or swaps → Shape it on the curve: KRD, bullet vs barbell → Credit: spread duration and DTS
+
+**Drills:**
+
+1. For one bond, work the price change for +100 bp and −100 bp with duration only, then with convexity, and explain why the two are not mirror images.
+2. Turn a BPV gap into a number of futures and explain the CF in one sentence.
+3. Name the driver behind each sensitivity: yield, spread, one key rate, market, volatility.
+
+</div>
+
+## 5 · Prices and quotes
+
+*Every cost or payoff is a price gap × quantity, signed by side.* · Where it lives: Trade strategy and execution · trading costs and electronic markets · option strategies · swaps, forwards and futures (variance swaps) · currency management.
+
+| Variable | Why it is defined this way | Exam-wording trap | If you blank |
+| --- | ------ | ------ | ----- |
+| $P_d,\ P_0,\ \bar p,\ P_n$<br>**Decision, arrival, execution, end** | Four stops on one line; each cost is a gap between two of them. | "Previous close" is a distractor. "Released to the market" is arrival, not decision. | Filled shares take the stairs; unfilled shares take the lift. |
+| $S,\ F$ (P/B)<br>**Spot and forward** | Quoted as price currency per one base unit. $F = S(1+i_P)/(1+i_B)$. | Bid vs offer: selling the base uses the bid. Points ÷ 10,000 for a four-decimal quote. | Ask what you do to the base currency. |
+| $X_L,\ X_H,\ c,\ p$<br>**Strikes and premiums** | Low and high strikes; call and put premiums. A premium you pay raises the breakeven; one you receive lowers it. | $p$ is the put premium here but $p_j$ is an execution price in trading. | Call spreads: $X_L$ + net. Put spreads: $X_H$ − net. |
+| $K$ or $X$<br>**Variance strike** | In volatility points ("strike 20"), squared in the payoff. | Vega notional vs variance notional: divide vega by $2K$. | The slope of $K^2$ is $2K$. |
+| $\sigma_{realised},\ \sigma_{implied}$<br>**Realised vs implied** | Realised volatility settles the swap; implied prices the time left. | Averaging volatilities mid-life instead of variances. | Weight variances by time, then compare with $K^2$. |
+| Midquote<br>**(bid + ask) ÷ 2** | The fair price before your trade; effective spread = 2 × \|trade price − midquote\|. | Forgetting the 2, or the buy-side sign on a sell. | It must compare with the quoted spread, which spans both sides. |
+
+<div class="vbig">
+
+**Why the formulas work.** Costs and payoffs are gaps between two prices, times a quantity, with the sign set by which side you are on: decision vs arrival vs execution vs end; strike vs final price; forward vs spot; realised vs implied; trade price vs midquote.
+
+**How it connects:** Decide $P_d$ → Arrive $P_0$ → Execute $\bar p$ → End $P_n$ → Every gap is a cost: delay, trading, opportunity
+
+**Drills:**
+
+1. For each pair ($P_d/P_0$, $P_0/\bar p$, $F/S$, $\sigma/K$, trade/midquote), say who gains when the gap widens.
+2. Rebuild all four vertical-spread breakevens from "a premium you pay raises the breakeven".
+3. Redo the shortfall for a sell order and check every sign.
+
+</div>
+
+## 6 · Time and counting
+
+*Returns scale with time; risk with the square root of time.* · Where it lives: GIPS return calculations · performance evaluation (Sortino, capture, drawdown) · swaps and volatility (variance swaps, annualising) · capital market expectations (covariance inputs) · active equity (breadth).
+
+| Variable | Why it is defined this way | Exam-wording trap | If you blank |
+| --- | ------ | ------ | ----- |
+| $t,\ T$<br>**Elapsed vs total time** | Variance swaps blend by $t/T$; excess spread return earns $s \times t$. | $t$ is also a tax rate. A 6-month holding period means $t$ = 0.5. | Annual rate × fraction of the year. |
+| $CD,\ D_i$<br>**Days in period, day of the flow** | Cash-flow weight $(CD - D_i)/CD$: the share of the period the money was invested. | Using $D_i/CD$, the time gone, instead of the time left. | A deposit on the last day counts for nothing. |
+| $N,\ K$<br>**Assets, factors** | Pairs of assets: $N(N-1)/2$; factor covariances $K(K+1)/2$ include their own variances. | Counting A-with-B and B-with-A twice. | Handshakes: 4 people, 6 handshakes. |
+| $n$ periods<br>**Number of observations** | Sortino and downside deviation divide by all $n$; capture months are set by the benchmark. | Dividing by the down months only; sorting months by the manager. | The benchmark decides what kind of month it was. |
+| $BR$<br>**Breadth** | Independent bets a year; skill scales with $\sqrt{BR}$. | Counting correlated bets as independent. | 400 bets → √400 = 20. |
+| 252 / 21 · 360<br>**Day counts** | Annualise monthly volatility with $\sqrt{252/21} = \sqrt{12}$; money markets use days ÷ 360. | Multiplying volatility by 12 instead of √12. | Variance grows with time; volatility with √time. |
+
+<div class="vbig">
+
+**Why the formulas work.** Time scales returns linearly but risk by its square root, because variance adds over independent periods. Weighting by time gives each item its share of the period (cash-flow weights, $t/T$ blends). Counting tells you how many things you must estimate, and how many independent bets your skill gets to work on.
+
+**How it connects:** Sub-periods → time-weighted return → Flow timing → Modified Dietz weights → Elapsed time → variance swap value → Periods → annualised risk ($\sqrt{12}$) → Independent bets → $\sqrt{BR}$
+
+**Drills:**
+
+1. Explain $\sqrt{12}$, $\sqrt{\text{days}}$ and $\sqrt{BR}$ with one and the same sentence.
+2. Compute the weights of flows on day 1, 15 and 30 of a 30-day month and say what each means.
+3. Count the inputs for 10 assets, then for 10 assets with 2 factors.
+
+</div>
+
+## 7 · Skill and performance
+
+*What you earned − what you would have anyway, ÷ the right risk.* · Where it lives: Portfolio performance evaluation · investment manager selection · active equity (fundamental law) · GIPS.
+
+| Variable | Why it is defined this way | Exam-wording trap | If you blank |
+| --- | ------ | ------ | ----- |
+| $\alpha$<br>**Alpha** | Return above what CAPM requires for the beta taken: $R_P - [R_f + \beta(R_M - R_f)]$. | Active return $R_P - R_B$ is not alpha. | Alpha is measured against risk, not against a benchmark. |
+| $IC,\ TC$<br>**Skill per bet, constraint drag** | Expected active return = $IC \times \sqrt{BR} \times \sigma_A \times TC$; constraints push $TC$ below 1. | Forgetting $TC$ when the stem mentions long-only limits. | Tiny skill × many bets can still pay. |
+| $P = M + S + A$<br>**Market, style, active** | Splits the return: market $M$, style $S = B - M$, active $A = P - B$. | $M$ here is a market return, not imports or a leverage multiplier. | Each layer is "what the benchmark beneath added". |
+| Ratios<br>**Reward ÷ risk pairs** | Sharpe: excess ÷ σ. Treynor: excess ÷ β. IR: active ÷ TE. Appraisal: α ÷ σε. Sortino: (R − r_T) ÷ σdown. | Pairing the wrong numerator with the wrong risk. | Total risk for a whole portfolio, beta for a slice, TE for a benchmark mandate. |
+| Capture<br>**Upside / downside capture** | Manager ÷ benchmark in months the benchmark rose (or fell). | Classifying months by the manager. | Above 1 up and below 1 down is the ideal. |
+| Type I · II<br>**Hiring errors** | Null hypothesis: no skill. Type I: hire or keep a manager without skill. Type II: miss or fire one with skill. | Swapping the two labels. | "I = Included a dud; II = let the star go." |
+
+<div class="vbig">
+
+**Why the formulas work.** Performance = what you earned − what you would have earned anyway (the benchmark, or what CAPM requires), then divided by the right risk. Attribution splits that gap into decisions. Skill is estimated from noisy data, so hiring and firing are hypothesis tests that can fail in two ways.
+
+**How it connects:** Measure the return: time-weighted → Set the "anyway": $P = M + S + A$ → Attribute: allocation, selection, interaction → Adjust for risk: Sharpe, IR, $\alpha$ → Decide: capture, drawdown, Type I and II
+
+**Drills:**
+
+1. For each ratio, write the "anyway" return it subtracts and the risk it divides by.
+2. Invent one Type I and one Type II error from your own work and label them.
+3. Explain why IR ≈ IC × √BR using a coin that lands heads 52% of the time.
+
+</div>
+
+## Same letter, different meaning
+
+| Letter | Most common meaning | Also means |
+| --- | ----- | ------ |
+| $\lambda$ | Risk aversion (utility) | Smoothing weight (appraisal returns) |
+| $p$ | Put premium (options) | $p_j$: execution price of fill $j$ (trading) |
+| $D$ | Duration ($D_A$, $D_L$, $D_E$) | $D_i$: day of a cash flow (Modified Dietz) |
+| $w$ | Portfolio weight | $w_i$: cash-flow weight (Modified Dietz) |
+| $i$ | Inflation (Grinold-Kroner) | Interest rate (forward rate); liability yield (bank $\Delta i$) |
+| $R_B$ / $r_B$ | Benchmark return | Borrowing rate (leverage) |
+| $\beta$ | Beta to the market | To the portfolio (MCTR); of the futures; stock to index |
+| $S$ | Spot exchange rate | Private saving (macro identity); $\Delta S$ shares; portfolio value (futures) |
+| $C$ | Convexity | $C_{ij}$ covariance; $CF$ conversion factor; $c$ call premium |
+| $s$ | Spread | $s_j$: shares filled in fill $j$ |
+| $T$ | Time to expiry | Taxes (macro identity); $\beta_T$ target beta |
+| $X$ | Strike price | Exports (macro identity) |
+| $M$ | Leverage multiplier $A/E$ | Imports (macro identity); market return ($P = M + S + A$) |
+| $A$ | Assets | Active return ($P = M + S + A$); allocation effect $A_i$ |
+| $G$ | Government spending | Growth rate of a private fund (NAV model) |
+| $F$ | Forward or futures price | Factor return $F_k$ |
+| $t$ | Time | Tax rate |
+
+## Exam wording → the variable it means
+
+| When the stem says | It means | Watch out |
+| ------ | --- | ----- |
+| "volatility", "standard deviation" | $\sigma$ | Square it for utility, ARCH or a variance swap. |
+| "annualised" with monthly data | $\times\sqrt{12}$ | Not × 12. |
+| "basis point" | 0.0001 | 50 bp = 0.005 in a convexity term. |
+| "spreads widen by 20%" | $\%\Delta s$, DTS | "by 20 bp" is $\Delta s$, spread duration. |
+| "degree of segmentation is 0.4" | $\varphi = 0.6$ | The weight on the integrated premium. |
+| "equity capital ratio" | $E/A$ | Invert it for $M = A/E$. |
+| "recovery rate 40%" | LGD = 60% | You lose what you do not recover. |
+| "minimum acceptable return" | $r_T$ | Sortino's target, not $r_f$. |
+| "active risk", "tracking risk" | $TE$ | Volatility of $R_P - R_B$. |
+| "unsystematic risk", "standard error" | $\sigma_\varepsilon$ | Appraisal ratio denominator. |
+| "the PM decided" · "released to the market" · "cancelled" | $P_d$ · $P_0$ · $P_n$ | The four stops; the previous close is a distractor. |
+| "callable", "embedded option" | EffDur, EffCon | Reprice; convexity can be negative. |
+| "USD/EUR" | EUR is the base | Price currency per one euro. |
+| "sell euros forward" with USD/EUR | bid side | Selling the base uses the bid, spot and points alike. |
+| "vega notional" | ÷ $2K$ | Gives the variance notional. |
+| "strike of 20" on a variance swap | 20 vol points | Squared: 400. |
+| "beta of the futures" | $\beta_f$ | Denominator in the futures count. |
+| "the firm controls the cash flows" | money-weighted | Otherwise time-weighted. |
+| "six months", "90 days" | $t$ = 0.5, days ÷ 360 | Scale annual rates to the period. |
+| "compound", "geometric" | include the drag | $-\tfrac12(k\sigma)^2$ for leverage. |
+
+## If you blank out completely
+
+- **1 · Units first.** Ask what unit the answer must have, then make the formula deliver it. Duration is years, BPV is money, a ratio has no units, variance is %². *Example:* BPV must be money per bp: MV × ModDur × 0.0001 is the only way to get there.
+- **2 · Switch a variable off.** Set one input to an extreme where you know the answer: $\rho$ = 1 or 0, $\lambda$ = 0, $\varphi$ = 1, $t$ = 0, $k$ = 1. The formula must collapse to it. *Example:* Smoothing with $\lambda$ = 0 must give reported = true, so $(1-\lambda)$ sits on the true return.
+- **3 · Say the sentence.** Most formulas are one sentence: return = gain ÷ money at work; ratio = reward ÷ risk; premium = risk × price of risk; contracts = gap ÷ what one contract does. *Example:* Equity futures: beta gap × portfolio value ÷ (futures beta × contract value).
+- **4 · Get the sign from the story.** Ask who loses when the price moves. Spread widening hurts a bond holder; convexity always helps; a seller loses when the price falls. *Example:* Implementation shortfall on a sell: every cost is measured downwards.
+- **5 · Draw the picture.** A timeline (shortfall), a balance sheet (bank equity), a bathtub (ARCH long run), a grid (covariance inputs), a number line (curve trades). *Example:* Balance sheet 100 / 90 / 10: equity moves 10 times as much as assets.
+- **6 · Test tiny numbers.** Work it with 1 share, 1%, 2 assets or 1 period. If your formula breaks on the toy case, it is wrong. *Example:* 2 assets → 1 covariance, so the pairs formula must give $2 \times 1 / 2 = 1$.
+
+In a constructed-response answer, write the general shape and show every step even if you are unsure of one input: graders give method marks.
+
+## Active assimilation
+
+1. **Blank-page recall** (5 min, start of each session). Close the map. From the centre, write the seven families and every variable you can. Open it, mark the gaps in red. Retrieval, not rereading, is what builds memory.
+2. **Ask "why is this here?"** (Elaborative interrogation). For each part of a formula, say why it is there: the 2 in effective duration, the −1 on liabilities, the square on the surprise. If you cannot, read that card's "Why".
+3. **Teach it back** (Feynman technique, 3 min a family). Explain one family page aloud to an imaginary junior (or Marco) in plain words, without symbols. Where you stumble is what you do not yet own.
+4. **Rebuild, don't recall** (Generation effect). Pick a formula and derive it with the six rescue moves: units, switch a variable off, say the sentence, sign from the story, draw, tiny numbers.
+5. **Mix the families** (Interleaving). Practise in mixed order: a bank-equity question, then a Sortino, then a forward quote. Mixing forces you to choose the right tool, as the exam does.
+6. **Draw it** (Dual coding). Turn each family's chain into a sketch: the four stops, the balance sheet, the bathtub, the handshake grid. Words + picture are remembered better than either alone.
+7. **Keep a trap journal** (Error log). Every time a "Trap" line catches you, write the stem's words and the fix in one line. Reread it the night before each mock.
+8. **Space it 1-3-7** (Spaced retrieval). Revisit a family 1, 3 and 7 days after studying it, each time with blank-page recall first.
+
+**A 20-minute session:** blank-page recall of one family (5) → read its cards, asking "why is this here?" (5) → teach the big picture aloud (3) → do its three drills (5) → one line in the trap journal (2).
+
+<!-- variable-map:end -->
 
 <div class="pagebreak"></div>
 

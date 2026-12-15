@@ -272,7 +272,8 @@ ${rescue()}
 ${assimilation()}
 </body></html>`;
 
-(async () => {
+module.exports = { FAMILIES, BIG, CORE, COLLISIONS, PHRASES, RESCUE, ASSIM };   // also read by tools that write the map into the formula sheet
+if (require.main === module) (async () => {
   const tmp = path.join(__dirname, '.variables.html'); fs.writeFileSync(tmp, html);
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1062, height: 730 } });
   await p.goto('file://' + tmp, { waitUntil: 'networkidle' }); await p.evaluate(() => document.fonts.ready); await p.emulateMedia({ media: 'print' });
