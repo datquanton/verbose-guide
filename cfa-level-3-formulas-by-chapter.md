@@ -56,6 +56,26 @@
 | Macro identity | $X - M = (S - I) + (T - G)$<br><span class="words"><b>In words:</b> Exports − imports = (private saving − investment) + (taxes − government spending).</span><br><span class="sym">Where: $X$ = exports; $M$ = imports; $S$ = private saving; $I$ = investment; $T$ = taxes; $G$ = government spending</span><br><span class="why">Links the trade balance to domestic saving by stating that net exports equal private saving minus investment plus the government surplus, which follows directly from the national income accounting identity.</span><br><span class="fun"><b>Fun side.</b> Why it must hold: everything produced is consumed, invested, spent by government or exported net ($Y = C + I + G + X - M$), and every income is consumed, saved or taxed ($Y = C + S + T$). Set them equal and $C$ cancels. A trade deficit means someone at home is spending more than they earn.</span> | 3.7 |
 | Policy mix → yield curve | Decision table, no formula<br><span class="why">Predicts the level and slope of the yield curve from whether fiscal and monetary policy are each loose or tight, on the basis that monetary policy mainly sets short rates while fiscal policy and expected inflation move long rates.</span> | 3.7 |
 
+<div class="pagebreak"></div>
+
+**Approaches to economic forecasting: strengths and weaknesses** (CME Part 1, approaches to economic forecasting). No formula, but a favourite "identify two strengths" question. Graders mark against these phrases, so use them.
+
+| Approach | Strengths | Weaknesses |
+| --- | ------ | ------ |
+| **Econometric models**<br>regressions linking economic variables | Delivers **quantitative estimates of the impact of changes in exogenous variables** · imposes **consistency and discipline** and gives explicit forecasts · can be **robust**, with many factors approximating reality · **new data** can be used consistently and quickly | **Complex and time-consuming** to build · inputs are **hard to forecast** · relationships **change over time**, so the model can be mis-specified · may give a **false sense of precision** · **rarely forecasts turning points** well |
+| **Leading indicators (LEI)**<br>variables that move before the economy | **Intuitive and simple** to construct · focuses on identifying **turning points** · **available from third parties** · **easy to track** | History is **frequently revised** · **overfitted** in-sample, so it overstates accuracy · can give **false signals** · gives little more than **direction** (up or down) |
+| **Checklist**<br>a judgement-based review of many factors | **Limited complexity** · **flexible**: structural changes are easy to include, items can be added or dropped · **broad**, covering many factors | **Subjective** · **time-consuming** · manual, so depth is limited · no consistent relationships or discipline between the items |
+
+<div class="rflow">
+
+**Worked answer, "identify two strengths of each approach that appealed to each analyst":**
+**Roth (econometric):** (1) it provides quantitative estimates of the effect of changes in exogenous variables; (2) it imposes consistency and discipline on the process and produces explicit forecasts.
+**Winston (leading indicators):** (1) it is intuitive and simple to construct; (2) it focuses on identifying turning points in the economy.
+*Why this scores:* each point matches one curriculum strength in its own words, and each approach is tied to its analyst. A point that would describe any method ("helps forecast the economy") earns nothing.
+*Hook:* econometric = **numbers and discipline**; leading indicators = **simple and turning points**; checklist = **flexible but subjective**.
+
+</div>
+
 ## Chapter 2 · Capital Market Expectations, Part 2: Forecasting Asset Class Returns
 
 | Formula | Expression | Notes |
