@@ -254,6 +254,160 @@ No formulas.
 | Dispersion, equal-weighted | $\sqrt{\tfrac1n\sum(r_i - \bar r)^2}$<br><span class="sym">Where: $r_i$ = return of portfolio $i$; $\bar r$ = equal-weighted mean return; $n$ = number of portfolios</span><br><span class="why">Measures how differently portfolios in a composite performed as the standard deviation of their returns around the equal-weighted mean, so that a prospect can see how consistently the strategy was applied.</span> | 7.8 |
 | Dispersion, asset-weighted | $\sqrt{\sum w_i (r_i - \bar r_{aw})^2}$<br><span class="sym">Where: $w_i$ = portfolio $i$'s share of composite assets; $r_i$ = its return; $\bar r_{aw}$ = asset-weighted mean return</span><br><span class="why">Measures the same spread with each portfolio weighted by its assets around the asset-weighted mean, on the basis that large portfolios matter more to the composite result.</span> | 7.8 |
 
+<!-- return-flows:start -->
+<div class="pagebreak"></div>
+
+## How to solve any return question: step-by-step flows
+
+<div class="rflow">
+
+**Step 0 · Which return does the question want?** Read the stem for these cues, then go to that flow.
+
+| The stem says | Use | Flow |
+| --- | --- | --- |
+| Values at every cash-flow date; "time-weighted"; the client controls the flows | True time-weighted return | A |
+| Only start and end values plus the dates of the flows | Modified Dietz | B |
+| "Money-weighted", "internal rate of return"; closed-end, fixed-life or illiquid fund; the firm controls the flows | Money-weighted return | C |
+| Several portfolios; "composite return"; method 1, 2 or 3 | Composite return | D |
+| Several periods; "annualised", "cumulative" | Linking and annualising | E |
+| "Net of fees", "gross of fees" | Fee adjustment | F |
+| A benchmark return is given | Excess return | G |
+| "Internal dispersion"; six or more portfolios | Dispersion | H |
+| Foreign assets; a currency move | Return in your own currency | I |
+
+</div>
+
+<div class="rflow">
+
+**A · True time-weighted return.** Measures the manager, because the client's timing cannot help or hurt.
+
+1. List every external cash flow and its date. Each one starts a new sub-period.
+2. For each sub-period: start value = value **right after** the previous flow; end value = value **just before** the next flow.
+3. Sub-period return: $r_k = \dfrac{\text{end} - \text{start}}{\text{start}}$.
+4. Chain-link: $r_{TWR} = (1 + r_1)(1 + r_2)\cdots(1 + r_n) - 1$.
+
+*Example:* start 100; worth 102 just before a deposit of 20; worth 121 just before a withdrawal of 10; ends at 113. Sub-periods: $102/100 - 1 = 2.00\%$, $121/122 - 1 = -0.82\%$, $113/111 - 1 = 1.80\%$. TWR $= 1.0200 \times 0.9918 \times 1.0180 - 1 = \mathbf{2.99\%}$.
+
+*Traps:* starting a sub-period from the value **before** the flow (102 instead of 122); adding the sub-period returns instead of compounding them.
+
+</div>
+
+<div class="rflow">
+
+**B · Modified Dietz.** Gain ÷ the average money at work, when you lack values at each flow.
+
+1. Net client flow: $CF$ = contributions − withdrawals.
+2. Gain: $V_1 - V_0 - CF$. Take the client's money out; a deposit is not a profit.
+3. Weight of each flow: $w_i = \dfrac{CD - D_i}{CD}$, the share of the period **left** after it arrived.
+4. Average money at work: $V_0 + \sum_i CF_i\,w_i$, with withdrawals negative.
+5. Return $= \dfrac{\text{gain}}{\text{average money at work}}$.
+
+*Example:* 30 days; start 100; +20 on day 10; −10 on day 24; end 113. Gain $= 113 - 100 - 10 = 3$. Weights $20/30$ and $6/30$. Money at work $= 100 + 20 \times 0.667 - 10 \times 0.2 = 111.33$. Return $= 3 / 111.33 = \mathbf{2.69\%}$.
+
+*Traps:* using the day gone ($10/30$) instead of the time left ($20/30$); forgetting to subtract the flow in the gain; giving a withdrawal a positive sign. A flow on the last day has a weight of 0.
+
+</div>
+
+<div class="rflow">
+
+**C · Money-weighted return (IRR).** Measures the investor's own experience, including the timing of flows; allowed under GIPS only when the firm controls the flows.
+
+1. Draw a timeline from the **investor's** side: money put in is negative, money taken out (and the final value) is positive.
+2. Enter the flows in the calculator's cash-flow worksheet: $CF_0 = -V_0$, each later contribution negative, each withdrawal positive, the last flow + the ending value.
+3. Compute IRR. It is per period: if the periods are quarters, annualise as $(1 + r)^4 - 1$.
+4. If the question uses the Modified IRR form, solve $V_1 = \sum_i CF_i (1+r)^{w_i} + V_0 (1+r)$ for $r$ by trial.
+
+*Example:* invest 100; add 50 at the end of year 1 (the portfolio was worth 110 just before); worth 170 at the end of year 2. Cash flows $-100, -50, +170$, so IRR $= \mathbf{7.76\%}$ a year. The time-weighted return is $\sqrt{1.10 \times 170/160} - 1 = 8.11\%$ a year: the client added money just before the weaker year, which pulls the money-weighted return down.
+
+*Traps:* mixing up signs; forgetting the final value; quoting a quarterly IRR as annual.
+
+</div>
+
+<div class="rflow">
+
+**D · Composite return.** A weighted average of the portfolios in the composite; the three methods differ only in the weights.
+
+1. **Which portfolios count?** Every actual, fee-paying, discretionary portfolio managed to the strategy. New ones join by the firm's documented policy; terminated ones stay in through the last full period they were managed.
+2. Work out each portfolio's return (Modified Dietz or time-weighted).
+3. Weight them:
+   - **Method 1:** by beginning values, $\dfrac{V_{0,j}}{\sum V_0}$.
+   - **Method 2:** by beginning value plus weighted flows, $\dfrac{V_{0,j} + \sum CF_{ij}w_i}{\text{total of the same}}$.
+   - **Method 3 (aggregate):** add up all the values and flows and run Modified Dietz once on the totals.
+4. Weighted average of the returns (methods 1 and 2), or the single result (method 3).
+
+*Example:* A: start 100, money at work 111.33, return 2.69%; B: start 50, no flows, return 2.00%. Method 1: $\tfrac{100}{150} \times 2.69 + \tfrac{50}{150} \times 2.00 = \mathbf{2.46\%}$. Method 2: $\tfrac{111.33}{161.33} \times 2.69 + \tfrac{50}{161.33} \times 2.00 = \mathbf{2.48\%}$. Method 3: $\tfrac{(113 + 51) - 150 - 10}{161.33} = \mathbf{2.48\%}$.
+
+*Traps:* equal-weighting the portfolios; leaving out a terminated portfolio for a period it was fully managed; moving a portfolio between composites to improve the result. Methods 2 and 3 always agree when the portfolios use Modified Dietz.
+
+</div>
+
+<div class="rflow">
+
+**E · Linking and annualising.**
+
+1. Link sub-period returns geometrically: $(1 + r_1)(1 + r_2)\cdots - 1$ = cumulative return.
+2. Annualise only if the period is **a year or longer**: $(1 + \text{cumulative})^{1/\text{years}} - 1$. Under GIPS, returns for periods shorter than a year must not be annualised.
+
+*Example:* a 3-year cumulative return of 25% is $1.25^{1/3} - 1 = \mathbf{7.72\%}$ a year, not $25 / 3 = 8.33\%$.
+
+*Traps:* dividing by the number of years; annualising a 6-month return.
+
+</div>
+
+<div class="rflow">
+
+**F · Gross vs net of fees.**
+
+1. Gross-of-fees return is already **after transaction costs**.
+2. Net-of-fees return = gross return − investment management fees.
+
+*Example:* gross 8.0%, fee 1.0%: net about $\mathbf{7.0\%}$.
+
+*Trap:* subtracting trading costs again, or treating gross-of-fees as before trading costs.
+
+</div>
+
+<div class="rflow">
+
+**G · Excess return.**
+
+1. Arithmetic: $R - B$.
+2. Geometric: $\dfrac{1 + R}{1 + B} - 1 = \dfrac{R - B}{1 + B}$, which compares ending wealth and compounds neatly over periods.
+
+*Example:* $R = 7.2\%$, $B = 6.4\%$: arithmetic $\mathbf{0.80\%}$, geometric $1.072 / 1.064 - 1 = \mathbf{0.75\%}$.
+
+</div>
+
+<div class="rflow">
+
+**H · Internal dispersion.** Required when the composite holds **six or more portfolios for the full year**.
+
+1. List the portfolio returns and their mean (equal-weighted, or asset-weighted by beginning assets).
+2. Square each deviation from the mean.
+3. Average them: divide by $n$ (equal-weighted) or weight by assets.
+4. Take the square root.
+
+*Example:* returns 5, 6, 7, 8, 9, 7%: mean 7; squared deviations 4, 1, 0, 1, 4, 0; average $10 / 6 = 1.67$; dispersion $\sqrt{1.67} = \mathbf{1.29\%}$.
+
+</div>
+
+<div class="rflow">
+
+**I · Return in your own currency.**
+
+1. $R_{DC} = (1 + R_{FC})(1 + R_{FX}) - 1$, with $R_{FX}$ the change in the value of the foreign currency.
+
+*Example:* euro equities +8%, euro −3% against the dollar: $1.08 \times 0.97 - 1 = \mathbf{4.76\%}$, not 5%.
+
+</div>
+
+<div class="rflow">
+
+**The same three checks for every return answer:** (1) Did I take the client's own money out of the gain? (2) Did I weight each flow by the time it was invested? (3) Did I compound rather than add? Hook: "Gain ÷ money at work; compound, don't add."
+
+</div>
+<!-- return-flows:end -->
+
 # Book 4 — Derivatives and Risk Management
 
 ## Chapter 1 · Options Strategies
