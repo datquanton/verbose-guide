@@ -444,6 +444,100 @@ ${st(54.5, 4, 0)}${st(163.5, 4, 1)}${st(36.3, 22, 2)}${st(109, 22, 3)}${st(181.7
 <div class="line bd">${bd}</div>${card(b, 5, bl, 1, 'terminus')}</div>`;
   },
 };
+// Each formula on the maps in plain words, for the "In words" page after each map. Key: '<book>:<leaf name>'.
+// A leaf with no entry is already in words and is shown as it is. A key that matches no leaf stops the build.
+const WORDS = {
+ "1:Taylor rule": "Target policy rate = neutral real rate + expected inflation + ½ × (expected growth − trend growth) + ½ × (expected inflation − inflation target).",
+ "1:Macro identity": "Exports − imports = (private saving − investment) + (taxes − government spending).",
+ "1:Forward exchange rate": "Forward = spot × (1 + price currency's rate) ÷ (1 + base currency's rate).",
+ "1:Grinold-Kroner": "Expected equity return ≈ dividend yield − % change in shares + (inflation + real earnings growth) + % change in P/E.",
+ "1:Singer-Terhaar premium": "Premium = integration × correlation × (volatility × global Sharpe) + (1 − integration) × (volatility × global Sharpe) + illiquidity premium.",
+ "1:Expected return": "Expected return = risk-free rate + risk premium.",
+ "1:Smoothed return": "Reported return = (1 − smoothing weight) × true return + smoothing weight × last reported return.",
+ "1:True variance": "True variance = (1 + smoothing weight) ÷ (1 − smoothing weight) × reported variance.",
+ "1:Volatility clusters (ARCH)": "Next variance = constant + weight × last variance + weight × last surprise squared.",
+ "1:Utility": "Utility = expected return − 0.005 × risk aversion × variance (returns in %).",
+ "1:Surplus return": "Surplus return = (change in assets − change in liabilities) ÷ starting assets.",
+ "1:Funding ratio": "Funding ratio = market value of assets ÷ present value of liabilities.",
+ "1:Risk parity": "Each weight × covariance with the portfolio = portfolio variance ÷ number of assets.",
+ "1:Marginal contribution": "Marginal contribution = beta to the portfolio × portfolio volatility.",
+ "1:Absolute contribution": "Absolute contribution = weight × marginal contribution; together they add up to portfolio volatility.",
+ "1:Share of risk": "Share of total risk = weight × beta to the portfolio.",
+ "1:Optimal when": "Optimal when (expected return − risk-free rate) ÷ marginal contribution is the same for every asset.",
+ "1:After tax": "After-tax return = return × (1 − tax rate); after-tax volatility = volatility × (1 − tax rate).",
+ "1:After-tax corridor": "Taxable range = tax-exempt range ÷ (1 − tax rate).",
+ "2:Concentration": "Concentration = sum of every weight squared.",
+ "2:Effective number of stocks": "Effective number of stocks = 1 ÷ concentration.",
+ "2:Excess return": "Excess return = portfolio return − benchmark return.",
+ "2:Tracking error": "Tracking error = standard deviation of (portfolio return − benchmark return).",
+ "2:Modified duration": "Modified duration = Macaulay duration ÷ (1 + yield per period).",
+ "2:Money duration": "Money duration = market value × modified duration.",
+ "2:Value of a basis point": "BPV = market value × modified duration × 0.0001.",
+ "2:Effective duration (options)": "Effective duration = (price if rates fall − price if rates rise) ÷ (2 × shift × price today).",
+ "2:+ Rolldown": "Rolldown = (price at the horizon on an unchanged curve − price today) ÷ price today.",
+ "2:+ Price change from the view": "Price change ≈ −duration × change in yield + ½ × convexity × change in yield².",
+ "2:− Credit losses ± currency": "Return in your currency = (1 + foreign return) × (1 + currency change) − 1.",
+ "2:Leveraged return": "Return on equity = asset return + (borrowed ÷ equity) × (asset return − borrowing rate).",
+ "2:Hybrid spending": "Spending = weight × last spending grown with inflation + (1 − weight) × spending rate × average assets.",
+ "2:Duration of equity": "Duration of equity = (assets ÷ equity) × asset duration − (assets ÷ equity − 1) × liability duration × liability yield move per asset yield move.",
+ "2:Private fund NAV": "NAV = last NAV × (1 + growth) + capital called − distributions; capital called = call rate × (committed − paid in).",
+ "3:Modified Dietz": "Return = (end − start − client money in) ÷ (start + each flow × share of the period it was invested).",
+ "3:Time-weighted return": "Time-weighted return = (1 + sub-period 1) × (1 + sub-period 2) × … − 1.",
+ "3:Arithmetic excess": "Arithmetic excess = portfolio return − benchmark return.",
+ "3:Geometric excess": "Geometric excess = (portfolio − benchmark) ÷ (1 + benchmark).",
+ "3:Decomposition": "Portfolio return = market + style + active.",
+ "3:Style and active": "Style = style benchmark − market; active = portfolio − style benchmark.",
+ "3:Allocation": "Allocation = (portfolio weight − benchmark weight) × (sector benchmark return − total benchmark return).",
+ "3:Selection": "Selection = benchmark weight × (portfolio sector return − benchmark sector return).",
+ "3:Interaction": "Interaction = (portfolio weight − benchmark weight) × (portfolio sector return − benchmark sector return).",
+ "3:The three sum to": "Allocation + selection + interaction = portfolio return − benchmark return.",
+ "3:Sharpe, Treynor": "Sharpe = (return − risk-free) ÷ volatility; Treynor = (return − risk-free) ÷ beta.",
+ "3:Information ratio": "Information ratio = (portfolio − benchmark) ÷ tracking error.",
+ "3:Appraisal ratio": "Appraisal ratio = alpha ÷ residual volatility; alpha = return − [risk-free + beta × (market − risk-free)].",
+ "3:Sortino": "Sortino = (return − target) ÷ downside deviation.",
+ "3:Maximum drawdown": "Maximum drawdown = the worst (value − previous peak) ÷ previous peak.",
+ "4:Put-call parity": "Stock + put = call + present value of the strike.",
+ "4:With a forward": "Present value of the forward + put = call + present value of the strike.",
+ "4:Synthetic long forward": "Call − put = present value of (forward − strike).",
+ "4:Covered call": "Max gain = strike − stock price + call premium; breakeven = stock price − call premium.",
+ "4:Protective put": "Max loss = stock price − strike + put premium; breakeven = stock price + put premium.",
+ "4:Collar": "Max gain = high strike − stock price − put + call; max loss = stock price − low strike + put − call.",
+ "4:Collar breakeven": "Breakeven = stock price + put premium − call premium.",
+ "4:Any vertical spread": "Max gain + max loss = high strike − low strike.",
+ "4:Breakeven": "Call spread: low strike + net premium. Put spread: high strike − net premium.",
+ "4:Long straddle": "Breakevens = strike ± (call premium + put premium).",
+ "4:Equity futures": "Contracts = (target beta − current beta) ÷ futures beta × portfolio value ÷ value of one contract.",
+ "4:Bond futures": "Contracts = (target BPV − portfolio BPV) ÷ BPV of the cheapest-to-deliver × conversion factor.",
+ "4:Swap notional": "Swap notional = (target duration − current duration) ÷ swap duration × portfolio value.",
+ "4:Variance swap payoff": "Payoff = variance notional × (realised volatility² − strike²); variance notional = vega notional ÷ (2 × strike).",
+ "4:Annualise volatility": "Annual volatility = monthly volatility × square root of 12.",
+ "4:Return": "Return in your currency = (1 + foreign return) × (1 + currency change) − 1.",
+ "4:Risk": "Variance in your currency = foreign variance + currency variance + 2 × correlation × the two volatilities.",
+ "4:Hedge ratio": "Hedge ratio = correlation × home-currency volatility ÷ currency volatility.",
+ "6:Growth at a price": "PEG = P/E ÷ growth rate in %.",
+ "6:Style analysis": "Fund return = alpha + sum of (style exposure × style return) + noise; exposures add up to 1.",
+ "6:Active share": "Active share = ½ × sum of |portfolio weight − benchmark weight|.",
+ "6:Active risk": "Active risk = standard deviation of (portfolio − benchmark).",
+ "6:Fundamental law": "Expected active return = skill per bet × square root of number of bets × active risk × transfer coefficient.",
+ "6:With leverage": "Compound return = leverage × return − (leverage − 1) × borrowing cost − ½ × (leverage × volatility)².",
+ "6:Futures needed": "Futures = gap ÷ (CTD BPV ÷ conversion factor); swap notional = gap ÷ (swap BPV ÷ 100).",
+ "6:Price change": "Price change ≈ −duration × yield change + ½ × convexity × yield change².",
+ "6:Non-parallel move": "Price change ≈ −sum of (each key rate duration × its own rate change).",
+ "6:Butterfly spread": "Butterfly = −short yield + 2 × middle yield − long yield.",
+ "6:What the spread repays": "Spread ≈ probability of default × loss given default.",
+ "6:Price effect": "Price effect = −DTS × % change in spread, or −spread duration × change in spread.",
+ "6:Excess spread return": "Excess spread return = spread × time − spread duration × spread change − time × probability of default × loss given default.",
+ "6:Delay": "Delay = shares filled × (arrival price − decision price).",
+ "6:Trading": "Trading = what was paid − shares filled × arrival price.",
+ "6:Opportunity": "Opportunity = shares not filled × (end price − decision price); then add fees."
+};
+{ const names = new Set(); BOOKS.forEach(b => b.cards.forEach(c => c[4].forEach(l => names.add(b.n + ':' + l[0]))));
+  const bad = Object.keys(WORDS).filter(k => !names.has(k)); if (bad.length) throw new Error('words with no leaf: ' + bad.join(' | ')); }
+function wordsPage(b) {
+  const card = (c, i) => `<section class="wc" style="--c:${POS[i]}"><header><span class="ic">${b.icons[i]}</span><span class="no">${i + 1}</span><span class="vb">${esc(c[0])}</span></header>
+<ul>${c[4].map(l => `<li><b>${rich(l[0].replace(/^[+−] /, ''))}</b> ${WORDS[b.n + ':' + l[0]] ? esc(WORDS[b.n + ':' + l[0]]) : rich(l[1])}</li>`).join('')}</ul></section>`;
+  return `<div class="page extra words" style="--book:${b.colour}"><h1>Book ${b.n} · ${esc(b.title)} in words <small>${esc(b.nick)}: every formula on the map, with names instead of letters</small></h1><div class="wgrid">${b.cards.map(card).join('')}</div></div>`;
+}
 function mapPage(b, level) {          // 0 = the map, 1 = formulas blank, 2 = only the scene is left
   const cls = ['', ' blank', ' blank blank2'][level];
   const label = ['', 'recall sheet, level 1: write the formulas', 'recall sheet, level 2: name each branch, then write its formulas'][level];
@@ -497,7 +591,7 @@ function methodPage() {
 <li>Still stuck after a minute: write what you have, flag the question and move on. Marks are given for method.</li>
 </ol>
 <h3>What is in this pack</h3>
-<p>An atlas of the 36 objects, six walks to read aloud, the six maps, a stem decoder, six worked stems, the eight formula families, a page of look-alikes, two pages of 2×2 decision grids and the Fun side pages (a ★ on a map points to one). Then the practice sheets: a route drill, and two levels of recall sheets in the same shapes as the maps. Book 5 has no formulas, so its staircase holds the Standards.</p>
+<p>An atlas of the 36 objects, six walks to read aloud, the six maps (each formula map followed by the same map in plain words), a stem decoder, six worked stems, the eight formula families, a page of look-alikes, two pages of 2×2 decision grids and the Fun side pages (a ★ on a map points to one). Then the practice sheets: a route drill, and two levels of recall sheets in the same shapes as the maps. Book 5 has no formulas, so its staircase holds the Standards.</p>
 <p class="fine">Scope: 2027 Level III core and Portfolio Management pathway. Private wealth formulas are not included. The exam is computer-based; scratch material is supplied by the test centre, so check its rules and do not plan on writing anything before the session starts. Personal study notes; check them against the official curriculum.</p>
 </div></div></div>`;
 }
@@ -783,6 +877,13 @@ header { display: flex; align-items: center; gap: 1.6mm; }
 .g2 th.ax { font-weight: normal; font-size: 6.6pt; color: #52514e; } .g2 th.ax span { display: block; }
 .g2 td { background: #fff; } .g2 td b { display: block; color: var(--book); font-size: 7.8pt; margin-bottom: .4mm; } .g2 td span { color: #444; }
 .g2 .gh { margin: 1.2mm 0 0; font-size: 7.2pt; color: #8a3b10; line-height: 1.3; } .g2 .katex { font-size: 1em; }
+.words h1 { color: var(--book); border-bottom-color: var(--book); }
+.wgrid { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; gap: 3mm 4mm; height: 170mm; }
+.wc { border: 1px solid color-mix(in srgb, var(--c) 45%, #fff); border-top: 1.4mm solid var(--c); border-radius: 0 0 2.5mm 2.5mm; padding: 1.6mm 3mm; background: color-mix(in srgb, var(--c) 4%, #fff); overflow: hidden; }
+.wc header { display: flex; align-items: center; gap: 1.6mm; margin-bottom: 1.4mm; } .wc .ic { font-size: 11pt; } .wc .vb { font-weight: bold; font-size: 9.6pt; color: var(--c); letter-spacing: .03em; }
+.wc .no { display: inline-grid; place-items: center; width: 4.6mm; height: 4.6mm; border-radius: 50%; background: var(--c); color: #fff; font-size: 7.6pt; font-weight: bold; }
+.wc ul { list-style: none; margin: 0; padding: 0; } .wc li { font-size: 9.1pt; line-height: 1.37; margin: 0 0 1.6mm; padding-left: 2mm; border-left: .5mm solid color-mix(in srgb, var(--c) 40%, #fff); }
+.wc li b { display: block; color: #1f2937; font-size: 9.1pt; } .wc .katex { font-size: 1em; }
 /* atlas */
 .atlas .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm 5mm; }
 .scene { border: 1px solid color-mix(in srgb, var(--book) 45%, #fff); border-top: 1.6mm solid var(--book); border-radius: 0 0 3mm 3mm; padding: 2.4mm 4mm 2.6mm; background: color-mix(in srgb, var(--book) 4%, #fff); }
@@ -826,7 +927,7 @@ const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>
 ${methodPage()}
 ${atlasPage()}
 ${storiesPage()}
-${BOOKS.map(b => mapPage(b, 0)).join('\n')}
+${BOOKS.map(b => mapPage(b, 0) + (b.n === 5 ? '' : '\n' + wordsPage(b))).join('\n')}
 ${decoderPage(false)}
 ${workedPage()}
 ${familiesPage()}
@@ -848,6 +949,7 @@ ${BOOKS.map(b => mapPage(b, 2)).join('\n')}
   await page.emulateMedia({ media: 'print' });
   const over = await page.evaluate(() => {
     const out = [];
+    document.querySelectorAll('.wc').forEach(c => { if (c.scrollHeight > c.clientHeight + 1) out.push('words page: ' + c.querySelector('.vb').textContent + ' +' + (c.scrollHeight - c.clientHeight) + 'px'); });
     document.querySelectorAll('.card, .floor').forEach(c => { if (c.scrollHeight > c.clientHeight + 1 || c.scrollWidth > c.clientWidth + 1) out.push(c.closest('.page').querySelector('.ttl').textContent.slice(0, 30) + ' / ' + c.querySelector('.vb').textContent + ' +' + (c.scrollHeight - c.clientHeight) + 'px h, +' + (c.scrollWidth - c.clientWidth) + 'px w'); });
     document.querySelectorAll('.page').forEach((p, i) => { if (p.scrollHeight > p.clientHeight + 1) out.push('page ' + (i + 1) + ' overflows by ' + (p.scrollHeight - p.clientHeight) + 'px'); });
     document.querySelectorAll('.fun .cols').forEach(c => { if (c.scrollWidth > c.clientWidth + 1) out.push('fun page spills into a 4th column'); });
@@ -858,5 +960,5 @@ ${BOOKS.map(b => mapPage(b, 2)).join('\n')}
   await browser.close();
   fs.unlinkSync(tmp);
   require('child_process').execFileSync('python3', ['-I', path.join(__dirname, 'bookmarks.py'), OUT], { stdio: 'inherit' });
-  console.log('pages:', 10 + FUN_PAGES.length + BOOKS.length * 3, '| overflow:', over.length ? '\n  ' + over.join('\n  ') : 'none');
+  console.log('pages:', 10 + FUN_PAGES.length + BOOKS.length * 3 + 5, '| overflow:', over.length ? '\n  ' + over.join('\n  ') : 'none');
 })();
