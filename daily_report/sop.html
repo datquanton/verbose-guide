@@ -1,0 +1,233 @@
+<title>Daily report SOP</title>
+<meta name="claude:search" content="A standard operating procedure for producing the Good Morning Vietnam daily market report: the Word report, the mobile slide deck and the email layout. It lists the daily inputs, the writing rules for the commentary, the data checks to run before anything goes out, and slide-by-slide and email rules. Plain document layout with a step scale at the top, checklists and reference tables; also known as a runbook or playbook.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#ffffff,#1d1f22);--ink:light-dark(#111214,#eceef0);--mute:light-dark(#55585e,#a4a8ae);--rule:light-dark(#c9cbcf,#33363b);--acc:#ff4f00;--accInk:light-dark(#c23c00,#ff7a3d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font-weight:600;font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 12px}
+h2{font-weight:600;font-size:24px;line-height:1.2;margin:0 0 6px}
+h3{font-weight:600;font-size:17px;margin:22px 0 6px}
+p{margin:0 0 12px;max-width:70ch}
+.lead{font-size:18px;color:var(--mute);max-width:66ch}
+.sub{color:var(--mute);margin-bottom:18px}
+section{border-top:1px solid var(--rule)}
+.scale{margin-top:28px;position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0}
+.scale::before{content:"";position:absolute;left:0;right:0;top:34px;height:3px;background:var(--ink)}
+.st{position:relative;padding:0 10px 0 0}
+.st b{display:block;font-weight:600;font-size:15px;line-height:1.2;height:28px}
+.st i{display:block;width:3px;height:16px;background:var(--ink);margin:2px 0 10px}
+.st:first-child i,.st.hot i{background:var(--acc);width:5px}
+.st span{display:block;font-size:13.5px;color:var(--mute);line-height:1.4}
+@media(max-width:760px){.scale{grid-template-columns:minmax(0,1fr);gap:14px}.scale::before{left:1px;right:auto;top:0;bottom:0;width:3px;height:auto}.st{padding-left:18px}.st i{display:none}.st b{height:auto}}
+.must{background:var(--card);border-left:5px solid var(--acc);padding:16px 18px;margin-top:22px;border-radius:2px}
+.must ul{margin:6px 0 0;padding-left:20px}.must li{margin:3px 0}
+.scroll{display:flex;gap:18px;overflow-x:auto;padding-block:12px;font-size:14px;white-space:nowrap}
+.scroll a{color:var(--ink);text-decoration:none;border-bottom:2px solid var(--acc);flex:none}
+ul.chk{list-style:none;padding:0;margin:8px 0}
+ul.chk li{padding:7px 0 7px 30px;position:relative;border-bottom:1px solid var(--rule)}
+ul.chk li::before{content:"";position:absolute;left:4px;top:12px;width:13px;height:13px;border:2px solid var(--ink);border-radius:2px}
+.tbl{overflow-x:auto;margin:10px 0 6px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--card)}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--rule)}
+th{font-weight:600;background:light-dark(#dcdee1,#26292d)}
+td:first-child{font-weight:500;white-space:nowrap}
+.stack td:first-child{white-space:normal}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;overflow-wrap:anywhere}
+pre{background:var(--card);border:1px solid var(--rule);padding:14px;overflow-x:auto;font-size:13.5px;line-height:1.5;white-space:pre-wrap;margin:8px 0 14px}
+.tag{display:inline-block;font-size:12.5px;padding:1px 7px;border:1px solid var(--rule);border-radius:10px;color:var(--mute);margin-left:6px;vertical-align:1px}
+.hot{color:var(--accInk);font-weight:600}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.box{background:var(--card);padding:16px 18px;border-radius:2px}
+.box h3{margin-top:0}
+.swatch{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:6px;border:1px solid var(--rule)}
+footer{color:var(--mute);font-size:13.5px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+
+<div class="band"><div class="wrap">
+  <h1>Daily report SOP</h1>
+  <p class="lead">How one trading session becomes three deliverables: the Word report (<span class="mono">Daily_MAS</span>), the mobile slide deck and the client email. The Word report is the single source; the deck and the email are built from it and must say the same thing.</p>
+
+  <div class="scale" aria-label="Workflow">
+    <div class="st"><b>Collect inputs</b><i></i><span>Session data, VN30 movers, market wrap, foreign flows, news, photo</span></div>
+    <div class="st"><b>Write commentary</b><i></i><span>Title plus one paragraph in the house template</span></div>
+    <div class="st"><b>Fill the Word report</b><i></i><span>Body, technical summary, chart, short news, header date</span></div>
+    <div class="st hot"><b>Run the checks</b><i></i><span>Numbers agree across text, sidebar and charts</span></div>
+    <div class="st"><b>Build deck + email</b><i></i><span>Both generated from the checked report</span></div>
+    <div class="st"><b>Deliver</b><i></i><span>Name, send, commit; new file name for every re-send</span></div>
+  </div>
+
+  <div class="must">
+    <b>Non-negotiables</b>
+    <ul>
+      <li>Every commentary has a title, short enough for the slide band (about 33 characters).</li>
+      <li>% DoD is always against the <b>previous session's close</b>; confirm it with the market wrap's point change.</li>
+      <li>The foreign-flow figure must match in three places: text, flows-chart net line and sidebar.</li>
+      <li>The email copies the Word report word for word. Fix the report first, then regenerate.</li>
+      <li>Write "decliners" or "laggards", never "losers". Negative numbers use a plain hyphen: -1.6%.</li>
+    </ul>
+  </div>
+
+  <nav class="scroll"><a href="#inputs">Inputs</a><a href="#commentary">Commentary</a><a href="#word">Word report</a><a href="#checks">Checks</a><a href="#deck">Deck</a><a href="#email">Email</a><a href="#deliver">Delivery</a><a href="#tools">Tools</a><a href="#style">Style sheet</a></nav>
+</div></div>
+
+<section class="band" id="inputs"><div class="wrap">
+  <h2>Inputs come in before anything is written</h2>
+  <p class="sub">Collect these after the close. Anything missing is flagged, never guessed.</p>
+  <ul class="chk">
+    <li><b>Session line</b>: open, high, low, close with % DoD, plus volume and value with % DoD, from the terminal. FiinX daily data can confirm OHLC and foreign flows.</li>
+    <li><b>Intraday chart</b> of the session, for the open-to-close path: when the high and low came and where the index stood at the lunch break.</li>
+    <li><b>VN30 movers</b>: top 5 gainers and top 5 decliners, from screenshots.</li>
+    <li><b>Market wrap article</b> (Vietnamese): drivers, breadth, sector and stock moves, put-through deals, point change.</li>
+    <li><b>Foreign trading sentence</b>: net value, buy and sell values with % DoD.</li>
+    <li><b>Three news items</b> from VnEconomy English, published that day or the day before.</li>
+    <li><b>One news photo</b> from VnEconomy that has not been used in an earlier deck.</li>
+    <li><b>The Word report draft</b>, with the sidebar tables and embedded charts refreshed from the data workbook.</li>
+  </ul>
+</div></section>
+
+<section class="band" id="commentary"><div class="wrap">
+  <h2>The commentary follows one fixed shape</h2>
+  <p class="sub">One paragraph of about 200–250 words, in this order, then the title.</p>
+<pre>[Title, ≤ ~33 characters, says what moved the market]
+
+The VN-Index [rose/fell/edged …] [x.x]pts in [Weekday]'s session to close at [1,234.5]pts ([±0.0]% DoD), [main driver].
+The benchmark opened at [open]pts ([±]% DoD) … intraday high of [high]pts ([±]% DoD) … intraday low of [low]pts ([±]% DoD) …
+Market breadth [was …], with [advancers/decliners] outnumbering [decliners/advancers] [n] to [n].
+[Leaders and laggards: index contributors, sectors, notable ceiling or floor moves.]
+Liquidity reached [vol]mn of shares ([±]% DoD) and value reached [value]bn ([±]% DoD)[, put-through note].</pre>
+  <div class="two">
+    <div class="box"><h3>Get the facts right</h3>
+      <ul>
+        <li>Previous close = today's close minus the reported point change. Recompute every % DoD from it.</li>
+        <li>Use the weekday of the session date, not the report date.</li>
+        <li>Describe timing only as the intraday chart shows it (e.g. "fell below the reference after the lunch break").</li>
+        <li>Breadth is HOSE unless the wrap only gives all three exchanges, and then the sentence says so.</li>
+        <li>Liquidity totals and DoD match the published HOSE totals; mention put-through deals when they distort value.</li>
+      </ul></div>
+    <div class="box"><h3>Keep the voice</h3>
+      <ul>
+        <li>Prices: <span class="mono">1,657.6pts</span>; changes: <span class="mono">(+1.8% DoD)</span>; values: <span class="mono">VND11,960bn</span>.</li>
+        <li>Stock moves in brackets with one decimal: <span class="mono">VCB (+3.5%)</span>.</li>
+        <li>Macro context (Fed, trade deal, SBV) only when the wrap or a verified source supports it.</li>
+        <li>No duplicated sentences, no "(+1.0%+)"-style shorthand; read it once aloud.</li>
+      </ul></div>
+  </div>
+  <h3>VN30 paragraph</h3>
+<pre>Within the VN30 basket, gains were led by AAA (+x.x% DoD), BBB (+x.x%), CCC (+x.x%), DDD (+x.x%), and EEE (+x.x%).
+Meanwhile, FFF (-x.x% DoD), GGG (-x.x%), HHH (-x.x%), III (-x.x%), and JJJ (-x.x%) were the main laggards.</pre>
+  <p>Round the screenshot's two-decimal moves half-up to one decimal (1.95% → 2.0%). If every VN30 stock rose, say so; never copy a breadth count that the VN30 table contradicts.</p>
+</div></section>
+
+<section class="band" id="word"><div class="wrap">
+  <h2>The Word report holds everything the other two copy</h2>
+  <div class="tbl"><table class="stack"><thead><tr><th>Part</th><th>What to put there</th><th>Watch for</th></tr></thead><tbody>
+    <tr><td>Header date</td><td>Next business day (Dec 16 session → December 17)</td><td>Decks and emails take their date from here</td></tr>
+    <tr><td>Title</td><td>The commentary title</td><td>Over ~33 characters wraps out of the slide band</td></tr>
+    <tr><td>Commentary</td><td>The paragraph above, ending with the liquidity sentence</td><td>Raw "VN-Index open at …" notes left in place</td></tr>
+    <tr><td>VN30 paragraph</td><td>The template sentence with today's movers</td><td>Missing, or still yesterday's</td></tr>
+    <tr><td>Foreign paragraph</td><td>Net, buy and sell values with % DoD</td><td>Must match the flows chart net line and sidebar net</td></tr>
+    <tr><td>Short news</td><td>3 items: VnEconomy headline + 150–220 words each; "Source: VnEconomy"</td><td>Stray characters at line ends; stories older than a day</td></tr>
+    <tr><td>Technical summary</td><td>Close row dated the session, close rounded to whole points</td><td>Yesterday's date or value left in</td></tr>
+    <tr><td>VN-Index chart</td><td>Today's session chart, with the source line matching its origin</td><td>Yesterday's image; the caption naming the wrong source</td></tr>
+    <tr><td>Sidebar and charts</td><td>Refreshed from the data workbook</td><td>See the checks below</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<section class="band" id="checks"><div class="wrap">
+  <h2>Every number is checked before the deck is built</h2>
+  <p class="sub">Each of these has caught a real error in a past report.</p>
+  <div class="tbl"><table class="stack"><thead><tr><th>Check</th><th>How</th><th>Seen before</th></tr></thead><tbody>
+    <tr><td>OHLC % DoD base</td><td>Recompute from the previous close</td><td>Nov 11, Nov 25: base was two sessions old</td></tr>
+    <tr><td>Liquidity % DoD</td><td>Compare with the wrap's "tăng/giảm …% so với phiên hôm qua"</td><td>Nov 25, Dec 2, Dec 16</td></tr>
+    <tr><td>Foreign net in three places</td><td>Text = flows-chart net line = sidebar net × FX</td><td>Oct 22: chart net line was the previous day's; Nov 4: chart and sidebar both were; Nov 17: the text was wrong</td></tr>
+    <tr><td>Flows bars are today's</td><td>Spot-check a ticker in FiinX or the wrap</td><td>Nov 4: all ten bars were Nov 3 data</td></tr>
+    <tr><td>Contributors chart is today's</td><td>Top names and 1D % match the VN30 movers</td><td>Oct 28: chart showed Oct 27</td></tr>
+    <tr><td>Ex-dividend distortion</td><td>A big 1D drop in the chart vs a small one in the text</td><td>Nov 11: VNM -5.9% unadjusted vs -1.6%</td></tr>
+    <tr><td>Trading-value table</td><td>Today ≈ HOSE value ÷ FX; averages positive</td><td>Nov 25: table held foreign-trading numbers</td></tr>
+    <tr><td>VN30 breadth sentence</td><td>Count gainers and decliners in the VN30 table</td><td>Nov 4: "14 gainers vs 11 losers" when 29 rose</td></tr>
+    <tr><td>Chart end dates</td><td>Last point of each time-series chart = session date</td><td>Run on every report</td></tr>
+    <tr><td>Title length</td><td>About 33 characters at most</td><td>Dec 9: 51-character title spilled out of the band</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<section class="band" id="deck"><div class="wrap">
+  <h2>The deck is built on the current template, slide by slide</h2>
+  <p class="sub">Base: the latest deck built on the Oct 21 template. Fonts stay SVN-Gilroy at the template sizes; no text box is shrunk to fit.</p>
+  <div class="tbl"><table class="stack"><thead><tr><th>Slide</th><th>Content</th><th>Rules</th></tr></thead><tbody>
+    <tr><td>0 Cover</td><td>Date, title, OHLC table, arrow, market-performance table</td><td>Date "Dec 17, 2026" from the report header. Arrow: down day = point down, red <span class="swatch" style="background:#ff0000"></span>FF0000; up day = rotated up, green <span class="swatch" style="background:#00b050"></span>00B050. OHLC % colours: negative <span class="swatch" style="background:#ff0000"></span>red, positive <span class="swatch" style="background:#4ea72e"></span>theme green (accent 6), zero <span class="swatch" style="background:#00427a"></span>navy. Values to one decimal: 1,657.6</td></tr>
+    <tr><td>1 Session</td><td>Title, one-bullet summary, caption, VN-Index chart</td><td>Summary about 200 characters. Caption names the day's standout in about 40 characters and does not repeat the title. Chart image fitted inside the frame, never stretched</td></tr>
+    <tr><td>2 Liquidity</td><td>Liquidity sentence, VN30 top 4 up and down, trading-value table</td><td>Liquidity sentence copied exactly from the report. "VN30 top decliners: none" when nothing fell</td></tr>
+    <tr><td>3 Contributors</td><td>Chart from the report</td><td>Copied from the Word chart data</td></tr>
+    <tr><td>4 Foreign</td><td>Title "Foreign investors were net buyers/sellers, with a net inflow/outflow of VNDxbn on HOSE" + flows chart</td><td>Figure from the foreign paragraph</td></tr>
+    <tr><td>5 Short news</td><td>Report headlines, photo, source line</td><td>3 headlines (a 4th goes in the spare bullet). Photo below the headlines, aspect kept, not used in an earlier deck</td></tr>
+    <tr><td>6–9 Indicators</td><td>P/E band, VN-Index vs US$/VND, bond yields, interbank</td><td>Copied from the Word charts; last date = session date</td></tr>
+    <tr><td>10 Appendix</td><td>Disclosures</td><td>Unchanged</td></tr>
+  </tbody></table></div>
+  <p>After building, render the slides and look at each one for text overlapping the caption or photo, titles wrapping and stale numbers.</p>
+</div></section>
+
+<section class="band" id="email"><div class="wrap">
+  <h2>The email repeats the report word for word</h2>
+  <div class="tbl"><table class="stack"><thead><tr><th>Block</th><th>Source</th></tr></thead><tbody>
+    <tr><td>Title</td><td>Report title</td></tr>
+    <tr><td>Commentary</td><td>Report commentary, without its last sentence</td></tr>
+    <tr><td>Liquidity line</td><td>That last sentence ("Liquidity reached …"), on its own line</td></tr>
+    <tr><td>VN30</td><td>Report VN30 paragraph</td></tr>
+    <tr><td>Foreign</td><td>Report foreign sentence + " Accordingly:"</td></tr>
+    <tr><td>Net-inflows / Net-outflows</td><td>Top 5 each from the flows chart, largest first: <span class="mono">VIC (VND167bn), FPT (VND101bn), …</span> with thousands separators</td></tr>
+    <tr><td>Short news</td><td>Report headlines, one » bullet each</td></tr>
+    <tr><td>Full-report link</td><td>Today's PDF URL. It has pointed to an Aug 18 PDF since August; update it</td></tr>
+  </tbody></table></div>
+  <p>No rewording in the email. If something is wrong, fix the Word report and regenerate both the deck and the email so they stay identical.</p>
+</div></section>
+
+<section class="band" id="deliver"><div class="wrap">
+  <h2>Delivery uses fixed names and fresh names for re-sends</h2>
+  <div class="tbl"><table class="stack"><thead><tr><th>File</th><th>Name (session date)</th></tr></thead><tbody>
+    <tr><td>Word report</td><td><span class="mono">Daily_MAS_20261216.docx</span></td></tr>
+    <tr><td>Mobile deck</td><td><span class="mono">DailyReport_Mobile_EN_20261216.pptx</span></td></tr>
+    <tr><td>Email layout</td><td><span class="mono">DailyReport_Email_EN_20261216.docx</span></td></tr>
+    <tr><td>Deck PDF (on request)</td><td><span class="mono">DailyReport_Mobile_EN_20261216.pdf</span>. For exact fonts and the 3D arrow, export from PowerPoint</td></tr>
+  </tbody></table></div>
+  <ul class="chk">
+    <li>Corrections are sent as <span class="mono">…_v2</span>, <span class="mono">…_v3</span> so no one opens a stale download.</li>
+    <li>Every final file is committed and pushed to <span class="mono">claude/word-to-ppt-data-update-3awz21</span> in <span class="mono">datquanton/verbose-guide</span>.</li>
+    <li>The hand-off note lists what changed and every open question, such as a mismatched figure or a reused photo.</li>
+  </ul>
+</div></section>
+
+<section class="band" id="tools"><div class="wrap">
+  <h2>Tools and where they live</h2>
+  <div class="two">
+    <div class="box"><h3>Repository</h3>
+      <p><span class="mono">daily_report/automate_daily_report.py</span> copies the six chart datasets from the Word report into the deck. <span class="mono">daily_report/README.md</span> explains the deck wiring. This SOP is <span class="mono">daily_report/sop.html</span>.</p></div>
+    <div class="box"><h3>Cloud environment</h3>
+      <p>Start sessions on the <b>verbose-guide</b> environment: it allows VnEconomy, so news text and photos can be fetched. The Default environment blocks VnEconomy, and a running session cannot be moved between environments.</p></div>
+    <div class="box"><h3>FiinX</h3>
+      <p>Confirms OHLC, foreign buy/sell/net and per-ticker flows, and gives minute data for drawing the session chart when no screenshot is available.</p></div>
+    <div class="box"><h3>PDF export</h3>
+      <p>LibreOffice substitutes Inter for SVN-Gilroy and draws the arrow flat. Use it only for previews; send PowerPoint exports to clients.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="style"><div class="wrap">
+  <h2>Style sheet</h2>
+  <div class="tbl"><table class="stack"><thead><tr><th>Item</th><th>Write</th><th>Not</th></tr></thead><tbody>
+    <tr><td>Index level</td><td>1,657.6pts</td><td>1657.6 points</td></tr>
+    <tr><td>Change</td><td>(-0.1% DoD), (+1.8% DoD)</td><td>(–0.1% DoD) with an en dash</td></tr>
+    <tr><td>Value</td><td>VND11,960bn; US$6.98 billion</td><td>11.960 tỷ, VND 11,960bn</td></tr>
+    <tr><td>Volume</td><td>554mn of shares</td><td>553,5 triệu</td></tr>
+    <tr><td>Movers</td><td>decliners, laggards</td><td>losers</td></tr>
+    <tr><td>Breadth</td><td>advancers outnumbering decliners 202 to 122</td><td>202 up / 122 down</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<footer class="band"><div class="wrap">Built from the daily workflow run from June to December 2026. Update this page when a template or rule changes.</div></footer>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
