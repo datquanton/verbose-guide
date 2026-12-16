@@ -84,6 +84,33 @@
 
 <div class="pagebreak"></div>
 
+**Government policy → trend growth: the incentive test** (CME Part 1, trend growth and government structural policies). Trend growth = growth in labour inputs + growth in labour productivity. So a policy changes trend growth only if it changes people's willingness to **work, save and invest**. Ask one question of every policy: does it raise or cut the reward for one more hour of work or one more unit of investment?
+
+| Policy | Trend growth | Why |
+| --- | --- | ------ |
+| **More progressive tax**<br>higher marginal rates on extra income | **Negative** | Each extra unit earned is taxed more, so the reward for more work and investment shrinks. |
+| **More transfer payments** | **Negative** | They are paid whether or not you work, which weakens the incentive to work, and they must be funded by taxes. |
+| **Low marginal tax rates, broad tax base** | **Positive** | Keeps the reward for extra effort and investment high while still raising revenue. |
+| **Sound fiscal policy**<br>sustainable deficits and debt | **Positive** | Avoids crowding out private investment and the threat of future tax rises. |
+| **Minimal intrusion, competition, free trade** | **Positive** | Labour and capital move to their most productive uses. |
+| **Infrastructure and human capital investment** | **Positive** | Raises output per worker (productivity). |
+
+<div class="rflow">
+
+**Worked answer, "determine the impact of government policies on Country T's trend growth":**
+
+**Positive.** Roth expects no increase in transfer payments and no more progressive tax regime. This keeps the reward for extra work, saving and investment high, so labour supply and capital formation are not discouraged. Potential output, and therefore the trend growth rate, is supported.
+
+*Trap:* do not justify with the business cycle phase or with automatic stabilizers. Progressive taxes and transfers as automatic stabilizers smooth the **cycle** around the trend; the trend question is about **incentives**.
+
+*Justification habit (fact → mechanism → link):* (1) the fact from the case; (2) what it changes and why; (3) the link back to the exact thing asked. "Positive because there is no progressive tax" skips step 2 and loses the justification mark.
+
+*Hook:* trend growth = **people × productivity**; a policy counts only if it changes the **incentive** to work, save or invest.
+
+</div>
+
+<div class="pagebreak"></div>
+
 ## Chapter 2 · Capital Market Expectations, Part 2: Forecasting Asset Class Returns
 
 | Formula | Expression | Notes |
