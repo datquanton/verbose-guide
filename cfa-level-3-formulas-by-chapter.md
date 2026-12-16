@@ -222,11 +222,19 @@
 | Capital calls | $C_t = RC_t\,(CC - PIC_t)$<br><span class="words"><b>In words:</b> Capital called = call rate × (committed capital − capital already paid in).</span><br><span class="sym">Where: $C_t$ = capital called in year $t$; $RC_t$ = rate of contribution in year $t$; $CC$ = capital committed; $PIC_t$ = capital paid in so far</span><br><span class="why">Forecasts the year's capital call as the contribution rate for that year times the commitment not yet paid in, on the pattern that managers draw down capital in stages.</span> | 8.3 |
 | Distributions | $D_t = RD_t\,[NAV_{t-1}(1+G)]$<br><span class="words"><b>In words:</b> Distributions = distribution rate × last year's NAV grown by the growth rate.</span><br><span class="sym">Where: $D_t$ = distributions in year $t$; $RD_t$ = rate of distribution in year $t$; $G$ = growth rate</span><br><span class="why">Forecasts the year's distributions as the distribution rate times the NAV after growth, on the pattern that the rate rises as the fund ages and exits its investments.</span> | 8.3 |
 
+<div class="pagebreak"></div>
+
 ## Chapter 4 · An Overview of Private Wealth Management
 
 Left out, because you removed private wealth from the notes. The official 2027 outline still
 lists this chapter as tested. Its formulas are human capital, accrual-tax and deferred-tax future
 values, and tax drag.
+
+**Human capital, financial capital and economic net worth across the life stages** (Private Wealth Management, financial stages of life). Human capital is the value today of the work income still to come, so it shrinks as the working years run out. Financial capital is savings and investments: it grows while income exceeds spending and is drawn down in retirement. Economic net worth is the sum, so its direction depends on which bucket moves faster. For a "discuss" question, give the direction **and** the reason for each of the three.
+
+![Wealth over a lifetime: human capital, financial capital and economic net worth](diagrams/wealth-life-cycle.png)
+
+*Allocation link:* human capital is bond-like for most people, so as it shrinks the financial portfolio must carry more of the safety. An entrepreneur's human capital is tied to the business and behaves more like equity.
 
 ## Chapter 5 · Portfolio Management for Institutional Investors
 
