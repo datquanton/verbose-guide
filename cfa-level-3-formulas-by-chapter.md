@@ -230,11 +230,25 @@ Left out, because you removed private wealth from the notes. The official 2027 o
 lists this chapter as tested. Its formulas are human capital, accrual-tax and deferred-tax future
 values, and tax drag.
 
-**Human capital, financial capital and economic net worth across the life stages** (Private Wealth Management, financial stages of life). Human capital is the value today of the work income still to come, so it shrinks as the working years run out. Financial capital is savings and investments: it grows while income exceeds spending and is drawn down in retirement. Economic net worth is the sum, so its direction depends on which bucket moves faster. For a "discuss" question, give the direction **and** the reason for each of the three.
+**Human capital, financial capital and economic net worth across the life stages** (Private Wealth Management, financial stages of life). Model answer for "discuss" (6 marks): only the sentences that score, one direction and one reason for each of the three.
 
-![Wealth over a lifetime: human capital, financial capital and economic net worth](diagrams/wealth-life-cycle.png)
+<div class="rflow">
 
-*Allocation link:* human capital is bond-like for most people, so as it shrinks the financial portfolio must carry more of the safety. An entrepreneur's human capital is tied to the business and behaves more like equity.
+**Human capital.** It declines as she approaches and enters retirement, because fewer years of employment income remain.
+
+Her advisory work slows the decline, but that income is uncertain and will diminish, so the decline continues.
+
+**Financial capital.** Before retirement it keeps growing, because her business and investments keep generating profits.
+
+In retirement it declines, because she draws it down for spending, donations and inheritance (decumulation).
+
+**Total wealth.** It may rise at first, because growth in financial capital more than offsets the fall in human capital.
+
+It eventually declines, because human capital falls sharply and financial capital is converted into donations and inheritance.
+
+</div>
+
+<p style="text-align:center"><img src="diagrams/wealth-life-cycle.png" alt="Wealth over a lifetime: human capital, financial capital and economic net worth" style="width:84%"></p>
 
 ## Chapter 5 · Portfolio Management for Institutional Investors
 
