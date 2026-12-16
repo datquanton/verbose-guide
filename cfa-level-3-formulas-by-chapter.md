@@ -466,6 +466,197 @@ No formulas.
 </div>
 <!-- return-flows:end -->
 
+<!-- table-questions:start -->
+<div class="pagebreak"></div>
+
+## GIPS return tables: 10 exam-style questions
+
+Same layout as the curriculum's Practice Problems 4 and 8–10 (Performance Measurement, GIPS module, p.182–183), with fresh numbers. Worked answers follow the questions. Give returns to two decimal places; amounts in euros.
+
+<div class="rflow">
+
+**Before you start.** Weighting factor $w_i = \dfrac{CD - D_i}{CD}$, where $D_i$ is the day of the month the flow arrives (8 August in a 31-day month gives $23/31 = 0.742$). Modified Dietz $R = \dfrac{V_1 - V_0 - CF}{V_0 + \sum CF_i\,w_i}$. Revaluing for a large cash flow: $r_1 = \dfrac{\text{value before flow}}{V_0} - 1$, $r_2 = \dfrac{V_1}{\text{value after flow}} - 1$, then $(1 + r_1)(1 + r_2) - 1$.
+
+</div>
+
+**Q1 · Revaluing for large cash flows** (like Practice Problem 4)
+
+| Date | Fair value | External cash flow | Fair value post cash flow |
+| --- | ---: | ---: | ---: |
+| 31 March 2025 | 500,000 | | |
+| 30 April 2025 | 512,000 | | |
+| 14 May 2025 | 503,000 | +60,000 | 563,000 |
+| 31 May 2025 | 571,000 | | |
+| 19 June 2025 | 580,000 | −45,000 | 535,000 |
+| 30 June 2025 | 529,000 | | |
+
+Calculate the return for April, May, June and the second quarter of 2025, revaluing for large cash flows ("large" is more than 5% of portfolio value).
+
+**Q2 · One flow is large, one is not**
+
+| Date | Fair value | External cash flow | Fair value post cash flow |
+| --- | ---: | ---: | ---: |
+| 30 June 2025 | 1,176,000 | | |
+| 31 July 2025 | 1,200,000 | | |
+| 12 August 2025 | not valued | −60,000 | not valued |
+| 31 August 2025 | 1,158,000 | | |
+| 9 September 2025 | 1,170,000 | +250,000 | 1,420,000 |
+| 30 September 2025 | 1,401,000 | | |
+
+The firm defines a large cash flow as 10% or more of portfolio value and uses Modified Dietz for months without one. Calculate the return for July, August, September and the third quarter of 2025.
+
+**Q3 · Work out the weighting factors yourself**
+
+| November 2025 (30 days) | Cash flow weighting factor | Amount |
+| --- | ---: | ---: |
+| Fair value, 31 October | | 3,400,000 |
+| External cash flow, 4 November | ? | +250,000 |
+| External cash flow, 13 November | ? | −120,000 |
+| External cash flow, 26 November | ? | +90,000 |
+| Fair value, 30 November | | 3,690,000 |
+
+None of the flows is large. Calculate the three weighting factors and the November return using the Modified Dietz formula.
+
+**Questions 4–6 · A three-portfolio composite** (like Practice Problems 8–10). A eurozone balanced composite holds three portfolios (€ millions); October has 31 days.
+
+| | Cash flow weighting factor | X | Y | Z |
+| --- | ---: | ---: | ---: | ---: |
+| Fair value as of 30 September | | 62.4 | 141.2 | 96.8 |
+| External cash flows: 6 October | 0.806 | | −12.0 | |
+| External cash flows: 15 October | 0.516 | 8.0 | | |
+| External cash flows: 27 October | 0.129 | | −4.0 | 6.5 |
+| Fair value as of 31 October | | 71.9 | 128.1 | 104.2 |
+
+**Q4.** Calculate the October returns of X, Y and Z using the Modified Dietz formula.
+
+**Q5.** Calculate the October composite return by asset-weighting the portfolio returns using beginning-of-period values.
+
+**Q6.** Calculate the October composite return using a method that reflects both beginning-of-period values and external cash flows. Check it with the Aggregate Return method.
+
+**Q7 · Which portfolios count?** A firm's European Equity composite: new portfolios join at the start of their first full month; terminated portfolios stay in through their last full month; minimum size €5 million. December (€ millions):
+
+| Portfolio | Facts for December | Beginning value | December return |
+| --- | --- | ---: | ---: |
+| P1 | Fee-paying, discretionary, managed all month | 18.0 | 1.20% |
+| P2 | Fee-paying, discretionary, managed all month | 7.5 | 0.80% |
+| P3 | Funded on 9 December | 12.0 at funding | 1.60% |
+| P4 | Fee-paying, discretionary, managed all month | 4.2 | 2.10% |
+| P5 | Client terminated on 11 December | 10.0 | −0.40% |
+| P6 | From 1 December, the client must approve every trade in advance | 9.3 | 0.50% |
+
+Decide which portfolios belong in the composite for December, then calculate the composite return using beginning values.
+
+**Q8 · Same manager, two clients, two answers** (like Exhibits 2–4). Two portfolios are managed identically and track the same market, which moves from 100 (1 March) to 92 (10 March) to 107 (22 March) to 104 (31 March). Both start March (31 days) at 200,000 and each receives a 50,000 contribution.
+
+| Portfolio | Contribution date | Value just before | Value just after | Value 31 March |
+| --- | --- | ---: | ---: | ---: |
+| Alpha | 10 March | 184,000 | 234,000 | 264,522 |
+| Beta | 22 March | 214,000 | 264,000 | 256,598 |
+
+(a) Calculate each portfolio's true time-weighted return and its Modified Dietz return. (b) Explain the difference, and say which return GIPS requires here.
+
+<div class="pagebreak"></div>
+
+**Questions 9–10 · Internal dispersion** (like Exhibit 7). A composite held seven portfolios for the whole of 2025 (€ millions):
+
+| Portfolio | A | B | C | D | E | F | G |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Beginning value | 14.2 | 9.8 | 22.5 | 6.1 | 11.4 | 17.9 | 8.1 |
+| 2025 return | 7.85% | 6.92% | 8.40% | 5.31% | 7.12% | 8.05% | 6.48% |
+
+**Q9.** Calculate the high/low, the range and the equal-weighted standard deviation of returns.
+
+**Q10.** Calculate the asset-weighted mean return and the asset-weighted standard deviation. If only five portfolios had been in the composite for the full year, would the firm have to present internal dispersion?
+
+<div class="pagebreak"></div>
+
+## GIPS return tables: worked answers
+
+Flow for every table: is the flow large? Yes → revalue on the flow date and chain the pieces. No → Modified Dietz.
+
+<div class="rflow">
+
+**Q1 · April 2.40% · May −0.36% · June 0.44% · quarter 2.48%.** Both flows are large: $60{,}000/503{,}000 = 11.9\%$ and $45{,}000/580{,}000 = 7.8\%$.
+
+April: $512{,}000/500{,}000 - 1 = 2.40\%$.
+
+May: $503{,}000/512{,}000 - 1 = -1.76\%$; $571{,}000/563{,}000 - 1 = 1.42\%$; $0.9824 \times 1.0142 - 1 = -0.36\%$.
+
+June: $580{,}000/571{,}000 - 1 = 1.58\%$; $529{,}000/535{,}000 - 1 = -1.12\%$; $1.0158 \times 0.9888 - 1 = 0.44\%$.
+
+Quarter: $1.0240 \times 0.9964 \times 1.0044 - 1 = 2.48\%$. *Trap:* the second piece starts from the value **after** the flow (563,000, not 503,000).
+
+</div>
+
+<div class="rflow">
+
+**Q2 · July 2.04% · August 1.55% · September −0.32% · quarter 3.29%.**
+
+July: $1{,}200{,}000/1{,}176{,}000 - 1 = 2.04\%$.
+
+August: $60{,}000/1{,}200{,}000 = 5\%$, below 10%, so not valued on 12 August: Modified Dietz. Gain $= 1{,}158{,}000 - 1{,}200{,}000 + 60{,}000 = 18{,}000$; weight $(31 - 12)/31 = 0.613$; denominator $= 1{,}200{,}000 - 60{,}000 \times 0.613 = 1{,}163{,}226$; return $1.55\%$. *Trap:* −3.50% if you forget to add back the withdrawal.
+
+September: $250{,}000/1{,}170{,}000 = 21.4\%$, large: $1{,}170{,}000/1{,}158{,}000 - 1 = 1.04\%$; $1{,}401{,}000/1{,}420{,}000 - 1 = -1.34\%$; $1.0104 \times 0.9866 - 1 = -0.32\%$ (Modified Dietz would say −0.53%).
+
+Quarter: $1.0204 \times 1.0155 \times 0.9968 - 1 = 3.29\%$.
+
+</div>
+
+<div class="rflow">
+
+**Q3 · factors 0.867, 0.567, 0.133 · November 1.97%.** Factors: $(30 - 4)/30$, $(30 - 13)/30$, $(30 - 26)/30$.
+
+Net flow $= 220{,}000$; gain $= 3{,}690{,}000 - 3{,}400{,}000 - 220{,}000 = 70{,}000$.
+
+Denominator $= 3{,}400{,}000 + 250{,}000 \times 0.867 - 120{,}000 \times 0.567 + 90{,}000 \times 0.133 = 3{,}560{,}667$; return $= 1.97\%$.
+
+</div>
+
+<div class="rflow">
+
+**Q4 · X 2.25% · Y 2.21% · Z 0.92%.**
+
+X: gain $71.9 - 62.4 - 8.0 = 1.5$; denominator $62.4 + 8.0 \times 0.516 = 66.53$.
+
+Y: gain $128.1 - 141.2 + 16.0 = 2.9$; denominator $141.2 - 12.0 \times 0.806 - 4.0 \times 0.129 = 131.01$. *Trap:* two withdrawals total −16.0, so the gain adds back +16.0.
+
+Z: gain $104.2 - 96.8 - 6.5 = 0.9$; denominator $96.8 + 6.5 \times 0.129 = 97.64$.
+
+**Q5 · 1.81%.** $\dfrac{62.4 \times 2.25 + 141.2 \times 2.21 + 96.8 \times 0.92}{300.4}$.
+
+**Q6 · 1.80%.** $\dfrac{66.53 \times 2.25 + 131.01 \times 2.21 + 97.64 \times 0.92}{295.17}$. Aggregate: $\dfrac{304.2 - 300.4 - (-1.5)}{295.17} = \dfrac{5.3}{295.17} = 1.80\%$, the same, as it always is with Modified Dietz.
+
+</div>
+
+<div class="rflow">
+
+**Q7 · only P1 and P2 · 1.08%.** P3 out: not a full month (joins 1 January). P4 out: below €5m. P5 out: last full month was November, where it stays in the history. P6 out: pre-approval of every trade makes it non-discretionary, prospectively.
+
+Composite $= \dfrac{18.0 \times 1.20 + 7.5 \times 0.80}{25.5} = 1.08\%$. *Trap:* 0.92% if you average all six.
+
+</div>
+
+<div class="rflow">
+
+**Q8 · TWR 4.00% for both · Modified Dietz: Alpha 6.21%, Beta 3.08%.**
+
+Alpha: $-8.00\%$ then $264{,}522/234{,}000 - 1 = 13.04\%$; TWR $= 0.92 \times 1.1304 - 1 = 4.00\%$. Modified Dietz $= \dfrac{14{,}522}{200{,}000 + 50{,}000 \times 21/31} = 6.21\%$.
+
+Beta: $+7.00\%$ then $256{,}598/264{,}000 - 1 = -2.80\%$; TWR $= 1.07 \times 0.9720 - 1 = 4.00\%$. Modified Dietz $= \dfrac{6{,}598}{200{,}000 + 50{,}000 \times 9/31} = 3.08\%$.
+
+Why: same decisions, same 4% market, so 4.00% is right for both. Modified Dietz assumes steady growth through the month, so in a volatile market it credits Alpha for money added at the bottom and penalises Beta for money added at the top. A 25% flow is large, so GIPS requires valuing on the flow date and chaining: the true TWR.
+
+</div>
+
+<div class="rflow">
+
+**Q9 · high 8.40%, low 5.31%, range 3.09% · equal-weighted SD 0.98%.** Mean $= 7.16\%$; $S_c = \sqrt{\tfrac{1}{n}\sum (r_i - \bar r)^2} = 0.98\%$ with $n = 7$. *Trap:* dividing by $n - 1$ gives 1.06%.
+
+**Q10 · asset-weighted mean 7.54%, SD 0.87% · not required with five.** Weights (total 90.0): A 0.158, B 0.109, C 0.250, D 0.068, E 0.127, F 0.199, G 0.090. $\bar r_{aw} = \sum w_i r_i = 7.54\%$; $S = \sqrt{\sum w_i (r_i - 7.54)^2} = 0.87\%$, lower because the big portfolios sit close together and the outlier D is small. Dispersion is required only when **six or more** portfolios are in the composite for the full year.
+
+</div>
+<!-- table-questions:end -->
+
 # Book 4 — Derivatives and Risk Management
 
 ## Chapter 1 · Options Strategies
