@@ -1,5 +1,7 @@
-# CFA Level III — Formulas by Book and Chapter
+# CFA Level III — Study Companion
 
+> **Two documents.** This Study Companion holds everything: formulas with their explanations, diagrams, solving flows, practice and reading. For quick revision use the short **Formula Sheet** (CFA-Level-III-Formula-Sheet.pdf): only the formulas, "In words" and "Where", chapter by chapter.
+>
 > **Layout.** One section per textbook, one sub-section per chapter, in the order of CFA
 > Institute's official 2027 outline. Each formula sits under the chapter your formula sheet
 > assigns it to.
