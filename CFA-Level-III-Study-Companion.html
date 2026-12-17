@@ -4113,6 +4113,23 @@ hedge ratio when yields on the three do not move together.</span></td>
 <td>4.6</td>
 </tr>
 <tr class="even">
+<td>LDI: what it hedges</td>
+<td>Interest rate risk ✔ · Inflation risk (benefits that grow with
+inflation) ✗ · Longevity risk (members live longer)
+✗<br><span class="words"><b>In words:</b> Interest rate risk is hedged,
+its main job: when rates change, the liabilities' present value and the
+bonds move together. Inflation risk is not: the payments grow, but the
+bonds pay fixed amounts. Longevity risk is not: more payments are owed,
+but the bonds do not pay for longer.</span><br><span class="sym">Where:
+LDI = a duration-matched portfolio of nominal bonds. The curriculum says
+these risks "may not be hedged": add-ons can cover them
+(inflation-linked bonds or inflation swaps; longevity swaps or annuity
+buy-ins), at extra cost</span><br><span class="why">Hook: LDI hedges the
+discount rate, not the bill. Inflation changes the size of the bill;
+longevity changes how many bills there are.</span></td>
+<td>4.6</td>
+</tr>
+<tr class="odd">
 <td>LDI and inflation: fixed vs indexed liabilities</td>
 <td>Nominal rate = real rate + expected inflation. Fixed promise → hedge
 with nominal bonds; inflation-linked promise → hedge with
@@ -4147,6 +4164,36 @@ zero-coupon bond → minimum variance.</p>
 <p><img src="diagrams/immunization-conservative.png" alt="Conservative immunization vs taking more risk"></p>
 
 
+<p><strong>What standard LDI hedges</strong> (a duration-matched
+portfolio of nominal bonds)</p>
+<table>
+<thead>
+<tr class="header">
+<th>Risk</th>
+<th>Hedged?</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Interest rate risk</strong></td>
+<td>✔ <strong>Yes</strong>, its main job</td>
+<td>Rates change → the liabilities' present value and the bonds move
+together</td>
+</tr>
+<tr class="even">
+<td><strong>Inflation risk</strong> (benefits that grow with
+inflation)</td>
+<td>✗ <strong>No</strong></td>
+<td>The payments grow, but the bonds pay fixed amounts</td>
+</tr>
+<tr class="odd">
+<td><strong>Longevity risk</strong> (members live longer)</td>
+<td>✗ <strong>No</strong></td>
+<td>More payments are owed, but the bonds don't pay for longer</td>
+</tr>
+</tbody>
+</table>
 <p><strong>Why LDI with nominal bonds does not hedge inflation: two
 doors.</strong> Nominal rate = real rate + expected inflation, so
 inflation reaches a pension through two doors. <strong>Door 1, the
