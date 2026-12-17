@@ -904,6 +904,35 @@ application chapter and the Asset Manager Code. Use the ethics drill in the Stud
 | Added value | Arrival cost − estimated pre-trade cost<br><span class="why">Compares the realised arrival cost with the cost estimated before the trade, on the basis that a good execution is one that beats what the pre-trade model expected.</span> | 5.9 |
 | Market-adjusted cost | Arrival cost − β × index cost<br><span class="sym">Where: β = the stock's beta to the index</span><br><span class="why">Removes the effect of the general market move from the arrival cost by subtracting beta times the index cost, so that the trader is judged only on what could be controlled.</span><br><span class="fun"><b>Fun side.</b> Why subtract β × index cost: if the whole market rose while you were buying, part of your cost was just the market. Taking out the market's move, scaled by the stock's beta, leaves the part the trader is responsible for.</span> | 5.9 |
 | Index cost, bp | $\text{Side}\times\dfrac{\text{Index VWAP} - \text{Index arrival price}}{\text{Index arrival price}}\times 10^4$<br><span class="words"><b>In words:</b> Index cost in bp = side × (index VWAP − index arrival price) ÷ index arrival price × 10,000.</span><br><span class="sym">Where: Side = +1 for a buy, −1 for a sell; VWAP = volume-weighted average price of the index over the trading horizon; $10^4$ converts to basis points</span><br><span class="why">Measures the market's own move over the trading horizon as the side times the gap between the index VWAP and the index arrival price, relative to the index arrival price.</span> | 5.9 |
+| Choosing a price benchmark | Decision table, no formula<br><span class="words"><b>In words:</b> Known before trading + alpha or mispricing to capture → arrival price. Fund valued at the close, index fund → closing price. Trade through the day with volume → VWAP. Spread evenly, no urgency, keep outliers out → TWAP.</span><br><span class="sym">Where: pre-trade benchmarks are known before trading starts (decision, previous close, opening, arrival price); intraday ones only after the period (VWAP, TWAP); post-trade only at the end (closing price)</span><br><span class="why">Each fact in the stem maps to one feature of the right benchmark; the justification is fact → what it requires → why this benchmark meets it.</span> | 5.9 |
+
+<div class="pagebreak"></div>
+
+**Price benchmarks: which one and why** (Trade Strategy and Execution). A benchmark is the price the fills are compared with; the stem's facts decide which one.
+
+| Benchmark | When it is known | Pick it when the stem says |
+| --- | --- | --- |
+| **Arrival price** | Before trading (pre-trade) | Short-term alpha, current mispricing, urgency; "reference price known before the start of trading" |
+| **Decision price** | Before trading (pre-trade) | Measure the full cost from the moment of the decision (implementation shortfall) |
+| **VWAP** | After the period (intraday) | Trade with the market's volume through the day; order is a small share of volume |
+| **TWAP** | After the period (intraday) | No urgency, spread the order evenly over time, keep large outlier trades out of the benchmark |
+| **Closing price** | At the close (post-trade) | Index fund or fund valued at the close: minimise tracking error to the closing value |
+
+<div class="rflow">
+
+**Worked answer, "determine the price benchmark for Yamashiro's trades":**
+
+**Arrival price.**
+
+Yamashiro wants to capture alpha from current mispricing, which disappears quickly, so the trades must be judged against the market price when the order was released.
+
+The arrival price is a pre-trade benchmark, known before trading starts, as Yamashiro requires; TWAP and the closing price are known only after trading.
+
+*Trap:* TWAP rewards trading slowly and the closing price suits funds valued at the close; neither serves an alpha-seeker in a hurry.
+
+*Hook:* "known before trading" → pre-trade; "alpha, mispricing, urgency" → arrival price.
+
+</div>
 
 ## Chapter 8 · Case Study in Portfolio Management: Institutional (Endowment)
 

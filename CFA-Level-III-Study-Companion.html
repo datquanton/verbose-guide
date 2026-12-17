@@ -4677,8 +4677,86 @@ the index arrival price, relative to the index arrival
 price.</span></td>
 <td>5.9</td>
 </tr>
+<tr class="odd">
+<td>Choosing a price benchmark</td>
+<td>Decision table, no formula<br><span class="words"><b>In words:</b>
+Known before trading + alpha or mispricing to capture → arrival price.
+Fund valued at the close, index fund → closing price. Trade through the
+day with volume → VWAP. Spread evenly, no urgency, keep outliers out →
+TWAP.</span><br><span class="sym">Where: pre-trade benchmarks are known
+before trading starts (decision, previous close, opening, arrival
+price); intraday ones only after the period (VWAP, TWAP); post-trade
+only at the end (closing price)</span><br><span class="why">Each fact in
+the stem maps to one feature of the right benchmark; the justification
+is fact → what it requires → why this benchmark meets it.</span></td>
+<td>5.9</td>
+</tr>
 </tbody>
 </table>
+
+
+<p><strong>Price benchmarks: which one and why</strong> (Trade Strategy
+and Execution). A benchmark is the price the fills are compared with;
+the stem's facts decide which one.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Benchmark</th>
+<th>When it is known</th>
+<th>Pick it when the stem says</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Arrival price</strong></td>
+<td>Before trading (pre-trade)</td>
+<td>Short-term alpha, current mispricing, urgency; "reference price
+known before the start of trading"</td>
+</tr>
+<tr class="even">
+<td><strong>Decision price</strong></td>
+<td>Before trading (pre-trade)</td>
+<td>Measure the full cost from the moment of the decision
+(implementation shortfall)</td>
+</tr>
+<tr class="odd">
+<td><strong>VWAP</strong></td>
+<td>After the period (intraday)</td>
+<td>Trade with the market's volume through the day; order is a small
+share of volume</td>
+</tr>
+<tr class="even">
+<td><strong>TWAP</strong></td>
+<td>After the period (intraday)</td>
+<td>No urgency, spread the order evenly over time, keep large outlier
+trades out of the benchmark</td>
+</tr>
+<tr class="odd">
+<td><strong>Closing price</strong></td>
+<td>At the close (post-trade)</td>
+<td>Index fund or fund valued at the close: minimise tracking error to
+the closing value</td>
+</tr>
+</tbody>
+</table>
+<div class="rflow">
+
+<p><strong>Worked answer, "determine the price benchmark for Yamashiro's
+trades":</strong></p>
+<p><strong>Arrival price.</strong></p>
+<p>Yamashiro wants to capture alpha from current mispricing, which
+disappears quickly, so the trades must be judged against the market
+price when the order was released.</p>
+<p>The arrival price is a pre-trade benchmark, known before trading
+starts, as Yamashiro requires; TWAP and the closing price are known only
+after trading.</p>
+<p><em>Trap:</em> TWAP rewards trading slowly and the closing price
+suits funds valued at the close; neither serves an alpha-seeker in a
+hurry.</p>
+<p><em>Hook:</em> "known before trading" → pre-trade; "alpha,
+mispricing, urgency" → arrival price.</p>
+</div>
+
 </div><div class="sec t-pa"><h2 id="s35">Chapter
 8 · Case Study in Portfolio Management: Institutional (Endowment)</h2>
 <table>
