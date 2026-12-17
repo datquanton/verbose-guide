@@ -4112,6 +4112,26 @@ change in liability value for the same yield move, which also shows the
 hedge ratio when yields on the three do not move together.</span></td>
 <td>4.6</td>
 </tr>
+<tr class="even">
+<td>LDI and inflation: fixed vs indexed liabilities</td>
+<td>Nominal rate = real rate + expected inflation. Fixed promise → hedge
+with nominal bonds; inflation-linked promise → hedge with
+inflation-linked bonds<br><span class="words"><b>In words:</b>
+Duration-matched nominal bonds hedge changes in the discount rate on
+fixed promises, including the part of a rate change that comes from
+expected inflation. An inflation-linked promise grows with inflation, so
+its value follows the real rate; nominal bonds fall when inflation lifts
+nominal yields while the liability barely moves. LDI with nominal bonds
+leaves inflation risk (indexed benefits) and longevity risk (more
+payments) unhedged.</span><br><span class="sym">Where: fixed promise = a
+pension paying set amounts of money; inflation-linked (indexed) promise
+= payments that rise with prices or wages; real rate = return after
+inflation</span><br><span class="why">Inflation reaches a pension
+through two doors: the discount rate (hedged by duration matching) and
+the size of the payments (not hedged by fixed-payment bonds). Hook:
+"Match the bond to the promise."</span></td>
+<td>4.6</td>
+</tr>
 </tbody>
 </table>
 <p><strong>Conservative immunization: certainty first.</strong> When the
@@ -4125,6 +4145,77 @@ dispersion. Exam answer chain: objective → conservative immunization →
 duration matched → lower convexity → less dispersion → closer to a
 zero-coupon bond → minimum variance.</p>
 <p><img src="diagrams/immunization-conservative.png" alt="Conservative immunization vs taking more risk"></p>
+
+
+<p><strong>Why LDI with nominal bonds does not hedge inflation: two
+doors.</strong> Nominal rate = real rate + expected inflation, so
+inflation reaches a pension through two doors. <strong>Door 1, the
+discount rate:</strong> a fixed promise loses value when inflation lifts
+nominal yields, and the duration-matched bonds lose the same, so it is
+hedged. <strong>Door 2, the size of the payments:</strong> an
+inflation-linked promise grows with inflation; heavier discounting and
+bigger payments roughly cancel, so its value barely moves while the
+nominal bonds fall. That door is not hedged.</p>
+<p>Example: expected inflation rises from 2% to 3%, real rate stays 1%,
+so the 10-year nominal yield goes from 3% to 4%. Each item is one
+payment in 10 years.</p>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th style="text-align: right;">Value at 3% yield</th>
+<th style="text-align: right;">Value at 4% yield</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Nominal bond (pays a fixed 121.9)</td>
+<td style="text-align: right;">90.7</td>
+<td style="text-align: right;">82.4</td>
+<td>−9%</td>
+</tr>
+<tr class="even">
+<td>Fixed pension (pays a fixed 121.9)</td>
+<td style="text-align: right;">90.7</td>
+<td style="text-align: right;">82.4</td>
+<td>−9%: same as the bond, hedged</td>
+</tr>
+<tr class="odd">
+<td>Indexed pension (pays 121.9 at 2% inflation, 134.4 at 3%)</td>
+<td style="text-align: right;">90.7</td>
+<td style="text-align: right;">90.8</td>
+<td>≈ 0%: the bond fell, the pension did not</td>
+</tr>
+</tbody>
+</table>
+<p>Funded status afterwards: the fixed-pension plan stays at 100%; the
+indexed-pension plan falls to 91% (82.4 ÷ 90.8). Cure: inflation-linked
+bonds or inflation swaps, whose payments grow with inflation like the
+promise; still imperfect when benefits follow wages rather than the
+price index.</p>
+<div class="rflow">
+
+<p><strong>Worked answer, "identify two risks a duration-matched nominal
+bond portfolio does not hedge and explain the effect on funded status"
+(4 marks):</strong></p>
+<p><strong>Inflation risk.</strong> The liabilities are
+inflation-linked, so higher inflation raises the payments owed and the
+value of the liabilities, while the nominal bonds pay fixed amounts and
+may fall as nominal yields rise. The funded status falls.</p>
+<p><strong>Longevity risk.</strong> Members living longer means more
+payments, so the present value of the liabilities rises, while the bonds
+were sized for the old life expectancy and do not pay for longer. The
+funded status falls.</p>
+<p><em>Trap:</em> "both lower funded status" gives only the direction;
+the marks are for the mechanism (fact → liabilities vs assets → funded
+status). And read the verb: "best at hedging" (interest rate risk)
+versus "does not hedge" (inflation, longevity).</p>
+<p><em>Hook:</em> LDI hedges the discount rate, not the bill. Inflation
+changes the size of the bill; longevity changes how many bills there
+are.</p>
+</div>
+
 </div><div class="sec t-pa"><h2 id="s32">Chapter 5 · Yield Curve
 Strategies</h2>
 <table>
