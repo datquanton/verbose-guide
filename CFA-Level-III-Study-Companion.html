@@ -4035,15 +4035,28 @@ assets, liabilities and hedges are matched.</span></td>
 </tr>
 <tr class="odd">
 <td>Immunization conditions</td>
-<td>Three conditions, no formula<br><span class="why">Protects a
-liability from rate changes by requiring that asset value at least
-equals the liability, that durations match and that asset convexity is
-slightly higher, on the basis that price and reinvestment effects then
-offset for parallel shifts.</span><br><span class="fun"><b>Fun side.</b>
-Frank Redington, a British actuary, coined "immunization" in 1952 for
-life insurers matching assets to policy promises. Seventy years later
-the 2022 UK pension crisis showed what happens when liability hedging is
-done with leverage.</span></td>
+<td>PV assets ≥ PV liabilities · durations (BPVs) matched · asset
+convexity slightly above the liabilities' ·
+rebalance<br><span class="words"><b>In words:</b> Duration matching
+hedges small, parallel rate moves. Asset convexity above the
+liabilities' covers big parallel moves: when yields fall sharply the
+assets rise faster than the liabilities, and when yields rise sharply
+the assets fall more slowly, so the surplus rises either way. Only
+slightly above: extra convexity costs yield, and spreading cash flows
+more widely raises exposure to non-parallel shifts (structural risk).
+Rebalance as time passes and rates move, because durations drift
+apart.</span><br><span class="sym">Where: BPV = basis point value;
+convexity ≈ how widely the cash flows are spread around the liability
+dates; structural risk = the risk from non-parallel shifts (curve
+twists)</span><br><span class="why">Protects a liability from rate
+changes by requiring that asset value at least equals the liability,
+that durations match and that asset convexity is slightly higher, on the
+basis that price and reinvestment effects then offset for parallel
+shifts.</span><br><span class="fun"><b>Fun side.</b> Frank Redington, a
+British actuary, coined "immunization" in 1952 for life insurers
+matching assets to policy promises. Seventy years later the 2022 UK
+pension crisis showed what happens when liability hedging is done with
+leverage.</span></td>
 <td>4.5</td>
 </tr>
 <tr class="even">
@@ -4164,6 +4177,46 @@ zero-coupon bond → minimum variance.</p>
 <p><img src="diagrams/immunization-conservative.png" alt="Conservative immunization vs taking more risk"></p>
 
 
+<p><strong>What duration matching covers</strong> (the fine print behind
+"interest rate risk is hedged")</p>
+<table>
+<thead>
+<tr class="header">
+<th>Rate move</th>
+<th>Covered?</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Small, parallel shift</td>
+<td>✔ Yes</td>
+<td>Equal durations (BPVs): assets and liabilities change by about the
+same amount</td>
+</tr>
+<tr class="even">
+<td>Large, parallel shift</td>
+<td>✔ Only with convexity above the liabilities'</td>
+<td>Duration is a straight-line estimate; higher asset convexity makes
+the surplus rise when yields move either way</td>
+</tr>
+<tr class="odd">
+<td>Non-parallel shift (twist)</td>
+<td>✗ Not fully</td>
+<td>Duration measures one overall shift; keep asset convexity only
+<em>slightly</em> above to limit this structural risk</td>
+</tr>
+<tr class="even">
+<td>Time passing, rates drifting</td>
+<td>✗ Not without rebalancing</td>
+<td>Durations drift apart, so the portfolio must be rebalanced</td>
+</tr>
+</tbody>
+</table>
+<p><em>Trap:</em> higher convexity does <strong>not</strong> protect
+against twists. More convexity means cash flows spread more widely,
+which increases exposure to non-parallel shifts. That, plus the yield it
+costs, is why the rule says <strong>slightly</strong> above.</p>
 <p><strong>What standard LDI hedges</strong> (a duration-matched
 portfolio of nominal bonds)</p>
 <table>
