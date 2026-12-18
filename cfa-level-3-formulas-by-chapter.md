@@ -1488,6 +1488,12 @@ A corporate bond trades at a spread of 250 bp with spread duration 4.8. Over one
 
 </div>
 
+**The two curve grids as one picture.** Dashed = today's curve, blue = the curve you expect. Buy where the yield will fall, sell where it will rise.
+
+<p style="text-align:center"><img src="diagrams/yield-curve-trades.png" alt="Yield curve trades: slope, butterfly, bullet or barbell" style="width:90%"></p>
+
+<div class="pagebreak"></div>
+
 <div class="grid2">
 
 **Active share vs active risk** · <span class="gq">What kind of active manager is this?</span> <span class="gs">Notes 5.5</span>
