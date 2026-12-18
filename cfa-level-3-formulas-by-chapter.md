@@ -852,6 +852,10 @@ application chapter and the Asset Manager Code. Use the ethics drill in the Stud
 
 *Trap:* higher convexity does **not** protect against twists. More convexity means cash flows spread more widely, which increases exposure to non-parallel shifts. That, plus the yield it costs, is why the rule says **slightly** above.
 
+<p style="text-align:center"><img src="diagrams/immunization-convexity.png" alt="Convexity above the liabilities, but only slightly" style="width:88%"></p>
+
+<div class="pagebreak"></div>
+
 **What standard LDI hedges** (a duration-matched portfolio of nominal bonds)
 
 | Risk | Hedged? | Why |
