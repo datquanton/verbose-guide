@@ -721,6 +721,14 @@ Why: same decisions, same 4% market, so 4.00% is right for both. Modified Dietz 
 
 **How to rebuild any of them.** Premiums always net, because both are paid up front. At expiry only one option is alive: the put below its strike, the call above its strike. Collar: profit looks UP to the call strike (the ceiling), loss looks DOWN to the put strike (the floor). Straddle: you paid for both options but only one pays, so the price must move by the total premium.
 
+**From breakeven to everything else.** Between the strikes, profit moves 1-for-1 with the stock price; at a strike the line goes flat. So maximum profit or loss = the distance from the breakeven to the strike where the line goes flat: on the winning side it is the maximum profit, on the losing side the maximum loss, and with no strike on that side it is unlimited (or runs down to a stock price of zero). Profit at any ending price: pull the price back to the nearest flat strike, then measure from the breakeven. Spread breakevens: calls climb from the low strike (lower strike + net premium); puts drop from the high strike (higher strike − net premium).
+
+<div class="pagebreak"></div>
+
+<p style="text-align:center"><img src="diagrams/option-breakeven.png" alt="From breakeven to maximum profit and maximum loss" style="width:60%"></p>
+
+<div class="pagebreak"></div>
+
 | Position | Delta | Gamma | Vega | Theta | When to use it, and why |
 | --- | --- | --- | --- | --- | -------- |
 | Covered call | $1 - \Delta_c$ | − | − | + | <span class="why">Shows the position's sensitivities as the stock's delta of 1 less the call's delta with negative gamma and vega and positive theta, because selling an option gives up convexity in exchange for time decay.</span> |
