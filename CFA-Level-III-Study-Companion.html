@@ -4108,6 +4108,29 @@ leverage.</span></td>
 <td>4.5</td>
 </tr>
 <tr class="even">
+<td>Convexity: how much do you want?</td>
+<td>Immunizer: just above the liabilities' convexity, no more.
+Return-seeker expecting big rate moves: more convexity
+(barbell)<br><span class="words"><b>In words:</b> One rule for
+immunization: asset convexity above the liabilities', but as little
+above as possible. Single payment: every bond portfolio is already above
+it, so pick the LOWEST convexity among the duration-matched ones.
+Multiple payments: reject any portfolio BELOW the liabilities'
+convexity, then pick the lowest of those above. Higher convexity is
+"better" only for a return-seeker who expects large rate moves; it costs
+yield and adds twist (structural)
+risk.</span><br><span class="sym">Where: convexity ≈ how widely the cash
+flows are spread around the payment date; structural risk = risk from
+non-parallel curve shifts; order of checks: value ≥ liability → duration
+matched → then convexity</span><br><span class="why">Convexity is like
+insurance against big rate moves: someone betting on a storm buys a lot;
+someone who must deliver an exact amount on an exact date buys just
+enough. Cues: "expects volatility to rise", "maximize return" → more
+convexity; "immunize", "lock in", "minimize the variance of the outcome"
+→ the lowest convexity that still covers the liabilities.</span></td>
+<td>4.5</td>
+</tr>
+<tr class="odd">
 <td>Contingent immunization cushion</td>
 <td><span class="math inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 1em; vertical-align: -0.25em;"></span><span class="mord mathnormal" style="margin-right: 0.1389em;">P</span><span class="mord mathnormal" style="margin-right: 0.2222em;">V</span><span class="mopen">(</span><span class="mord text"><span class="mord">assets</span></span><span class="mclose">)</span><span class="mspace" style="margin-right: 0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right: 0.2222em;"></span></span><span class="base"><span class="strut" style="height: 1em; vertical-align: -0.25em;"></span><span class="mord mathnormal" style="margin-right: 0.1389em;">P</span><span class="mord mathnormal" style="margin-right: 0.2222em;">V</span><span class="mopen">(</span><span class="mord text"><span class="mord">required</span></span><span class="mclose">)</span></span></span></span></span><br><span class="words"><b>In words:</b>
 Cushion = present value of the assets − present value of what is
@@ -4119,7 +4142,7 @@ amount needed to immunise, on the rule that the portfolio is immunised
 once the cushion is gone.</span></td>
 <td>4.5</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Futures to close the gap</td>
 <td><span class="math inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 0.9694em; vertical-align: -0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.109em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3361em;"><span class="" style="top: -2.55em; margin-left: -0.109em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right: 0.1076em;">f</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.2861em;"><span class=""></span></span></span></span></span></span><span class="mspace" style="margin-right: 0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right: 0.2778em;"></span></span><span class="base"><span class="strut" style="height: 2.1963em; vertical-align: -0.836em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 1.3603em;"><span class="" style="top: -2.314em;"><span class="pstrut" style="height: 3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.1389em;">BP</span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3361em;"><span class="" style="top: -2.55em; margin-left: -0.2222em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">futures</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.15em;"><span class=""></span></span></span></span></span></span></span></span><span class="" style="top: -3.23em;"><span class="pstrut" style="height: 3em;"></span><span class="frac-line" style="border-bottom-width: 0.04em;"></span></span><span class="" style="top: -3.677em;"><span class="pstrut" style="height: 3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.1389em;">BP</span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3361em;"><span class="" style="top: -2.55em; margin-left: -0.2222em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">liability</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.2861em;"><span class=""></span></span></span></span></span></span><span class="mspace" style="margin-right: 0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right: 0.2222em;"></span><span class="mord mathnormal" style="margin-right: 0.1389em;">BP</span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.2806em;"><span class="" style="top: -2.55em; margin-left: -0.2222em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">asset</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.15em;"><span class=""></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.836em;"><span class=""></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span><br><span class="words"><b>In
 words:</b> Number of futures = (liability BPV − asset BPV) ÷ BPV of one
@@ -4131,7 +4154,7 @@ divided by the BPV of one futures contract, so that the contracts supply
 the missing rate sensitivity.</span></td>
 <td>4.6</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Futures BPV</td>
 <td><span class="math inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 2.1963em; vertical-align: -0.836em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 1.3603em;"><span class="" style="top: -2.314em;"><span class="pstrut" style="height: 3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.0715em;">C</span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.1389em;">F</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3283em;"><span class="" style="top: -2.55em; margin-left: -0.1389em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right: 0.1389em;">CT</span><span class="mord mathnormal mtight" style="margin-right: 0.0278em;">D</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.15em;"><span class=""></span></span></span></span></span></span></span></span><span class="" style="top: -3.23em;"><span class="pstrut" style="height: 3em;"></span><span class="frac-line" style="border-bottom-width: 0.04em;"></span></span><span class="" style="top: -3.677em;"><span class="pstrut" style="height: 3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.1389em;">BP</span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3283em;"><span class="" style="top: -2.55em; margin-left: -0.2222em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right: 0.1389em;">CT</span><span class="mord mathnormal mtight" style="margin-right: 0.0278em;">D</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.15em;"><span class=""></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.836em;"><span class=""></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span><br><span class="words"><b>In
 words:</b> BPV of one futures contract = BPV of the cheapest-to-deliver
@@ -4143,7 +4166,7 @@ conversion factor, because the futures price follows that
 bond.</span></td>
 <td>4.6</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Duration gap</td>
 <td>Asset BPV − liability BPV<br><span class="sym">Where: BPV = basis
 point value</span><br><span class="why">Measures the mismatch between
@@ -4151,7 +4174,7 @@ assets and liabilities as asset BPV minus liability BPV, where a
 negative gap means the plan loses when rates fall.</span></td>
 <td>4.6</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Swap notional to close the gap</td>
 <td><span class="math inline"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height: 2.3324em; vertical-align: -0.9721em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 1.3603em;"><span class="" style="top: -2.314em;"><span class="pstrut" style="height: 3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.1389em;">BP</span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.1514em;"><span class="" style="top: -2.55em; margin-left: -0.2222em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">swap</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.2861em;"><span class=""></span></span></span></span></span></span><span class="mord">/100</span></span></span><span class="" style="top: -3.23em;"><span class="pstrut" style="height: 3em;"></span><span class="frac-line" style="border-bottom-width: 0.04em;"></span></span><span class="" style="top: -3.677em;"><span class="pstrut" style="height: 3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.1389em;">BP</span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.3361em;"><span class="" style="top: -2.55em; margin-left: -0.2222em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">liability</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.2861em;"><span class=""></span></span></span></span></span></span><span class="mspace" style="margin-right: 0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right: 0.2222em;"></span><span class="mord mathnormal" style="margin-right: 0.1389em;">BP</span><span class="mord"><span class="mord mathnormal" style="margin-right: 0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height: 0.2806em;"><span class="" style="top: -2.55em; margin-left: -0.2222em; margin-right: 0.05em;"><span class="pstrut" style="height: 2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">asset</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.15em;"><span class=""></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height: 0.9721em;"><span class=""></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span><br><span class="words"><b>In
 words:</b> Swap notional = (liability BPV − asset BPV) ÷ (swap BPV per
@@ -4162,7 +4185,7 @@ BPV per 100 of notional, on the same logic as futures with a different
 instrument.</span></td>
 <td>4.6</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Hedge balance</td>
 <td>Asset BPV × Δyield + hedge BPV × Δyield = liability BPV ×
 Δyield<br><span class="sym">Where: BPV = basis point value; Δyield =
@@ -4173,7 +4196,7 @@ change in liability value for the same yield move, which also shows the
 hedge ratio when yields on the three do not move together.</span></td>
 <td>4.6</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>LDI: what it hedges</td>
 <td>Interest rate risk ✔ · Inflation risk (benefits that grow with
 inflation) ✗ · Longevity risk (members live longer)
@@ -4190,7 +4213,7 @@ discount rate, not the bill. Inflation changes the size of the bill;
 longevity changes how many bills there are.</span></td>
 <td>4.6</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>LDI and inflation: fixed vs indexed liabilities</td>
 <td>Nominal rate = real rate + expected inflation. Fixed promise → hedge
 with nominal bonds; inflation-linked promise → hedge with
@@ -4269,6 +4292,45 @@ costs, is why the rule says <strong>slightly</strong> above.</p>
 
 
 
+<p><strong>Is higher convexity better? It depends on the
+goal.</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>Return-seeker (active manager with a view)</th>
+<th>Immunizer (must pay a known liability)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>The goal</td>
+<td>Make the most money</td>
+<td>Hit a target with certainty</td>
+</tr>
+<tr class="even">
+<td>Higher convexity means</td>
+<td>More gain when rates move a lot, either way</td>
+<td>Cash flows spread further from the payment date</td>
+</tr>
+<tr class="odd">
+<td>So more convexity is</td>
+<td>Good, if big rate moves are expected</td>
+<td>More uncertainty: a curve twist can make you miss the target</td>
+</tr>
+<tr class="even">
+<td>Typical choice</td>
+<td>Barbell</td>
+<td>Cash flows bunched near the payment date</td>
+</tr>
+</tbody>
+</table>
+<p>Multiple liabilities, example: the liabilities' convexity is 100 and
+three portfolios match their value and basis point value. Convexity 90:
+fails, it is below the liabilities. Convexity 105: pick it, slightly
+above. Convexity 150: passes, but too far above (more twist risk,
+usually less yield). You never pick the highest; the only new thing
+versus a single payment is that a portfolio can be too low.</p>
 <p><strong>What standard LDI hedges</strong> (a duration-matched
 portfolio of nominal bonds)</p>
 <table>
