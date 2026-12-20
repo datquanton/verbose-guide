@@ -746,6 +746,7 @@ Notes sections 6.2 and 6.3 cover these two tables.
 
 | Formula | Expression | Notes |
 | --- | -------- | - |
+| Which futures hedge? Start with what you are protecting | Deposit or loan → interest rate futures: amount ÷ contract size. Bond portfolio → bond futures: (target BPV − current BPV) ÷ futures BPV. Stock portfolio → index futures: (target beta − current beta) ÷ futures beta × (portfolio value ÷ contract value)<br><span class="words"><b>In words:</b> Three questions before any number. (1) What am I protecting? (2) What hurts me: rates up, rates down, or the market falling? (3) The hedge must gain when I am hurt; that decides buy or sell. Future depositor fears falling rates → buy interest rate futures; future borrower fears rising rates → sell. A complete hedge locks in the starting rate: total = locked-in rate × amount × days ÷ 360.</span><br><span class="sym">Where: BPV = basis point value; beta belongs only to stock portfolios; duration and BPV only to bonds; a futures quote of 97.50 means a rate of 2.50% (price = 100 − rate); target beta 0 = fully hedged = hedge ratio of 1</span><br><span class="why">Vignettes are shared by several questions, so most numbers on the page belong to a different question. Use a number only if you can say what it is for.</span> | 4.6 |
 | Swap notional for a duration target | $N_S = \dfrac{MDUR_T - MDUR_P}{MDUR_S}\times MV_P$<br><span class="words"><b>In words:</b> Swap notional = (target duration − current duration) ÷ the swap's duration × portfolio value.</span><br><span class="sym">Where: $N_S$ = swap notional; $MDUR_T$ = target modified duration; $MDUR_P$ = modified duration of the portfolio; $MDUR_S$ = modified duration of the swap; $MV_P$ = market value of the portfolio</span><br><span class="why">Finds the swap notional that moves a portfolio to its target duration as the duration change needed times portfolio value divided by the swap's duration, on the basis that the swap must supply exactly the missing money duration.</span> | 4.6 |
 | Money-market BPV | $\text{Face}\times\dfrac{\text{days}}{360}\times 0.0001$<br><span class="words"><b>In words:</b> Basis point value of a money-market instrument = face value × days ÷ 360 × 0.0001.</span><br><span class="sym">Where: Face = face value of the instrument; days = days to maturity</span><br><span class="why">Gives the value of one basis point on a money-market instrument as face value times days over 360 times 0.0001, the simple-interest sensitivity used for short-rate futures.</span> | 4.6 |
 | Eurodollar futures price | 100 − annualised yield<br><span class="why">Quotes a short-rate futures contract as 100 minus the annualised yield, so that the price rises when the rate falls, as a bond's does.</span><br><span class="fun"><b>Fun side.</b> Why 100 minus the rate: so the contract behaves like a bond, with its price falling when rates rise. Traders can then apply the same instincts to rate futures as to bonds.</span> | 6.5 |
@@ -763,6 +764,40 @@ Notes sections 6.2 and 6.3 cover these two tables.
 | VIX futures and roll yield | Long VIX futures: negative roll yield in contango, positive in backwardation; short VIX futures: the reverse<br><span class="why">Explains the cost of holding VIX futures: the curve is usually upward-sloping (contango), so a long position loses as futures drift down to spot, but it gains when volatility spikes, which makes it a tail hedge for equities. VIX calls gain when expected volatility rises; VIX puts gain when it falls.</span><span class="sw">Added from a cross-check with the Schweser QuickSheet</span> | 6.6 |
 | Probability of a fed funds change | $\dfrac{\text{Implied rate} - \text{Current rate}}{\text{Size of target change}}$<br><span class="words"><b>In words:</b> Probability of a move = (futures-implied rate − current rate) ÷ size of the move.</span><br><span class="why">Infers the market's probability of a rate move as the gap between the futures-implied rate and the current rate divided by the size of the expected move, on the basis that the implied rate is a probability-weighted average of the two outcomes.</span><br><span class="fun"><b>Fun side.</b> Why a simple ratio: the futures-implied rate is a probability-weighted average of "no change" and "change". Implied = current + $p$ × size of the move, so $p$ = (implied − current) ÷ size.</span> | 6.5 |
 | Fed funds futures price | 100 − implied fed funds rate<br><span class="why">Quotes the contract as 100 minus the implied average fed funds rate for the month, so that the market's expected policy rate can be read from the price.</span> | 6.5 |
+
+<div class="pagebreak"></div>
+
+**Which futures hedge? Start with what you are protecting.**
+
+| What you are protecting | Its risk is measured by | Futures used | Number of contracts |
+| --- | --- | --- | --- |
+| **A deposit or loan** | The interest rate | Interest rate futures | Amount ÷ contract size |
+| **A bond portfolio** | Duration (basis point value) | Bond futures | (Target − current basis point value) ÷ the future's basis point value |
+| **A stock portfolio** | Beta | Stock index futures | (Target beta − current beta) ÷ futures beta × (portfolio value ÷ contract value) |
+
+**Which number is for what** (the cure for "too many variables")
+
+| Number in the vignette | It is only used for |
+| --- | --- |
+| Contract size | How many contracts (every hedge) |
+| Beta | Stock portfolios hedged with index futures; never deposits or bonds |
+| Duration, basis point value | Bond portfolios hedged with bond futures or swaps |
+| Futures price when bought and when sold | The gain or loss on the hedge |
+| Rate × days ÷ 360 | The interest on a deposit or loan |
+
+**Target versus hedge ratio.** Target beta (or duration) says how much risk is left: 0 = fully hedged. Hedge ratio says what share was removed: 1 = fully hedged. "Eliminate market exposure" → target 0; "reduce the beta to 0.8" → 0.8; "increase exposure" → above the current beta, so buy futures.
+
+<div class="rflow">
+
+**Worked example, locking in a deposit rate.** 20 million arrives in one month and will be deposited for three months; the fear is that rates fall. Buy 20 interest rate futures at 98.30 (20 million ÷ 1 million), locking in 2.13%.
+
+One month later rates are 1.95%: the deposit earns 20,000,000 × 1.95% × 90/360 = 97,500. The futures are sold at 98.48: 18 basis points × 25 × 20 contracts = +9,000.
+
+Total 106,500 = 20,000,000 × 2.13% × 90/360. One basis point is worth 500 on both sides (20,000,000 × 0.0001 × 90/360 and 25 × 20), so the hedge pays back exactly what the deposit lost.
+
+*Hook:* the deposit pays the new rate, the hedge pays the gap, together they pay the old rate.
+
+</div>
 
 ## Chapter 3 · Currency Management: An Introduction
 
