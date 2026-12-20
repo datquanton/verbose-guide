@@ -3990,8 +3990,122 @@ a long-short portfolio as longs minus the absolute value of shorts,
 which shows how much market risk is left.</span></td>
 <td>5.7</td>
 </tr>
+<tr class="even">
+<td>Risk measure from the wording</td>
+<td>Decision table, no formula<br><span class="words"><b>In words:</b>
+Ask five questions. (1) Relative to what? The benchmark → active risk;
+nothing → volatility. (2) Size or side? How big the swings are →
+volatility; which side is bigger → skewness; how fat the tails →
+kurtosis. (3) A probability or a history? A stated probability or
+confidence level → VaR family; the worst fall actually suffered →
+maximum drawdown. (4) A threshold or an average beyond it? The loss
+exceeded only x% of the time → VaR; the average loss once that level is
+breached → conditional VaR. (5) The whole position or a tiny change? VaR
+with versus without a position → incremental VaR; VaR per small increase
+in a position → marginal VaR.</span><br><span class="sym">Where: VaR =
+value at risk; active risk = tracking error, the volatility of returns
+relative to the benchmark; active share measures holdings, not
+returns</span><br><span class="why">The exam rarely uses the textbook
+phrase; it describes the idea and asks you to name the measure. The five
+questions separate the pairs that get confused.</span></td>
+<td>5.7</td>
+</tr>
 </tbody>
 </table>
+
+
+<p><strong>Risk measures in disguise: from the stem's wording to the
+measure.</strong> The exam describes the idea in unfamiliar words and
+asks for the measure. Match the idea, not the phrase.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Measure</th>
+<th>Obvious wording</th>
+<th>Disguised wording the exam may use</th>
+<th>Do not confuse with</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Volatility</strong></td>
+<td>Dispersion, variability</td>
+<td>"How widely outcomes range around the average"; "total risk";
+"uncertainty of returns in absolute terms"</td>
+<td>Active risk (that is relative to a benchmark)</td>
+</tr>
+<tr class="even">
+<td><strong>Active risk</strong> (tracking error)</td>
+<td>Deviation from the benchmark</td>
+<td>"Variability of excess returns"; "how closely the portfolio follows
+the index"; "consistency of relative performance"</td>
+<td>Active share (holdings, not returns)</td>
+</tr>
+<tr class="odd">
+<td><strong>Active share</strong></td>
+<td>Difference in holdings from the benchmark</td>
+<td>"Degree of overlap with the index weights"; "how much of the
+portfolio differs from the benchmark"</td>
+<td>Active risk</td>
+</tr>
+<tr class="even">
+<td><strong>Skewness</strong></td>
+<td>Asymmetry; positive deviations larger than negative</td>
+<td>"Frequent small losses and occasional large gains"; "the mean is
+above the median"; "a long right tail"; "lottery-like payoffs". Negative
+skew: "frequent small gains, rare large losses"</td>
+<td>Volatility (size, not side)</td>
+</tr>
+<tr class="odd">
+<td><strong>Kurtosis</strong></td>
+<td>Fat tails</td>
+<td>"Extreme outcomes more likely than a normal distribution implies";
+"tail events happen more often than expected"</td>
+<td>Skewness (side, not tail thickness)</td>
+</tr>
+<tr class="even">
+<td><strong>Maximum drawdown</strong></td>
+<td>Largest peak-to-trough fall</td>
+<td>"Worst cumulative loss from a high point"; "how far it fell before
+recovering"; "the loss of an investor who bought at the top"</td>
+<td>VaR (an estimate with a probability; drawdown is realized
+history)</td>
+</tr>
+<tr class="odd">
+<td><strong>VaR</strong></td>
+<td>Minimum loss at a given probability</td>
+<td>"The loss exceeded only 5% of the time"; "with 95% confidence losses
+will not exceed…"; "a threshold loss over a set period"</td>
+<td>Conditional VaR</td>
+</tr>
+<tr class="even">
+<td><strong>Conditional VaR</strong> (expected shortfall)</td>
+<td>Average loss beyond VaR</td>
+<td>"Expected loss given that the threshold has been breached"; "how bad
+it gets in the worst 5% of cases"; "average of the worst outcomes"</td>
+<td>VaR (the threshold itself)</td>
+</tr>
+<tr class="odd">
+<td><strong>Incremental VaR</strong></td>
+<td>Change in VaR from adding a position</td>
+<td>"The portfolio's VaR with and without the holding"; "effect of a
+proposed new position or of removing one"</td>
+<td>Marginal VaR</td>
+</tr>
+<tr class="even">
+<td><strong>Marginal VaR</strong></td>
+<td>Change in VaR from a small change in a position</td>
+<td>"Sensitivity of VaR to a 1% increase in the holding"; "the
+position's contribution at the margin"; used to find each holding's
+contribution to VaR</td>
+<td>Incremental VaR</td>
+</tr>
+</tbody>
+</table>
+<p><em>Hooks:</em> volatility asks how big; skewness asks which side;
+kurtosis asks how fat the tails. VaR is the door; conditional VaR is
+what is behind it. Incremental = in or out; marginal = a little
+more.</p>
 </div><div class="sec t-pa"><h2 id="s31">Chapter
 4 · Liability-Driven and Index-Based Strategies</h2>
 <p><strong>How these formulas connect: from duration to the number of

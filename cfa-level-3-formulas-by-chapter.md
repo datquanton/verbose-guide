@@ -823,6 +823,27 @@ application chapter and the Asset Manager Code. Use the ethics drill in the Stud
 | Leveraged geometric return | $R_g = kR_a - (k-1)R_d - \tfrac12(k\sigma)^2$<br><span class="words"><b>In words:</b> Compound return = leverage × arithmetic return − (leverage − 1) × borrowing cost − ½ × (leverage × volatility)².</span><br><span class="sym">Where: $R_g$ = compound (geometric) return; $k$ = leverage; $R_a$ = arithmetic return without leverage; $R_d$ = borrowing cost; $\sigma$ = volatility without leverage</span><br><span class="why">Estimates the compound return of a leveraged portfolio as leverage times the arithmetic return minus the cost of borrowing minus half the leveraged variance, on the fact that volatility drags compound growth by half the variance.</span><br><span class="fun"><b>Fun side.</b> Why $-\tfrac12(k\sigma)^2$: compound return ≈ arithmetic return − ½ variance (volatility drag), and leverage multiplies volatility by $k$, so the drag grows with $k^2$. Push leverage far enough and the compound return falls even while the arithmetic return keeps rising.</span> | 5.7 |
 | Gross exposure | Long + \|short\|<br><span class="why">Measures the total size of a long-short portfolio as longs plus the absolute value of shorts, which shows how much capital is at work and how much leverage is used.</span> | 5.7 |
 | Net exposure | Long − \|short\|<br><span class="why">Measures the directional bet of a long-short portfolio as longs minus the absolute value of shorts, which shows how much market risk is left.</span> | 5.7 |
+| Risk measure from the wording | Decision table, no formula<br><span class="words"><b>In words:</b> Ask five questions. (1) Relative to what? The benchmark → active risk; nothing → volatility. (2) Size or side? How big the swings are → volatility; which side is bigger → skewness; how fat the tails → kurtosis. (3) A probability or a history? A stated probability or confidence level → VaR family; the worst fall actually suffered → maximum drawdown. (4) A threshold or an average beyond it? The loss exceeded only x% of the time → VaR; the average loss once that level is breached → conditional VaR. (5) The whole position or a tiny change? VaR with versus without a position → incremental VaR; VaR per small increase in a position → marginal VaR.</span><br><span class="sym">Where: VaR = value at risk; active risk = tracking error, the volatility of returns relative to the benchmark; active share measures holdings, not returns</span><br><span class="why">The exam rarely uses the textbook phrase; it describes the idea and asks you to name the measure. The five questions separate the pairs that get confused.</span> | 5.7 |
+
+<div class="pagebreak"></div>
+
+**Risk measures in disguise: from the stem's wording to the measure.** The exam describes the idea in unfamiliar words and asks for the measure. Match the idea, not the phrase.
+
+| Measure | Obvious wording | Disguised wording the exam may use | Do not confuse with |
+| --- | --- | --- | --- |
+| **Volatility** | Dispersion, variability | "How widely outcomes range around the average"; "total risk"; "uncertainty of returns in absolute terms" | Active risk (that is relative to a benchmark) |
+| **Active risk** (tracking error) | Deviation from the benchmark | "Variability of excess returns"; "how closely the portfolio follows the index"; "consistency of relative performance" | Active share (holdings, not returns) |
+| **Active share** | Difference in holdings from the benchmark | "Degree of overlap with the index weights"; "how much of the portfolio differs from the benchmark" | Active risk |
+| **Skewness** | Asymmetry; positive deviations larger than negative | "Frequent small losses and occasional large gains"; "the mean is above the median"; "a long right tail"; "lottery-like payoffs". Negative skew: "frequent small gains, rare large losses" | Volatility (size, not side) |
+| **Kurtosis** | Fat tails | "Extreme outcomes more likely than a normal distribution implies"; "tail events happen more often than expected" | Skewness (side, not tail thickness) |
+| **Maximum drawdown** | Largest peak-to-trough fall | "Worst cumulative loss from a high point"; "how far it fell before recovering"; "the loss of an investor who bought at the top" | VaR (an estimate with a probability; drawdown is realized history) |
+| **VaR** | Minimum loss at a given probability | "The loss exceeded only 5% of the time"; "with 95% confidence losses will not exceed…"; "a threshold loss over a set period" | Conditional VaR |
+| **Conditional VaR** (expected shortfall) | Average loss beyond VaR | "Expected loss given that the threshold has been breached"; "how bad it gets in the worst 5% of cases"; "average of the worst outcomes" | VaR (the threshold itself) |
+| **Incremental VaR** | Change in VaR from adding a position | "The portfolio's VaR with and without the holding"; "effect of a proposed new position or of removing one" | Marginal VaR |
+| **Marginal VaR** | Change in VaR from a small change in a position | "Sensitivity of VaR to a 1% increase in the holding"; "the position's contribution at the margin"; used to find each holding's contribution to VaR | Incremental VaR |
+
+*Hooks:* volatility asks how big; skewness asks which side; kurtosis asks how fat the tails. VaR is the door; conditional VaR is what is behind it. Incremental = in or out; marginal = a little more.
+
 
 ## Chapter 4 · Liability-Driven and Index-Based Strategies
 
