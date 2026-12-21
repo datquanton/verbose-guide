@@ -231,6 +231,26 @@ Left out, because you removed private wealth from the notes. The official 2027 o
 lists this chapter as tested. Its formulas are human capital, accrual-tax and deferred-tax future
 values, and tax drag.
 
+| Formula | Expression | Notes |
+| --- | -------- | - |
+| Meeting real spending needs: grow or melt | Fixed income in real terms $= \text{Income}\times(1-\pi)^T$ · Portfolio in real terms $= V_0\,[1+r(1-t)]^T(1-\pi)^T$ · Payout $=$ portfolio $\times$ dividend yield $\times (1 - t_{div})$<br><span class="words"><b>In words:</b> Money either grows or melts. Melt: inflation removes buying power, so multiply by (1 − inflation) for each year. Grow: invested money is multiplied by (1 + after-tax return) for each year. Expenses "in real terms": leave alone. Fixed income "not indexed": melt only. Portfolio: grow and melt. Then: gap = expenses − melted income; the portfolio's after-tax payout must be bigger than the gap.</span><br><span class="sym">Where: $\pi$ = inflation; $T$ = years; $V_0$ = portfolio market value today (not the cost basis); $r$ = return; $t$ = tax rate on that return, 0 while gains are not realised; $t_{div}$ = tax rate on dividends</span><br><span class="why">Hook: melt the income, find the gap, grow-and-melt the portfolio, compare. Cost basis and the capital gains tax rate are used only when the investor sells. Removing inflation by dividing by (1 + inflation) is the exact version and gives nearly the same number; use the form your curriculum prints.</span> | — |
+
+<div class="rflow">
+
+**Worked example, "can Robert meet a real need of 170,000 in 10 years?"** Portfolio 5,000,000 (cost 2,000,000), growth 7% not realised, dividends 2% taxed at 30%, business income 130,000 not indexed, inflation 3%.
+
+Melt the income: 130,000 × 0.97¹⁰ = 95,865. Gap: 170,000 − 95,865 = 74,135.
+
+Grow and melt the portfolio: 5,000,000 × 1.07¹⁰ × 0.97¹⁰ = 5,000,000 × 1.4506 = 7,253,000. Payout: 2% × (1 − 30%) = 1.4% × 7,253,000 = 101,500.
+
+101,500 > 74,135, so yes.
+
+*Check before the exam:* one question bank's answer key subtracts the two factors (1.07¹⁰ − 0.97¹⁰ = 1.2297, payout 86,081). Subtracting multipliers gives nonsense over one year (1.07 − 0.97 = 0.10), so this sheet multiplies. The conclusion is "yes" either way; confirm the equation in the curriculum's Private Wealth chapter.
+
+*Not used:* the cost basis and the 25% capital gains tax (he is not selling), the real estate and the life expectancy.
+
+</div>
+
 **Human capital, financial capital and economic net worth across the life stages** (Private Wealth Management, financial stages of life). Model answer for "discuss" (6 marks): only the sentences that score, one direction and one reason for each of the three.
 
 <div class="rflow">
