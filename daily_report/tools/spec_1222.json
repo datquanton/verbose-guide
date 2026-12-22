@@ -1,0 +1,11 @@
+{"date":"Dec 23, ",
+ "ohlc":[["1,614.3","-0.3%"],["1,623.3","0.3%"],["1,593.9","-1.5%"],["1,619.6","0.1%"]],
+ "up": true,
+ "narrative":"The VN-Index edged up 0.1% to 1,619.6pts, snapping a five-session losing streak after briefly breaking below 1,600pts, as late buying in securities and technology stocks offset losses in BSR and BID.",
+ "caption":"First dip below 1,600 in nine months",
+ "chart_frame":[1042492,7950484,8073563,4212830],
+ "vn30_up":["MCH","VPL","SSI","FPT"],
+ "vn30_dn":["BSR","TCX","BID","LPB"],
+ "table_top":8100022,
+ "foreign":["Foreign investors were net buyers, with a ","net inflow ","D360"],
+ "photo_frame":[1998726,6705600,6594347,5094133]}
