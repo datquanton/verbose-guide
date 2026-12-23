@@ -845,7 +845,21 @@ application chapter and the Asset Manager Code. Use the ethics drill in the Stud
 | Formula | Expression | Notes |
 | --- | -------- | - |
 | Sector contribution to return | Sector weight × sector return, for the portfolio and for the benchmark<br><span class="why">Shows where an index fund's return and its tracking difference come from as sector weight times sector return, calculated for the portfolio and for the benchmark, because total return is the weighted sum of its parts.</span> | 5.3 |
-| Replication methods | Decision table, no formula<br><span class="why">Chooses between full replication, stratified sampling and optimisation by weighing tracking error against trading cost, on the basis that holding every constituent is only worth it when the constituents are liquid.</span> | 5.3 |
+| Replication methods | Full replication · stratified sampling · optimization<br><span class="words"><b>In words:</b> Full replication = hold every constituent at its index weight (few, liquid names; pays with cost). Stratified sampling = split the index into groups (sector, size, style; for bonds duration, credit, sector) and hold a sample of each group at its weight (many constituents or illiquid names; pays with sampling error). Optimization = a risk model minimizes expected tracking error subject to constraints, such as the number of holdings, a minimum market cap or benchmark-like style (fewest names; pays with reliance on historical correlations).</span><br><span class="sym">Where: tracking error = volatility of the portfolio's return minus the index's; hook "Photocopy, Poll, Program": photocopy if you can, poll if you must, program if you trust history</span><br><span class="why">Chooses between the three by weighing tracking error against trading cost, on the basis that holding every constituent is only worth it when the constituents are liquid. The weakness is in each name: full → full cost; sampling → sampling error; optimization → optimized for the past.</span> | 5.3 |
+
+<div class="rflow">
+
+**Worked answer, two statements on index construction** (my wording of a practice item).
+
+Statement 1, "holding fewer securities than the index can track it closely and cut brokerage costs; stratified sampling is used for indexes with many constituents": **correct.** Stratified sampling holds fewer securities, sampled from each group, so the portfolio still matches the index's return and risk characteristics; fewer names means lower trading costs, and tracking error stays acceptable when the groups are well defined.
+
+Statement 2, a long description of optimization that includes "restricting the number of holdings is not a constraint": **incorrect.** Optimization minimizes tracking error subject to constraints, and a limit on the number of holdings is a common one, used to control trading costs and keep the portfolio practical. The rest of the statement is true.
+
+*Trap:* a two-statement item often hides one false sentence inside a long, mostly true statement. Check each sentence on its own, and be suspicious of absolute negatives ("is not", "never", "only").
+
+*Justification check:* would the sentence also be true for a different method? "Index-based strategies minimize tracking error and costs" fits full replication too, so it cannot be what makes the stratified-sampling statement true. Name the method, say what it does, then link it to the claim.
+
+</div>
 
 ## Chapter 2 · Active Equity Investing: Strategies
 
