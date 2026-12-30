@@ -1,0 +1,90 @@
+# Where each table in the MAS daily Word report comes from in "Daily data-2026_8.xlsm".
+# Used by:  python3 daily_report/excel_to_report.py fill BOOK.xlsm REPORT.docx daily_report/excel_map.yaml -o OUT.docx
+#
+# Charts need no entry: each chart in the report already records the workbook range it reads
+# (e.g. 'Foreign trading'!$F$5:$H$14, Source!$AW$3:$AW$3656) and `fill` refreshes all of them.
+#
+# Numbers are shown with the workbook cell's own number format (#,##0.00, #,##0.0 ...), so the
+# report looks like the Dashboard.  Add `formats: [...]` to a block to override, one per column.
+#
+# sidebar blocks: rows are matched by label (report label -> workbook label in column `label`;
+# `aliases` covers rows named differently in the two files).  values = one workbook column per
+# report column, left to right.
+
+sidebar:
+  Market performance:
+    sheet: Dashboard
+    rows: 3-12
+    label: A
+    values: [B, C, D, E]          # Last trade, 1D %, 1M %, 1Y %
+  Valuation:
+    sheet: Dashboard
+    rows: 16-20
+    label: A
+    values: [C, D, E]             # P/E, P/B, ROE   (column B is empty)
+  Key rates:
+    sheet: Dashboard
+    rows: 24-26
+    label: A
+    values: [B, C, D, E]          # Last, 1D bps, 1M bps, 1Y bps
+    aliases:
+      Refinancing: Refinancing rate
+      5Y yield: 5-year bond
+      10Y yield: 10-year bond
+  FX:
+    sheet: Dashboard
+    rows: 30-35
+    label: A
+    values: [B, C, D, E]
+    aliases:
+      US$/VND: USD/VND
+      US$/KRW: USD/KRW
+      US$/JPY: USD/JPY
+      US$/EUR: USD/EUR
+      US$/GBP: USD/GBP
+      US$/SGD: USD/SGD
+  Daily trading value (US$mn):
+    sheet: Dashboard
+    rows: 39-41
+    label: A
+    values: [C, D, E]             # Today (US$mn), 1M average, 6M average  (B = today's VND bn, typed in by hand)
+    aliases: &index_names
+      VN-INDEX: VN INDEX
+      HNX: HNX INDEX
+      UPCOM: UPCOM INDEX
+  Daily foreign trading value (US$mn):
+    sheet: Dashboard
+    rows: 45-47
+    label: A
+    values: [C, D, E]             # Buy, Sell, Net
+    aliases: *index_names
+
+tables:
+  # Table 1. VN30 key valuation metrics (page 6). Filled row by row in workbook order, names and
+  # tickers included, so a VN30 rebalancing in the workbook carries straight into the report.
+  VN30 table:
+    anchor: Name                  # the report table whose first cell reads "Name"
+    match: position
+    first_row: 2                  # report row of VN-Index (rows 0-1 are headers)
+    sheet: Dashboard
+    rows: 4-35                    # VN-Index, VN30 Index, then the 30 stocks
+    word_columns: [0, 1, 2, 4, 5, 6, 8, 9, 10, 11, 13, 14, 15, 17, 19, 20, 21, 22]
+    values:       [K, L, M, O, P, Q, S, T, U, V, X, Y, Z, AB, AE, AF, AG, AH]
+    #              name ticker mcap last 52wH 52wL 1D 1W 1M 1Y P/E P/B ROE FO% ex-date DPS 12M est.
+    # column AC (a second foreign-ownership column) shows #REF! in the workbook and is not used.
+
+  # Technical summary (page 3): Resistance / Support are analyst calls and are not in the
+  # workbook, so this table is left to be typed.  To fill the close automatically, point it at a
+  # cell, e.g.:
+  # Technical summary:
+  #   anchor: Summary
+  #   match: position
+  #   first_row: 2
+  #   sheet: Foreign trading
+  #   rows: 6-6
+  #   word_columns: [1]
+  #   values: [L]                   # 'Foreign trading'!L6 = today's close
+  #   formats: ["#,##0"]
+
+charts:
+  only: null                      # e.g. [1, 2] to refresh only chart1.xml and chart2.xml
