@@ -1,0 +1,54 @@
+{
+ "date": "Dec 31, ",
+ "ohlc": [
+  [
+   "1,571.8",
+   "0.0%"
+  ],
+  [
+   "1,574.9",
+   "0.2%"
+  ],
+  [
+   "1,561.9",
+   "-0.6%"
+  ],
+  [
+   "1,574.5",
+   "0.2%"
+  ]
+ ],
+ "up": true,
+ "narrative": "The VN-Index edged up 0.2% to 1,574.5pts, a second straight gain, as VIC, VHM and VJC offset losses in GEE, GAS and MCH. Decliners slightly outnumbered advancers, 238 to 225.",
+ "caption": "PNJ jumps 4.6% on heavy volume",
+ "chart_frame": [
+  1042492,
+  7950484,
+  8073563,
+  4212830
+ ],
+ "vn30_up": [
+  "SAB",
+  "VJC",
+  "GVR",
+  "VIB"
+ ],
+ "vn30_dn": [
+  "FPT",
+  "GAS",
+  "MCH",
+  "SHB"
+ ],
+ "table_top": 8100022,
+ "foreign": [
+  "Foreign investors were net buyers, with a ",
+  "net inflow ",
+  "D236"
+ ],
+ "photo_frame": [
+  1998726,
+  6950000,
+  6594347,
+  5094133
+ ]
+}

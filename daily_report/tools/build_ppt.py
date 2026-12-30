@@ -94,4 +94,10 @@ for pa in nb[3:]:
     for r in pa.runs: r.text=''
 repoint_fit(prs.slides[5], shp(5,13), open(PHOTO,'rb').read(), S['photo_frame'])
 A.update_charts_from_word(prs, WORD)
+# P/E band slide: keep the latest P/E inside the plot (the template's fixed axis minimum can sit above it)
+pe=[sh for sh in prs.slides[6].shapes if sh.has_chart][0].chart
+pts=[v for se in pe.plots[0].series for v in se.values if v is not None]
+pe_axis=pe.value_axis
+if pe_axis.minimum_scale is not None and min(pts)<pe_axis.minimum_scale:
+    print('P/E axis minimum', pe_axis.minimum_scale, '->', int(min(pts))-1, '(lowest value %.1f)'%min(pts)); pe_axis.minimum_scale=int(min(pts))-1
 prs.save(OUT); print('saved', OUT, '| theme:', THEME, '| src:', src, '| news:', news)
