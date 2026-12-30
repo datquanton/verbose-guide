@@ -52,4 +52,11 @@ anchor=P[6]._p
 for n in narr[1:]:
     new=copy.deepcopy(anchor); anchor.addnext(new); anchor=new
     q=Paragraph(new,P[6]._parent); set0(q,n)
+# the template's page header holds a stray letter "T" and nothing else: clear it
+for sec in d.sections:
+    for hd in (sec.header, sec.first_page_header, sec.even_page_header):
+        if hd.is_linked_to_previous: continue      # no header of its own: reading it would create one
+        for p in hd.paragraphs:
+            if p.text.strip()=='T':
+                for r in p.runs: r.text=''
 d.save(OUT); print('saved',OUT); print(infl, outf)
